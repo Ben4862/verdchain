@@ -1,86 +1,85 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VerdChain — Identité infalsifiable pour agents IA, vérifiée en 3 secondes</title>
-<meta name="description" content="Donnez à chaque agent IA une identité cryptographique infalsifiable ancrée sur Ethereum — code, poids, version, créateur — et vérifiez-la en 3 secondes. Zéro code transmis.">
-<meta name="theme-color" content="#070c13">
+<title>VerdChain — Tamper-proof identity for AI agents</title>
+<meta name="description" content="VerdChain anchors a cryptographic fingerprint of every AI agent — code, model weights, version, creator — on Ethereum. Verify any agent in three seconds. Zero code shared.">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%231E5B44' d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#070c13;--bg-2:#0a121c;--card:#0d1722;--light:#121e2c;
-  --ink:#e9f1f8;--grey:#8fa3b8;
-  --border:rgba(151,183,214,.14);--border-strong:rgba(151,183,214,.28);
-  --gold:#34d399;--gold2:#6ee7b7;
-  --green:#4ade80;--red:#fb7185;--amber:#fbbf24;
+  --bg:#FAF9F6;--bg-2:#F2F5F0;--card:#FFFFFF;
+  --ink:#17251E;--muted:#5A6B61;--faint:#93A199;
+  --line:rgba(23,37,30,.08);--line-strong:rgba(23,37,30,.16);
+  --green:#1E5B44;--green-deep:#12382B;--green-soft:#3E7A60;
+  --mint:#E3F0E7;--mint-2:#CFE6D8;--sky:#E2EBF5;--lav:#E9E5F5;--sand:#F4EDE1;--clay:#A25E4B;
   --sans:'Inter',system-ui,-apple-system,sans-serif;
-  --disp:'Space Grotesk',var(--sans);
+  --disp:'Fraunces',Georgia,serif;
   --mono:'JetBrains Mono',ui-monospace,monospace;
-  --serif:var(--sans);
 }
 html{scroll-behavior:smooth}
 body{
-  background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;
+  background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.7;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
 }
 body::before{
   content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;
   background:
-    radial-gradient(900px 600px at 85% -5%,rgba(52,211,153,.07),transparent 60%),
-    radial-gradient(800px 600px at -10% 30%,rgba(56,189,248,.05),transparent 60%),
+    radial-gradient(1100px 700px at 80% -10%,rgba(207,230,216,.55),transparent 62%),
+    radial-gradient(900px 650px at -12% 22%,rgba(226,235,245,.5),transparent 60%),
+    radial-gradient(800px 600px at 105% 65%,rgba(233,229,245,.34),transparent 60%),
     var(--bg);
 }
-::selection{background:rgba(52,211,153,.3);color:var(--ink)}
+::selection{background:rgba(30,91,68,.16)}
 ::-webkit-scrollbar{width:11px}
 ::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:#1c2a3a;border-radius:6px;border:2px solid var(--bg)}
-::-webkit-scrollbar-thumb:hover{background:#27394e}
+::-webkit-scrollbar-thumb{background:#D8DED7;border-radius:6px;border:2px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:#C4CCC3}
 
 /* ── Navigation ─────────────────────────────────────────────── */
 nav{
-  position:fixed;top:0;left:0;right:0;z-index:100;height:64px;padding:0 40px;
+  position:fixed;top:0;left:0;right:0;z-index:100;height:72px;padding:0 44px;
   display:flex;align-items:center;justify-content:space-between;
-  background:rgba(7,12,19,.68);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--border);transition:background .3s,box-shadow .3s;
+  background:rgba(250,249,246,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s,background .3s;
 }
-nav.scrolled{background:rgba(7,12,19,.92);box-shadow:0 10px 40px rgba(0,0,0,.45)}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:18px;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:.01em}
+nav.scrolled{background:rgba(250,249,246,.92);border-bottom-color:var(--line);box-shadow:0 12px 40px rgba(23,37,30,.05)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:21px;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
 .logo svg{flex-shrink:0}
-.logo b{color:var(--gold);font-weight:600}
-.nav-right{display:flex;align-items:center;gap:28px}
-.nav-sections{display:flex;align-items:center;gap:26px}
-.nav-link{position:relative;font-family:var(--sans);font-size:13.5px;font-weight:500;color:var(--grey);cursor:pointer;border:none;background:none;text-decoration:none;transition:color .2s;padding:4px 0}
-.nav-link::after{content:'';position:absolute;left:0;right:100%;bottom:0;height:2px;background:linear-gradient(90deg,var(--gold),#38bdf8);transition:right .25s ease}
+.logo b{color:var(--green);font-weight:600}
+.nav-right{display:flex;align-items:center;gap:30px}
+.nav-sections{display:flex;align-items:center;gap:28px}
+.nav-link{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;border:none;background:none;padding:4px 0;transition:color .2s}
 .nav-link:hover{color:var(--ink)}
-.nav-link:hover::after{right:0}
-.nav-actions{display:flex;align-items:center;gap:10px;padding-left:26px;border-left:1px solid var(--border)}
-.nav-btn{font-family:var(--sans);font-size:13px;font-weight:600;padding:9px 18px;cursor:pointer;border:1px solid transparent;background:none;border-radius:10px;transition:all .25s}
-.nav-btn.primary{background:linear-gradient(135deg,#34d399,#2dd4bf);color:#04130c;box-shadow:0 0 22px rgba(52,211,153,.25)}
-.nav-btn.primary:hover{transform:translateY(-1px);box-shadow:0 4px 30px rgba(52,211,153,.45)}
-.nav-btn.ghost{color:var(--ink);border-color:var(--border-strong)}
-.nav-btn.ghost:hover{border-color:var(--gold);background:rgba(52,211,153,.08)}
-section[id]{scroll-margin-top:80px}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-btn{font-family:var(--sans);font-size:13.5px;font-weight:600;padding:11px 22px;cursor:pointer;border:1px solid transparent;background:none;border-radius:999px;transition:all .25s}
+.nav-btn.primary{background:var(--green-deep);color:#F6FBF7}
+.nav-btn.primary:hover{background:var(--green);transform:translateY(-1px);box-shadow:0 10px 26px rgba(18,56,43,.22)}
+.nav-btn.ghost{color:var(--ink);border-color:var(--line-strong);background:rgba(255,255,255,.6)}
+.nav-btn.ghost:hover{border-color:var(--green);color:var(--green)}
+section[id]{scroll-margin-top:90px}
 
 /* ── Buttons ────────────────────────────────────────────────── */
 .btn-primary{
-  font-family:var(--sans);font-size:14.5px;font-weight:600;padding:15px 30px;border:none;cursor:pointer;border-radius:12px;
-  background:linear-gradient(135deg,#34d399,#2dd4bf);color:#04130c;
-  box-shadow:0 8px 30px rgba(52,211,153,.28);transition:transform .25s,box-shadow .25s;
+  font-family:var(--sans);font-size:15px;font-weight:600;padding:17px 34px;border:none;cursor:pointer;border-radius:999px;
+  background:var(--green-deep);color:#F6FBF7;
+  box-shadow:0 14px 34px rgba(18,56,43,.18);transition:transform .25s,box-shadow .25s,background .25s;
 }
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 44px rgba(52,211,153,.45)}
+.btn-primary:hover{background:var(--green);transform:translateY(-2px);box-shadow:0 18px 44px rgba(18,56,43,.26)}
 .btn-secondary{
-  font-family:var(--sans);font-size:14.5px;font-weight:600;padding:15px 30px;cursor:pointer;border-radius:12px;
-  background:rgba(151,183,214,.06);color:var(--ink);border:1px solid var(--border-strong);
-  transition:all .25s;backdrop-filter:blur(8px);
+  font-family:var(--sans);font-size:15px;font-weight:600;padding:17px 34px;cursor:pointer;border-radius:999px;
+  background:rgba(255,255,255,.85);color:var(--ink);border:1px solid var(--line-strong);
+  transition:all .25s;
 }
-.btn-secondary:hover{border-color:var(--gold);background:rgba(52,211,153,.08);transform:translateY(-2px)}
+.btn-secondary:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px);box-shadow:0 14px 34px rgba(23,37,30,.08)}
 
 /* ── Reveal on scroll ───────────────────────────────────────── */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .8s cubic-bezier(.2,.6,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
@@ -89,356 +88,352 @@ section[id]{scroll-margin-top:80px}
 
 /* ── Hero ───────────────────────────────────────────────────── */
 .page{display:none}.page.active{display:block}
-.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:150px 40px 80px;overflow:hidden}
-.hero::before{
-  content:'';position:absolute;inset:0;z-index:-1;
-  background-image:linear-gradient(rgba(151,183,214,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(151,183,214,.05) 1px,transparent 1px);
-  background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(ellipse 80% 65% at 50% 35%,#000 30%,transparent 75%);
-  mask-image:radial-gradient(ellipse 80% 65% at 50% 35%,#000 30%,transparent 75%);
-}
-.orb{position:absolute;border-radius:50%;filter:blur(90px);z-index:-1;opacity:.55;animation:drift 16s ease-in-out infinite alternate}
-.orb-1{width:480px;height:480px;top:-140px;right:-80px;background:radial-gradient(circle,rgba(52,211,153,.28),transparent 65%)}
-.orb-2{width:420px;height:420px;bottom:-120px;left:-120px;background:radial-gradient(circle,rgba(56,189,248,.2),transparent 65%);animation-delay:-8s}
-@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,30px) scale(1.12)}}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;max-width:1180px;margin:0 auto;width:100%}
+.hero{position:relative;padding:190px 40px 40px;text-align:center}
+.hero-inner{max-width:920px;margin:0 auto}
 .eyebrow{
-  display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--gold2);border:1px solid rgba(52,211,153,.32);background:rgba(52,211,153,.08);
-  border-radius:999px;padding:8px 16px;margin-bottom:28px;
+  display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--green);background:var(--mint);border:1px solid var(--mint-2);
+  border-radius:999px;padding:9px 18px;margin-bottom:34px;
 }
-.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:pulse 2.2s ease-in-out infinite}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green-soft);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-h1{font-family:var(--disp);font-size:clamp(40px,5.2vw,64px);font-weight:600;line-height:1.06;letter-spacing:-.02em;margin-bottom:26px}
-h1 em{
-  font-style:normal;background:linear-gradient(92deg,#34d399 10%,#38bdf8 95%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-}
-.hero-sub{font-size:18px;color:var(--grey);line-height:1.75;max-width:540px;margin-bottom:38px}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
-.hero-trust{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:36px}
-.hero-trust span{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;color:var(--grey);letter-spacing:.02em}
-.hero-trust svg{color:var(--gold);flex-shrink:0}
+h1{font-family:var(--disp);font-size:clamp(50px,7.4vw,96px);font-weight:500;line-height:1.02;letter-spacing:-.025em;margin-bottom:30px}
+h1 em{font-style:italic;color:var(--green);font-weight:500}
+.hero-sub{font-size:19px;color:var(--muted);line-height:1.75;max-width:640px;margin:0 auto 42px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.hero-trust{display:flex;gap:12px 30px;flex-wrap:wrap;justify-content:center;margin-top:44px}
+.hero-trust span{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+.hero-trust svg{color:var(--green-soft);flex-shrink:0}
 
-/* ── Hero demo card ─────────────────────────────────────────── */
-.demo-wrap{position:relative;animation:float 7s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.demo-card{
-  position:relative;border-radius:20px;padding:26px;
-  background:linear-gradient(165deg,rgba(22,35,50,.92),rgba(10,18,28,.94));
-  border:1px solid var(--border-strong);
-  box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(52,211,153,.05),0 0 70px rgba(52,211,153,.07);
-  backdrop-filter:blur(12px);
+/* ── Demo stage ─────────────────────────────────────────────── */
+.demo-stage{
+  max-width:1120px;margin:78px auto 0;padding:64px 40px;
+  background:linear-gradient(140deg,#E7F1EA 0%,#E3EBF6 55%,#EFEAF6 100%);
+  border-radius:40px;position:relative;overflow:visible;
 }
-.demo-head{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin-bottom:20px}
-.demo-head::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 9px var(--gold);animation:pulse 1.8s ease-in-out infinite}
-.demo-file{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid var(--border);border-radius:14px;background:rgba(151,183,214,.05);margin-bottom:16px}
-.demo-file-icon{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:11px;background:rgba(52,211,153,.12);color:var(--gold);flex-shrink:0}
-.demo-file-name{font-size:14px;font-weight:600;color:var(--ink)}
-.demo-file-size{font-family:var(--mono);font-size:10.5px;color:var(--grey);margin-top:2px}
+.demo-wrap{position:relative;max-width:520px;margin:0 auto}
+.demo-card{
+  position:relative;border-radius:26px;padding:30px;background:var(--card);text-align:left;
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 34px 90px rgba(24,52,40,.16),0 4px 18px rgba(24,52,40,.06);
+}
+.demo-head{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.demo-head::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--green-soft);animation:pulse 1.8s ease-in-out infinite}
+.demo-file{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid var(--line);border-radius:16px;background:var(--bg);margin-bottom:16px}
+.demo-file-icon{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--green);flex-shrink:0}
+.demo-file-name{font-size:14.5px;font-weight:600;color:var(--ink)}
+.demo-file-size{font-family:var(--mono);font-size:10.5px;color:var(--faint);margin-top:2px}
 .demo-hash-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.demo-hash-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--grey);text-transform:uppercase;flex-shrink:0}
-.demo-hash{font-family:var(--mono);font-size:11.5px;color:var(--gold2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.demo-bar{height:4px;border-radius:99px;background:rgba(151,183,214,.12);overflow:hidden;margin-bottom:16px}
-.demo-bar-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#34d399,#38bdf8)}
-.demo-status{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;padding:11px 14px;border-radius:11px;transition:all .4s}
+.demo-hash-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase;flex-shrink:0}
+.demo-hash{font-family:var(--mono);font-size:11.5px;color:var(--green);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.demo-bar{height:4px;border-radius:99px;background:rgba(23,37,30,.08);overflow:hidden;margin-bottom:16px}
+.demo-bar-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--green-soft),var(--green))}
+.demo-status{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;padding:12px 15px;border-radius:13px;transition:all .4s}
 .demo-status .demo-status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.demo-status.scanning{background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.3);color:var(--amber)}
-.demo-status.scanning .demo-status-dot{background:var(--amber);animation:pulse 1s ease-in-out infinite}
-.demo-status.ok{background:rgba(74,222,128,.09);border:1px solid rgba(74,222,128,.35);color:var(--green)}
-.demo-status.ok .demo-status-dot{background:var(--green);box-shadow:0 0 10px var(--green)}
+.demo-status.scanning{background:var(--sand);border:1px solid #EADFC9;color:#8A6B33}
+.demo-status.scanning .demo-status-dot{background:#C39A4E;animation:pulse 1s ease-in-out infinite}
+.demo-status.ok{background:var(--mint);border:1px solid var(--mint-2);color:var(--green)}
+.demo-status.ok .demo-status-dot{background:var(--green-soft)}
 .demo-details{max-height:0;opacity:0;overflow:hidden;transition:max-height .6s ease,opacity .6s ease,margin .6s ease}
-.demo-details.show{max-height:220px;opacity:1;margin-top:16px}
-.dd-row{display:flex;justify-content:space-between;gap:14px;padding:8px 2px;border-bottom:1px solid var(--border);font-size:13px}
+.demo-details.show{max-height:260px;opacity:1;margin-top:16px}
+.dd-row{display:flex;justify-content:space-between;gap:14px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
 .dd-row:last-child{border-bottom:none}
-.dd-row span{color:var(--grey)}
+.dd-row span{color:var(--muted)}
 .dd-row b{color:var(--ink);font-weight:600;text-align:right}
 .demo-chip{
   position:absolute;display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;color:var(--ink);
-  background:rgba(13,23,34,.92);border:1px solid var(--border-strong);border-radius:999px;padding:8px 14px;
-  box-shadow:0 14px 40px rgba(0,0,0,.5);backdrop-filter:blur(10px);white-space:nowrap;
+  background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:999px;padding:9px 15px;
+  box-shadow:0 16px 40px rgba(24,52,40,.12);white-space:nowrap;
 }
-.demo-chip svg{color:var(--gold);flex-shrink:0}
-.chip-1{top:-16px;right:18px;animation:float 6s ease-in-out infinite reverse}
-.chip-2{bottom:-16px;left:14px;animation:float 8s ease-in-out infinite}
+.demo-chip svg{color:var(--green);flex-shrink:0}
+.chip-1{top:-18px;right:-14px;animation:float 7s ease-in-out infinite}
+.chip-2{bottom:-18px;left:-14px;animation:float 8s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 
-/* ── Hero flow strip ────────────────────────────────────────── */
+/* ── Pipeline strip ─────────────────────────────────────────── */
 .hero-flow{
-  display:flex;align-items:stretch;margin:72px auto 0;max-width:1180px;width:100%;
-  border:1px solid var(--border);border-radius:18px;overflow:hidden;
-  background:rgba(13,23,34,.6);backdrop-filter:blur(10px);
+  display:flex;align-items:stretch;margin:26px auto 0;max-width:1120px;width:100%;
+  border:1px solid var(--line);border-radius:22px;overflow:hidden;background:rgba(255,255,255,.72);
 }
-.hf-node{padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;flex:1;text-align:center;border-right:1px solid var(--border);transition:background .3s}
-.hf-node:hover{background:rgba(52,211,153,.05)}
+.hf-node{padding:26px 16px;display:flex;flex-direction:column;align-items:center;gap:11px;flex:1;text-align:center;border-right:1px solid var(--line);transition:background .3s}
+.hf-node:hover{background:rgba(30,91,68,.04)}
 .hf-node:last-child{border-right:none}
-.hf-icon{line-height:1;color:#b7c8da}
-.hf-label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);line-height:1.5}
+.hf-icon{line-height:1;color:var(--muted)}
+.hf-label{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);line-height:1.5}
 .hf-ok .hf-icon svg{color:var(--green)}
 .hf-ok .hf-label{color:var(--green)}
-.hf-highlight{background:rgba(52,211,153,.06)}
+.hf-highlight{background:rgba(30,91,68,.05)}
 
 /* ── Sections ───────────────────────────────────────────────── */
-.section{padding:110px 40px;position:relative}
-.section.alt{background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.section-wrap{max-width:860px;margin:0 auto;width:100%}
-.section-wrap-wide{max-width:980px;margin:0 auto;width:100%}
+.section{padding:130px 40px;position:relative}
+.section.alt{background:var(--bg-2)}
+.section-wrap{max-width:880px;margin:0 auto;width:100%}
+.section-wrap-wide{max-width:1020px;margin:0 auto;width:100%}
 .section-label{
-  display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--gold);margin-bottom:22px;
+  display:inline-flex;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--green);background:var(--mint);border:1px solid var(--mint-2);border-radius:999px;padding:7px 16px;margin-bottom:26px;
 }
-.section-label::before{content:'';width:26px;height:1.5px;background:linear-gradient(90deg,var(--gold),transparent)}
-h2{font-family:var(--disp);font-size:clamp(30px,3.8vw,46px);font-weight:600;line-height:1.12;letter-spacing:-.015em;margin-bottom:16px}
-.section-sub{font-size:17px;color:var(--grey);margin-bottom:52px;max-width:560px;line-height:1.75}
+h2{font-family:var(--disp);font-size:clamp(36px,4.6vw,58px);font-weight:500;line-height:1.08;letter-spacing:-.02em;margin-bottom:20px}
+h2 em{font-style:italic;color:var(--green)}
+.section-sub{font-size:17.5px;color:var(--muted);margin-bottom:56px;max-width:600px;line-height:1.75}
 
-/* ── Problème : stats ───────────────────────────────────────── */
+/* ── Problem: stats ─────────────────────────────────────────── */
 .fraud-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .fraud-stat{
-  background:var(--card);border:1px solid var(--border);border-radius:18px;padding:36px 26px;text-align:center;
-  transition:transform .3s,border-color .3s,box-shadow .3s;
+  background:var(--card);border:1px solid var(--line);border-radius:26px;padding:40px 28px;
+  transition:transform .3s,box-shadow .3s;
 }
-.fraud-stat:hover{transform:translateY(-5px);border-color:rgba(52,211,153,.4);box-shadow:0 20px 50px rgba(0,0,0,.4)}
-.fraud-stat-n{
-  font-family:var(--disp);font-size:46px;font-weight:700;display:block;line-height:1;margin-bottom:14px;
-  background:linear-gradient(120deg,#e9f1f8,#8fa3b8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-}
-.fraud-stat.hl .fraud-stat-n{background:linear-gradient(120deg,#34d399,#38bdf8);-webkit-background-clip:text;background-clip:text}
-.fraud-stat.hl{border-color:rgba(52,211,153,.35);background:linear-gradient(165deg,rgba(52,211,153,.07),var(--card))}
-.fraud-stat-l{font-size:13.5px;color:var(--grey);line-height:1.6}
-.fraud-stat-src{display:block;margin-top:9px;font-family:var(--mono);font-size:9.5px;opacity:.6;letter-spacing:.04em}
+.fraud-stat:hover{transform:translateY(-5px);box-shadow:0 26px 60px rgba(23,37,30,.08)}
+.fraud-stat-n{font-family:var(--disp);font-size:56px;font-weight:500;display:block;line-height:1;margin-bottom:16px;color:var(--green-deep);letter-spacing:-.02em}
+.fraud-stat.hl{background:var(--green-deep);border-color:var(--green-deep)}
+.fraud-stat.hl .fraud-stat-n{color:#DCEFE3}
+.fraud-stat.hl .fraud-stat-l{color:#B9CFC1}
+.fraud-stat.hl .fraud-stat-src{color:#7E9C8B}
+.fraud-stat-l{font-size:14px;color:var(--muted);line-height:1.65}
+.fraud-stat-src{display:block;margin-top:10px;font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.04em}
 
-/* ── Cas réels ──────────────────────────────────────────────── */
-.cases-list{display:grid;gap:22px;margin-top:8px}
-.case-card{
-  border:1px solid var(--border);background:var(--card);border-radius:18px;overflow:hidden;
-  transition:transform .3s,border-color .3s,box-shadow .3s;
+/* ── Incidents (calm) ───────────────────────────────────────── */
+.incidents{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.incident{
+  background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;
+  display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;
 }
-.case-card:hover{transform:translateY(-4px);border-color:var(--border-strong);box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.case-top{display:grid;grid-template-columns:auto 1fr;gap:0;border-bottom:1px solid var(--border)}
-.case-badge{padding:20px 24px;background:rgba(151,183,214,.05);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:96px;text-align:center}
-.case-badge-icon{font-size:28px;display:block}
-.case-badge-label{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);line-height:1.4}
-.case-header{padding:22px 26px}
-.case-prof{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:7px}
-.case-title{font-family:var(--disp);font-size:19px;font-weight:600;line-height:1.3;color:var(--ink)}
-.case-meta{font-family:var(--mono);font-size:10.5px;color:var(--grey);margin-top:8px;display:flex;gap:14px;flex-wrap:wrap}
-.case-body{padding:24px 26px 22px}
-.case-quote{font-size:16.5px;font-style:italic;color:var(--ink);border-left:3px solid var(--red);padding-left:16px;margin-bottom:16px;line-height:1.6;opacity:.92}
-.case-desc{font-size:14px;color:var(--grey);line-height:1.75;margin-bottom:18px}
-.case-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.case-pill{font-family:var(--mono);font-size:10px;letter-spacing:.05em;padding:5px 12px;border:1px solid;border-radius:999px}
-.case-pill.impact{border-color:rgba(251,113,133,.35);color:var(--red);background:rgba(251,113,133,.07)}
-.case-pill.fraud{border-color:rgba(251,191,36,.3);color:var(--amber);background:rgba(251,191,36,.06)}
-.case-pill.legal{border-color:rgba(74,222,128,.3);color:var(--green);background:rgba(74,222,128,.06)}
-.case-source{font-family:var(--mono);font-size:10.5px;color:var(--grey);display:flex;align-items:center;gap:7px;text-decoration:none;border-top:1px solid var(--border);padding-top:15px;margin-top:6px;transition:color .2s}
-.case-source:hover{color:var(--gold2)}
+.incident:hover{transform:translateY(-4px);box-shadow:0 24px 56px rgba(23,37,30,.08)}
+.incident-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.incident-icon{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;font-size:21px;flex-shrink:0}
+.incident-icon.i-mint{background:var(--mint)}
+.incident-icon.i-sky{background:var(--sky)}
+.incident-icon.i-lav{background:var(--lav)}
+.incident-icon.i-sand{background:var(--sand)}
+.incident-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+.incident-title{font-family:var(--disp);font-size:20px;font-weight:500;line-height:1.25;letter-spacing:-.01em}
+.incident-desc{font-size:14.5px;color:var(--muted);line-height:1.7;margin-bottom:20px;flex:1}
+.incident-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.incident-tag{font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:5px 12px;border-radius:999px;background:var(--bg-2);color:var(--muted);border:1px solid var(--line)}
+.incident-src{font-family:var(--mono);font-size:10.5px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:color .2s}
+.incident-src:hover{color:var(--green)}
+.incidents-note{
+  margin-top:26px;padding:20px 26px;border-radius:18px;background:var(--mint);border:1px solid var(--mint-2);
+  font-size:15px;color:var(--green-deep);display:flex;align-items:center;gap:12px;line-height:1.6;
+}
+.incidents-note svg{flex-shrink:0}
 
-/* ── Solution ───────────────────────────────────────────────── */
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:36px 0}
-.col{
-  background:var(--card);border:1px solid var(--border);border-radius:18px;padding:32px;
-  transition:transform .3s,border-color .3s,box-shadow .3s;
-}
-.col:hover{transform:translateY(-5px);border-color:rgba(52,211,153,.4);box-shadow:0 20px 50px rgba(0,0,0,.4)}
-.col-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);margin-bottom:18px}
-.col-label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.col h3{font-family:var(--disp);font-size:18px;font-weight:600;margin-bottom:10px;line-height:1.35}
-.col p{font-size:14.5px;color:var(--grey);line-height:1.75}
-.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:48px 0 0}
-.stat-box{
-  background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 14px;text-align:center;
-  transition:transform .3s,border-color .3s;
-}
-.stat-box:hover{transform:translateY(-4px);border-color:rgba(52,211,153,.4)}
-.stat-n{
-  font-family:var(--disp);font-size:38px;font-weight:700;display:block;line-height:1;margin-bottom:9px;
-  background:linear-gradient(120deg,#34d399,#38bdf8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-}
-.stat-l{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
-
-/* ── Comment ça marche ──────────────────────────────────────── */
-.flow-grid{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;gap:0;margin:36px 0;align-items:stretch}
+/* ── Steps ──────────────────────────────────────────────────── */
+.flow-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin:36px 0}
 .flow-card{
-  border:1px solid var(--border);border-radius:16px;padding:30px 24px;background:var(--card);
-  transition:transform .3s,border-color .3s,box-shadow .3s;
+  border:1px solid var(--line);border-radius:26px;padding:36px 30px;background:var(--card);
+  transition:transform .3s,box-shadow .3s;
 }
-.flow-card:hover{transform:translateY(-5px);border-color:rgba(52,211,153,.4);box-shadow:0 20px 50px rgba(0,0,0,.4)}
-.flow-card.success{border-color:rgba(74,222,128,.35);background:linear-gradient(165deg,rgba(74,222,128,.07),var(--card))}
-.flow-card-n{font-family:var(--mono);font-size:11px;color:var(--gold);letter-spacing:.14em;margin-bottom:16px;display:block}
-.flow-card.success .flow-card-n{color:var(--green)}
-.flow-card-icon{margin-bottom:16px;display:block}
-.flow-card h4{font-family:var(--disp);font-size:17px;font-weight:600;margin-bottom:8px}
-.flow-card p{font-size:13.5px;color:var(--grey);line-height:1.7}
-.flow-arr{display:flex;align-items:center;justify-content:center;color:rgba(52,211,153,.5)}
-.privacy-diagram{border:1px solid var(--border);background:var(--card);border-radius:18px;margin:36px 0 0;overflow:hidden}
+.flow-card:hover{transform:translateY(-5px);box-shadow:0 26px 60px rgba(23,37,30,.08)}
+.flow-card.success{background:var(--mint);border-color:var(--mint-2)}
+.flow-card-n{font-family:var(--disp);font-size:15px;font-style:italic;color:var(--green);margin-bottom:18px;display:block}
+.flow-card-icon{margin-bottom:18px;display:block}
+.flow-card h4{font-family:var(--disp);font-size:21px;font-weight:500;margin-bottom:10px;letter-spacing:-.01em}
+.flow-card p{font-size:14.5px;color:var(--muted);line-height:1.7}
+.privacy-diagram{border:1px solid var(--line);background:var(--card);border-radius:26px;margin:36px 0 0;overflow:hidden}
 .pd-row{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;align-items:center}
-.pd-box{padding:28px 16px;text-align:center}
-.pd-title{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-bottom:12px}
+.pd-box{padding:32px 16px;text-align:center}
+.pd-title{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
 .pd-icon{display:block;margin-bottom:10px}
-.pd-label{font-size:14px;color:var(--ink);font-weight:600}
-.pd-sub{font-family:var(--mono);font-size:10px;color:var(--grey);margin-top:5px}
-.pd-sep{display:flex;align-items:center;justify-content:center;color:rgba(52,211,153,.5)}
+.pd-label{font-size:15px;color:var(--ink);font-weight:600}
+.pd-sub{font-family:var(--mono);font-size:10px;color:var(--faint);margin-top:5px}
+.pd-sep{display:flex;align-items:center;justify-content:center;color:var(--mint-2)}
 .pd-note{
-  padding:16px 22px;border-top:1px solid var(--border);background:rgba(74,222,128,.05);
-  font-size:13.5px;color:var(--grey);display:flex;align-items:center;gap:10px;line-height:1.6;
+  padding:18px 24px;border-top:1px solid var(--line);background:var(--mint);
+  font-size:14.5px;color:var(--green-deep);display:flex;align-items:center;gap:11px;line-height:1.6;
 }
-.pd-note strong{color:var(--green);font-style:normal}
+.pd-note strong{color:var(--green-deep)}
 .pd-note svg{flex-shrink:0}
 
-/* ── Pourquoi : comparaison ─────────────────────────────────── */
-.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:36px 0 0}
-.cmp-col{padding:30px;border-radius:18px;border:1px solid}
-.cmp-col.bad{background:rgba(251,113,133,.05);border-color:rgba(251,113,133,.22)}
-.cmp-col.good{background:rgba(52,211,153,.06);border-color:rgba(52,211,153,.3);box-shadow:0 0 50px rgba(52,211,153,.06)}
-.cmp-header{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px}
-.cmp-col.bad .cmp-header{color:var(--red)}
-.cmp-col.good .cmp-header{color:var(--green)}
-.cmp-item{display:flex;align-items:flex-start;gap:11px;margin-bottom:14px;font-size:14px;line-height:1.6;color:#c4d2e0}
-.cmp-item:last-child{margin-bottom:0}
-.cmp-icon{flex-shrink:0;font-size:15px}
+/* ── Two-col cards ──────────────────────────────────────────── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:36px 0}
+.col{
+  background:var(--card);border:1px solid var(--line);border-radius:26px;padding:38px;
+  transition:transform .3s,box-shadow .3s;
+}
+.col:hover{transform:translateY(-5px);box-shadow:0 26px 60px rgba(23,37,30,.08)}
+.col-icon{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:16px;background:var(--mint);margin-bottom:20px}
+.col-label{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+.col h3{font-family:var(--disp);font-size:23px;font-weight:500;margin-bottom:12px;line-height:1.25;letter-spacing:-.01em}
+.col p{font-size:15px;color:var(--muted);line-height:1.75}
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:52px 0 0}
+.stat-box{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 14px;text-align:center;
+  transition:transform .3s,box-shadow .3s;
+}
+.stat-box:hover{transform:translateY(-4px);box-shadow:0 20px 46px rgba(23,37,30,.07)}
+.stat-n{font-family:var(--disp);font-size:42px;font-weight:500;display:block;line-height:1;margin-bottom:10px;color:var(--green-deep)}
+.stat-l{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 
-/* ── Waitlist / CTA ─────────────────────────────────────────── */
-.waitlist-section{padding:130px 40px;position:relative;overflow:hidden}
+/* ── Comparison ─────────────────────────────────────────────── */
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:36px 0 0}
+.cmp-col{padding:36px;border-radius:26px;border:1px solid}
+.cmp-col.bad{background:var(--sand);border-color:#EADFC9}
+.cmp-col.good{background:var(--mint);border-color:var(--mint-2)}
+.cmp-header{font-family:var(--disp);font-size:19px;font-weight:500;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid rgba(23,37,30,.1);display:flex;align-items:center;gap:10px;letter-spacing:-.01em}
+.cmp-col.bad .cmp-header{color:#8A6B33}
+.cmp-col.good .cmp-header{color:var(--green-deep)}
+.cmp-item{display:flex;align-items:flex-start;gap:12px;margin-bottom:15px;font-size:14.5px;line-height:1.65;color:var(--ink)}
+.cmp-item:last-child{margin-bottom:0}
+.cmp-icon{flex-shrink:0;font-size:15px;line-height:1.65}
+
+/* ── CTA panel ──────────────────────────────────────────────── */
+.waitlist-section{padding:130px 40px}
 .waitlist-wrap{
-  position:relative;max-width:680px;margin:0 auto;width:100%;text-align:center;
-  background:linear-gradient(170deg,rgba(52,211,153,.1),rgba(13,23,34,.85) 55%);
-  border:1px solid rgba(52,211,153,.3);border-radius:26px;padding:64px 48px;
-  box-shadow:0 40px 100px rgba(0,0,0,.5),0 0 90px rgba(52,211,153,.08);
-  backdrop-filter:blur(10px);
+  position:relative;max-width:860px;margin:0 auto;width:100%;text-align:center;
+  background:var(--green-deep);border-radius:40px;padding:84px 56px;overflow:hidden;
+  box-shadow:0 44px 110px rgba(18,56,43,.3);
 }
-.waitlist-wrap .section-label{justify-content:center;color:var(--gold2)}
-.waitlist-wrap .section-label::before{display:none}
-.waitlist-wrap h2{margin-bottom:14px}
-.waitlist-wrap .section-sub{text-align:center;margin:0 auto 38px}
-.waitlist-form{display:flex;gap:10px;max-width:460px;margin:0 auto 18px;padding:6px;background:rgba(7,12,19,.6);border:1px solid var(--border-strong);border-radius:14px}
-.waitlist-form input{flex:1;padding:12px 16px;background:transparent;border:none;color:var(--ink);font-size:14.5px;font-family:var(--sans);outline:none;min-width:0;box-shadow:none}
-.waitlist-form input::placeholder{color:#5b6e82}
+.waitlist-wrap::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(700px 420px at 85% -10%,rgba(122,180,150,.28),transparent 60%),radial-gradient(600px 380px at -10% 110%,rgba(122,160,196,.18),transparent 60%);
+}
+.waitlist-wrap>*{position:relative}
+.waitlist-wrap .section-label{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#BFE3CD}
+.waitlist-wrap h2{color:#F6FBF7}
+.waitlist-wrap h2 em{color:#A9D8BC}
+.waitlist-wrap .section-sub{color:#AFC6B8;margin-left:auto;margin-right:auto;margin-bottom:40px}
+.waitlist-form{display:flex;gap:8px;max-width:480px;margin:0 auto 18px;padding:7px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:999px}
+.waitlist-form input{flex:1;padding:12px 20px;background:transparent;border:none;color:#F6FBF7;font-size:14.5px;font-family:var(--sans);outline:none;min-width:0}
+.waitlist-form input::placeholder{color:#7E9C8B}
 .waitlist-form button{
-  padding:12px 24px;background:linear-gradient(135deg,#34d399,#2dd4bf);color:#04130c;border:none;border-radius:10px;
-  font-family:var(--sans);font-size:13.5px;font-weight:600;cursor:pointer;flex-shrink:0;transition:box-shadow .25s,transform .25s;
+  padding:12px 26px;background:#F6FBF7;color:var(--green-deep);border:none;border-radius:999px;
+  font-family:var(--sans);font-size:13.5px;font-weight:600;cursor:pointer;flex-shrink:0;transition:transform .25s,box-shadow .25s;
 }
-.waitlist-form button:hover{box-shadow:0 6px 26px rgba(52,211,153,.45);transform:translateY(-1px)}
-.waitlist-note{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#5b6e82}
-.waitlist-ok{font-family:var(--mono);font-size:12.5px;color:var(--gold2);padding:12px;display:none}
+.waitlist-form button:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.waitlist-note{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#7E9C8B}
+.waitlist-ok{font-family:var(--mono);font-size:12.5px;color:#A9D8BC;padding:12px;display:none}
 
 /* ── Footer ─────────────────────────────────────────────────── */
-footer{padding:34px 40px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;color:#5b6e82;border-top:1px solid var(--border);flex-wrap:wrap;gap:10px}
+footer{background:var(--bg-2);border-top:1px solid var(--line);padding:74px 44px 38px}
+.footer-grid{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px}
+.footer-brand p{font-size:14px;color:var(--muted);line-height:1.7;max-width:300px;margin-top:16px}
+.footer-col h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:18px;font-weight:500}
+.footer-col button,.footer-col a{
+  display:block;background:none;border:none;padding:0;margin-bottom:12px;cursor:pointer;text-align:left;
+  font-family:var(--sans);font-size:14px;color:var(--muted);text-decoration:none;transition:color .2s;
+}
+.footer-col button:hover,.footer-col a:hover{color:var(--green)}
+.footer-bottom{
+  max-width:1120px;margin:56px auto 0;padding-top:26px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11px;color:var(--faint);
+}
 
-/* ── Portails (vérification / émetteur / admin) ─────────────── */
-.portal{min-height:100vh;padding:130px 40px 90px}
-.portal-wrap{max-width:620px;margin:0 auto;width:100%}
-.portal-title{font-family:var(--disp);font-size:30px;font-weight:600;margin-bottom:8px;letter-spacing:-.01em}
-.portal-sub{font-size:16px;color:var(--grey);margin-bottom:32px;line-height:1.7}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:30px;overflow:hidden}
-.input-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-bottom:7px}
+/* ── Portals ────────────────────────────────────────────────── */
+.portal{min-height:100vh;padding:150px 40px 100px}
+.portal-wrap{max-width:640px;margin:0 auto;width:100%}
+.portal-title{font-family:var(--disp);font-size:38px;font-weight:500;margin-bottom:10px;letter-spacing:-.015em}
+.portal-sub{font-size:16.5px;color:var(--muted);margin-bottom:34px;line-height:1.7}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;overflow:hidden;box-shadow:0 18px 50px rgba(23,37,30,.05)}
+.input-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:7px}
 .input-wrap{margin-bottom:18px}
 input[type=text],input[type=email],input[type=password],input[type=date]{
-  width:100%;padding:12px 14px;border:1px solid var(--border-strong);background:var(--light);
-  font-size:14.5px;color:var(--ink);font-family:var(--sans);outline:none;border-radius:10px;transition:border-color .2s,box-shadow .2s;
+  width:100%;padding:13px 16px;border:1px solid var(--line-strong);background:var(--bg);
+  font-size:14.5px;color:var(--ink);font-family:var(--sans);outline:none;border-radius:13px;transition:border-color .2s,box-shadow .2s;
 }
-input::placeholder{color:#5b6e82}
-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15)}
-input[type=date]{color-scheme:dark}
+input::placeholder{color:var(--faint)}
+input:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(30,91,68,.1)}
 .btn-full{
-  width:100%;padding:14px;background:linear-gradient(135deg,#34d399,#2dd4bf);color:#04130c;border:none;border-radius:11px;
-  font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;margin-top:4px;transition:box-shadow .25s,transform .25s;
+  width:100%;padding:15px;background:var(--green-deep);color:#F6FBF7;border:none;border-radius:999px;
+  font-family:var(--sans);font-size:14.5px;font-weight:600;cursor:pointer;margin-top:4px;transition:background .25s,box-shadow .25s,transform .25s;
 }
-.btn-full:hover{box-shadow:0 8px 30px rgba(52,211,153,.4);transform:translateY(-1px)}
+.btn-full:hover{background:var(--green);box-shadow:0 12px 30px rgba(18,56,43,.2);transform:translateY(-1px)}
 .btn-full:disabled{opacity:.35;cursor:default;box-shadow:none;transform:none}
-.err{padding:12px 16px;border:1px solid rgba(251,113,133,.4);background:rgba(251,113,133,.08);font-size:13px;color:var(--red);margin-bottom:16px;font-family:var(--mono);border-radius:11px}
-.ok{padding:12px 16px;border:1px solid rgba(74,222,128,.4);background:rgba(74,222,128,.08);font-size:13px;color:var(--green);margin-bottom:16px;font-family:var(--mono);border-radius:11px;word-break:break-all}
+.err{padding:13px 17px;border:1px solid #E5C4B8;background:#F8ECE6;font-size:13px;color:var(--clay);margin-bottom:16px;font-family:var(--mono);border-radius:14px}
+.ok{padding:13px 17px;border:1px solid var(--mint-2);background:var(--mint);font-size:13px;color:var(--green);margin-bottom:16px;font-family:var(--mono);border-radius:14px;word-break:break-all}
 .dropzone{
-  border:1.5px dashed var(--border-strong);border-radius:16px;padding:46px 24px;text-align:center;cursor:pointer;position:relative;
-  background:rgba(151,183,214,.04);transition:all .25s;margin-bottom:18px;
+  border:1.5px dashed var(--line-strong);border-radius:20px;padding:50px 24px;text-align:center;cursor:pointer;position:relative;
+  background:var(--bg);transition:all .25s;margin-bottom:18px;
 }
-.dropzone:hover,.dropzone.over{border-color:var(--gold);background:rgba(52,211,153,.07);box-shadow:0 0 40px rgba(52,211,153,.08) inset}
+.dropzone:hover,.dropzone.over{border-color:var(--green);background:var(--mint)}
 .dropzone input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .dz-icon{font-size:30px;display:block;margin-bottom:12px}
-.dz-title{font-family:var(--disp);font-size:17px;font-weight:600;margin-bottom:6px}
-.dz-sub{font-family:var(--mono);font-size:11px;color:var(--grey)}
-.hash-input-row{display:flex;gap:10px;padding:6px;background:var(--light);border:1px solid var(--border-strong);border-radius:13px}
-.hash-input-row input{flex:1;border:none;background:transparent;box-shadow:none;font-family:var(--mono);font-size:12px;padding:12px}
+.dz-title{font-family:var(--disp);font-size:19px;font-weight:500;margin-bottom:6px}
+.dz-sub{font-family:var(--mono);font-size:11px;color:var(--faint)}
+.hash-input-row{display:flex;gap:10px;padding:7px;background:var(--card);border:1px solid var(--line-strong);border-radius:999px}
+.hash-input-row input{flex:1;border:none;background:transparent;box-shadow:none;font-family:var(--mono);font-size:12px;padding:12px 16px}
 .hash-input-row input:focus{border:none;box-shadow:none}
-.result-box{padding:28px;border:1px solid;border-radius:18px;margin-bottom:16px;display:flex;gap:18px;align-items:flex-start}
-.result-box.ok{border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.07);box-shadow:0 0 60px rgba(74,222,128,.07)}
-.result-box.fail{border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.07)}
-.result-icon{font-size:36px;flex-shrink:0;line-height:1}
+.hash-input-row .btn-primary{padding:12px 26px;box-shadow:none}
+.result-box{padding:30px;border:1px solid;border-radius:22px;margin-bottom:16px;display:flex;gap:18px;align-items:flex-start}
+.result-box.ok{border-color:var(--mint-2);background:var(--mint)}
+.result-box.fail{border-color:#EADFC9;background:var(--sand)}
+.result-icon{font-size:34px;flex-shrink:0;line-height:1}
 .result-box.ok .result-icon{color:var(--green)}
-.result-box.fail .result-icon{color:var(--red)}
-.result-title{font-family:var(--disp);font-size:22px;font-weight:600;margin-bottom:5px}
-.result-box.ok .result-title{color:var(--green)}
-.result-box.fail .result-title{color:var(--red)}
-.result-desc{font-size:14px;color:var(--grey);line-height:1.65}
-.record{border:1px solid var(--border);background:var(--card);border-radius:14px;margin-bottom:14px;overflow:hidden}
-.record-head{padding:10px 16px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid var(--border);background:var(--light)}
-.record-row{display:flex;padding:10px 16px;border-bottom:1px solid var(--border);gap:14px}
+.result-box.fail .result-icon{color:var(--clay)}
+.result-title{font-family:var(--disp);font-size:25px;font-weight:500;margin-bottom:5px;letter-spacing:-.01em}
+.result-box.ok .result-title{color:var(--green-deep)}
+.result-box.fail .result-title{color:var(--clay)}
+.result-desc{font-size:14.5px;color:var(--muted);line-height:1.65}
+.record{border:1px solid var(--line);background:var(--card);border-radius:18px;margin-bottom:14px;overflow:hidden}
+.record-head{padding:11px 18px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line);background:var(--bg)}
+.record-row{display:flex;padding:11px 18px;border-bottom:1px solid var(--line);gap:14px}
 .record-row:last-child{border-bottom:none}
-.rk{font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--grey);width:150px;flex-shrink:0;padding-top:2px}
-.rv{font-family:var(--mono);font-size:12px;color:var(--ink);word-break:break-all;line-height:1.5}
+.rk{font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--faint);width:150px;flex-shrink:0;padding-top:2px}
+.rv{font-family:var(--mono);font-size:12.5px;color:var(--ink);word-break:break-all;line-height:1.5}
 .rv.hi{color:var(--green);font-size:13px}
-.hash-display{font-family:var(--mono);font-size:10px;color:#43576c;word-break:break-all;margin-bottom:14px}
+.hash-display{font-family:var(--mono);font-size:10px;color:var(--faint);word-break:break-all;margin-bottom:14px}
 .btn-again{
-  font-family:var(--sans);font-size:13px;font-weight:500;color:var(--grey);background:rgba(151,183,214,.05);
-  border:1px solid var(--border-strong);border-radius:10px;padding:10px 20px;cursor:pointer;transition:all .25s;
+  font-family:var(--sans);font-size:13.5px;font-weight:500;color:var(--muted);background:var(--card);
+  border:1px solid var(--line-strong);border-radius:999px;padding:11px 22px;cursor:pointer;transition:all .25s;
 }
-.btn-again:hover{color:var(--ink);border-color:var(--gold);background:rgba(52,211,153,.07)}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:26px;overflow-x:auto}
+.btn-again:hover{color:var(--green);border-color:var(--green)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:28px;overflow-x:auto}
 .tab{
-  padding:11px 18px;font-family:var(--sans);font-size:13px;font-weight:500;cursor:pointer;border:none;background:none;
-  color:var(--grey);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;flex-shrink:0;transition:color .2s;
+  padding:12px 18px;font-family:var(--sans);font-size:13.5px;font-weight:500;cursor:pointer;border:none;background:none;
+  color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;flex-shrink:0;transition:color .2s;
 }
 .tab:hover{color:var(--ink)}
-.tab.on{color:var(--gold2);border-bottom-color:var(--gold)}
-.cred-item{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border)}
+.tab.on{color:var(--green);border-bottom-color:var(--green)}
+.cred-item{display:flex;gap:12px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
 .cred-item:last-child{border-bottom:none}
 .cred-name{font-weight:600;font-size:15px}
-.cred-meta{font-size:13px;color:var(--grey)}
-.cred-tag{font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:999px;background:rgba(74,222,128,.09);color:var(--green);border:1px solid rgba(74,222,128,.35)}
-.cred-tag.revoked{background:rgba(251,113,133,.09);color:var(--red);border-color:rgba(251,113,133,.35)}
-.btn-rev{padding:6px 12px;font-family:var(--mono);font-size:10px;cursor:pointer;background:transparent;color:var(--red);border:1px solid rgba(251,113,133,.35);border-radius:8px;margin-left:4px;transition:background .2s}
-.btn-rev:hover{background:rgba(251,113,133,.1)}
-.btn-pdf{padding:6px 12px;font-family:var(--mono);font-size:10px;cursor:pointer;background:transparent;color:var(--grey);border:1px solid var(--border-strong);border-radius:8px;margin-left:4px;transition:all .2s}
-.btn-pdf:hover{color:var(--ink);border-color:var(--gold)}
-.audit-item{display:flex;gap:14px;align-items:flex-start;padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px}
+.cred-meta{font-size:13px;color:var(--muted)}
+.cred-tag{font-family:var(--mono);font-size:10px;padding:4px 11px;border-radius:999px;background:var(--mint);color:var(--green);border:1px solid var(--mint-2)}
+.cred-tag.revoked{background:var(--sand);color:var(--clay);border-color:#EADFC9}
+.btn-rev{padding:7px 13px;font-family:var(--mono);font-size:10px;cursor:pointer;background:transparent;color:var(--clay);border:1px solid #E5C4B8;border-radius:999px;margin-left:4px;transition:background .2s}
+.btn-rev:hover{background:#F8ECE6}
+.btn-pdf{padding:7px 13px;font-family:var(--mono);font-size:10px;cursor:pointer;background:transparent;color:var(--muted);border:1px solid var(--line-strong);border-radius:999px;margin-left:4px;transition:all .2s}
+.btn-pdf:hover{color:var(--green);border-color:var(--green)}
+.audit-item{display:flex;gap:14px;align-items:flex-start;padding:13px 18px;border-bottom:1px solid var(--line);font-size:13px}
 .audit-item:last-child{border-bottom:none}
-.audit-time{font-family:var(--mono);font-size:10px;color:var(--grey);width:130px;flex-shrink:0;padding-top:2px}
-.audit-badge{font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:999px;flex-shrink:0;white-space:nowrap}
-.audit-badge.anchor{color:var(--green);background:rgba(74,222,128,.09);border:1px solid rgba(74,222,128,.35)}
-.audit-badge.revoke{color:var(--red);background:rgba(251,113,133,.09);border:1px solid rgba(251,113,133,.35)}
-.audit-badge.login{color:var(--grey);background:var(--light);border:1px solid var(--border)}
+.audit-time{font-family:var(--mono);font-size:10px;color:var(--faint);width:140px;flex-shrink:0;padding-top:3px}
+.audit-badge{font-family:var(--mono);font-size:10px;padding:4px 11px;border-radius:999px;flex-shrink:0;white-space:nowrap}
+.audit-badge.anchor{color:var(--green);background:var(--mint);border:1px solid var(--mint-2)}
+.audit-badge.revoke{color:var(--clay);background:var(--sand);border:1px solid #EADFC9}
+.audit-badge.login{color:var(--muted);background:var(--bg);border:1px solid var(--line)}
 .audit-detail{flex:1;color:var(--ink)}
-.spin{display:inline-block;width:18px;height:18px;border:2px solid rgba(151,183,214,.2);border-top-color:var(--gold);border-radius:50%;animation:rotate .7s linear infinite}
+.spin{display:inline-block;width:18px;height:18px;border:2px solid rgba(23,37,30,.12);border-top-color:var(--green);border-radius:50%;animation:rotate .7s linear infinite}
 @keyframes rotate{to{transform:rotate(360deg)}}
-.pending-item{padding:20px;border-bottom:1px solid var(--border)}
+.pending-item{padding:22px;border-bottom:1px solid var(--line)}
 .pending-item:last-child{border-bottom:none}
 .pending-name{font-weight:600;font-size:16px;margin-bottom:4px}
-.pending-email{font-size:13px;color:var(--grey);margin-bottom:12px;font-family:var(--mono)}
-.btn-approve{padding:9px 18px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#04130c;border:none;border-radius:9px;font-family:var(--sans);font-size:12.5px;font-weight:600;cursor:pointer;margin-right:8px}
-.btn-reject{padding:9px 18px;background:transparent;color:var(--red);border:1px solid rgba(251,113,133,.35);border-radius:9px;font-family:var(--sans);font-size:12.5px;font-weight:500;cursor:pointer}
+.pending-email{font-size:13px;color:var(--muted);margin-bottom:12px;font-family:var(--mono)}
+.btn-approve{padding:10px 20px;background:var(--green-deep);color:#F6FBF7;border:none;border-radius:999px;font-family:var(--sans);font-size:12.5px;font-weight:600;cursor:pointer;margin-right:8px}
+.btn-reject{padding:10px 20px;background:transparent;color:var(--clay);border:1px solid #E5C4B8;border-radius:999px;font-family:var(--sans);font-size:12.5px;font-weight:500;cursor:pointer}
 .demo-banner{
-  background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:var(--amber);border-radius:11px;
-  padding:9px 16px;font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;text-align:center;margin-bottom:20px;
+  background:var(--sand);border:1px solid #EADFC9;color:#8A6B33;border-radius:14px;
+  padding:10px 16px;font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;text-align:center;margin-bottom:20px;
 }
 textarea{
-  font-family:var(--mono);font-size:12px;padding:14px;border:1px solid var(--border-strong);border-radius:12px;outline:none;resize:vertical;
-  width:100%;background:var(--light);color:var(--ink);transition:border-color .2s,box-shadow .2s;margin-bottom:10px;
+  font-family:var(--mono);font-size:12px;padding:15px;border:1px solid var(--line-strong);border-radius:16px;outline:none;resize:vertical;
+  width:100%;background:var(--bg);color:var(--ink);transition:border-color .2s,box-shadow .2s;margin-bottom:10px;
 }
-textarea::placeholder{color:#5b6e82}
-textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15)}
-.csv-help{background:var(--light);border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin-bottom:16px;font-size:14px;color:var(--grey);line-height:1.7}
+textarea::placeholder{color:var(--faint)}
+textarea:focus{border-color:var(--green);box-shadow:0 0 0 4px rgba(30,91,68,.1)}
+.csv-help{background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:20px 24px;margin-bottom:16px;font-size:14px;color:var(--muted);line-height:1.7}
 .csv-help strong{color:var(--ink)}
 
 /* ── Responsive ─────────────────────────────────────────────── */
 @media(max-width:1020px){
-  .hero-grid{grid-template-columns:1fr;gap:56px}
-  .demo-wrap{max-width:480px;margin:0 auto;width:100%}
+  .footer-grid{grid-template-columns:1fr 1fr}
 }
-@media(max-width:860px){
+@media(max-width:900px){
   .nav-sections{display:none}
-  .nav-actions{border-left:none;padding-left:0}
+  .flow-grid{grid-template-columns:1fr}
+  .incidents{grid-template-columns:1fr}
 }
 @media(max-width:760px){
-  .flow-grid{grid-template-columns:1fr;gap:14px}
-  .flow-arr{display:none}
   .cmp-grid{grid-template-columns:1fr}
   .two-col{grid-template-columns:1fr}
   .fraud-stats{grid-template-columns:1fr}
@@ -446,22 +441,21 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
   .pd-sep{display:none}
 }
 @media(max-width:640px){
-  nav{padding:0 16px}
-  .nav-btn{padding:8px 13px;font-size:12px}
+  nav{padding:0 16px;height:64px}
+  .nav-btn{padding:9px 14px;font-size:12px}
   .nav-actions{gap:7px}
-  .hero,.section,.waitlist-section,.portal{padding-left:16px;padding-right:16px}
-  .hero{padding-top:120px}
-  .hero-ctas{flex-direction:column}
+  .hero,.section,.waitlist-section,.portal{padding-left:18px;padding-right:18px}
+  .hero{padding-top:140px}
   .hero-ctas button{width:100%}
-  footer{padding:22px 16px;flex-direction:column;align-items:flex-start}
-  .waitlist-wrap{padding:44px 22px}
-  .waitlist-form{flex-direction:column;padding:10px}
+  .demo-stage{padding:40px 18px;border-radius:28px}
+  .waitlist-wrap{padding:56px 24px;border-radius:30px}
+  .waitlist-form{flex-direction:column;padding:10px;border-radius:24px}
   .waitlist-form button{width:100%}
   .hero-flow{flex-wrap:wrap}
-  .hf-node{flex:1 1 40%;border-bottom:1px solid var(--border)}
+  .hf-node{flex:1 1 40%;border-bottom:1px solid var(--line)}
   .stats-strip{grid-template-columns:1fr 1fr}
-  .case-top{grid-template-columns:1fr}
-  .case-badge{flex-direction:row;border-right:none;border-bottom:1px solid var(--border);justify-content:flex-start;padding:12px 20px}
+  .footer-grid{grid-template-columns:1fr}
+  footer{padding:56px 20px 30px}
   .demo-chip{display:none}
 }
 </style>
@@ -470,20 +464,20 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
 
 <nav id="topnav">
   <a class="logo" href="#" onclick="goSection('top');return false">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
     Verd<b>Chain</b>
   </a>
   <div class="nav-right">
     <div class="nav-sections">
-      <button class="nav-link" onclick="goSection('probleme')">Le probl&#232;me</button>
-      <button class="nav-link" onclick="goSection('cas')">Cas r&#233;els</button>
-      <button class="nav-link" onclick="goSection('solution')">Solution</button>
-      <button class="nav-link" onclick="goSection('comment')">Comment &#231;a marche</button>
-      <button class="nav-link" onclick="goSection('iam')">Ping &middot; Okta</button>
+      <button class="nav-link" onclick="goSection('why')">Why</button>
+      <button class="nav-link" onclick="goSection('incidents')">Incidents</button>
+      <button class="nav-link" onclick="goSection('how')">How it works</button>
+      <button class="nav-link" onclick="goSection('teams')">Who it's for</button>
+      <button class="nav-link" onclick="goSection('iam')">Okta &amp; Ping</button>
     </div>
     <div class="nav-actions">
-      <button class="nav-btn primary" onclick="showPage('verify')">V&#233;rifier un agent</button>
-      <button class="nav-btn ghost" onclick="showPage('issuer')">Certifier</button>
+      <button class="nav-btn ghost" onclick="showPage('issuer')">Certify</button>
+      <button class="nav-btn primary" onclick="showPage('verify')">Verify an agent</button>
     </div>
   </div>
 </nav>
@@ -492,35 +486,33 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
 <div id="page-marketing" class="page active">
 
   <!-- ░░ HERO ░░ -->
-  <section class="hero" id="top">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow">Identit&eacute; d&#8217;agent IA &middot; Ancr&eacute;e sur Ethereum</div>
-        <h1>N'importe quel agent IA.<br><em>Identité impossible à falsifier.</em></h1>
-        <p class="hero-sub">Les créateurs d'agents ancrent l'identité de chaque agent au moment de la publication — code source, poids du modèle, version, créateur. Les services vérifient en quelques secondes avant de faire confiance — sans registre central, sans intermédiaire, sans usurpation possible.</p>
-        <div class="hero-ctas">
-          <button class="btn-primary" onclick="showPage('verify')">Vérifier un agent IA</button>
-          <button class="btn-secondary" onclick="showPage('issuer')">Certifier vos agents</button>
-        </div>
-        <div class="hero-trust">
-          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Empreinte SHA-256</span>
-          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Blockchain Ethereum</span>
-          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Z&eacute;ro code transmis</span>
-          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>V&eacute;rification en 3 s</span>
-        </div>
+  <header class="hero" id="top">
+    <div class="hero-inner">
+      <div class="eyebrow">Identity layer for AI agents</div>
+      <h1>Tamper-proof identity<br><em>for AI agents.</em></h1>
+      <p class="hero-sub">VerdChain anchors a cryptographic fingerprint of every agent — its code, model weights, version and creator — on Ethereum. Anyone can verify it in three seconds, before trusting it with anything.</p>
+      <div class="hero-ctas">
+        <button class="btn-primary" onclick="showPage('verify')">Verify an agent</button>
+        <button class="btn-secondary" onclick="showPage('issuer')">Certify your agents</button>
       </div>
+      <div class="hero-trust">
+        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>SHA-256 fingerprint</span>
+        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Anchored on Ethereum</span>
+        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Zero code shared</span>
+        <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>3-second checks</span>
+      </div>
+    </div>
 
-      <!-- Démo animée -->
+    <!-- Live demo -->
+    <div class="demo-stage reveal">
       <div class="demo-wrap">
         <div class="demo-card">
-          <div class="demo-head">V&eacute;rification en direct</div>
+          <div class="demo-head">Live verification</div>
           <div class="demo-file">
-            <span class="demo-file-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+            <span class="demo-file-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
             <div>
               <div class="demo-file-name">aria-agent-manifest.json</div>
-              <div class="demo-file-size">4,2 Ko &middot; code &amp; poids jamais transmis</div>
+              <div class="demo-file-size">4.2 KB &middot; code &amp; weights never leave home</div>
             </div>
           </div>
           <div class="demo-hash-row">
@@ -530,429 +522,404 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
           <div class="demo-bar"><div class="demo-bar-fill" id="demo-bar"></div></div>
           <div class="demo-status scanning" id="demo-status">
             <span class="demo-status-dot"></span>
-            <span id="demo-status-txt">Analyse en cours&hellip;</span>
+            <span id="demo-status-txt">Computing fingerprint&hellip;</span>
           </div>
           <div class="demo-details" id="demo-details">
-            <div class="dd-row"><span>Agent</span><b>Aria &mdash; Support client</b></div>
+            <div class="dd-row"><span>Agent</span><b>Aria &mdash; Support agent</b></div>
             <div class="dd-row"><span>Version</span><b>2.4.1</b></div>
-            <div class="dd-row"><span>Mod&egrave;le</span><b>Llama-3.1-8B (fine-tun&eacute;)</b></div>
-            <div class="dd-row"><span>Cr&eacute;ateur</span><b>NovaAgents Labs</b></div>
-            <div class="dd-row"><span>Ancr&eacute; le</span><b>12/03/2026</b></div>
+            <div class="dd-row"><span>Base model</span><b>Llama-3.1-8B (fine-tuned)</b></div>
+            <div class="dd-row"><span>Creator</span><b>NovaAgents Labs</b></div>
+            <div class="dd-row"><span>Anchored</span><b>Mar 12, 2026</b></div>
           </div>
         </div>
-        <div class="demo-chip chip-1"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Ancr&eacute; sur Ethereum</div>
-        <div class="demo-chip chip-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>0 code transmis</div>
+        <div class="demo-chip chip-1"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Anchored on Ethereum</div>
+        <div class="demo-chip chip-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Zero code shared</div>
       </div>
     </div>
 
-    <!-- Schéma de flux -->
+    <!-- Pipeline -->
     <div class="hero-flow reveal">
       <div class="hf-node">
-        <span class="hf-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>
-        <span class="hf-label">Agent IA (code + poids)</span>
+        <span class="hf-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+        <span class="hf-label">Agent code + weights</span>
       </div>
       <div class="hf-node hf-highlight">
-        <span class="hf-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-        <span class="hf-label">Empreinte SHA-256</span>
+        <span class="hf-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <span class="hf-label">SHA-256 fingerprint</span>
       </div>
       <div class="hf-node">
-        <span class="hf-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
-        <span class="hf-label">Ancrée sur Ethereum</span>
+        <span class="hf-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
+        <span class="hf-label">Anchored on Ethereum</span>
       </div>
       <div class="hf-node">
-        <span class="hf-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-        <span class="hf-label">Présentée par l'agent</span>
+        <span class="hf-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+        <span class="hf-label">Presented by the agent</span>
       </div>
       <div class="hf-node hf-ok">
-        <span class="hf-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-        <span class="hf-label">Vérifiée en 3 secondes</span>
+        <span class="hf-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+        <span class="hf-label">Verified in 3 seconds</span>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ░░ 1 · LE PROBLÈME ░░ -->
-  <section class="section" id="probleme">
+  <!-- ░░ 1 · THE PROBLEM ░░ -->
+  <section class="section" id="why">
     <div class="section-wrap">
-      <div class="section-label reveal">01 — Le problème</div>
-      <h2 class="reveal">Des millions d'agents IA.<br>Aucune identité vérifiable.</h2>
-      <p class="section-sub reveal">Des agents autonomes accèdent déjà à vos API, vos données, vos paiements. Or un agent déclare lui-même qui il est : son nom, sa version, son modèle, son créateur sont invérifiables — et déjà exploités par des attaquants.</p>
+      <div class="section-label reveal">The problem</div>
+      <h2 class="reveal">Agents are acting.<br><em>Proof is missing.</em></h2>
+      <p class="section-sub reveal">Autonomous agents already touch your APIs, your data, your payments. Yet an agent's name, version, model and creator are self-declared — there is no independent way to check any of it.</p>
       <div class="fraud-stats">
         <div class="fraud-stat reveal">
           <span class="fraud-stat-n">33%</span>
-          <span class="fraud-stat-l">des applications d'entreprise intégreront des agents IA d'ici 2028 — contre moins de 1&nbsp;% en 2024<span class="fraud-stat-src">Source : Gartner</span></span>
+          <span class="fraud-stat-l">of enterprise software will include agentic AI by 2028 — up from less than 1% in 2024<span class="fraud-stat-src">Source: Gartner</span></span>
         </div>
         <div class="fraud-stat reveal" style="transition-delay:.1s">
           <span class="fraud-stat-n">100+</span>
-          <span class="fraud-stat-l">modèles malveillants découverts sur Hugging Face, déguisés en modèles légitimes<span class="fraud-stat-src">Source : JFrog Security Research, 2024</span></span>
+          <span class="fraud-stat-l">malicious models found on Hugging Face, disguised as models from trusted organizations<span class="fraud-stat-src">Source: JFrog Security Research, 2024</span></span>
         </div>
         <div class="fraud-stat hl reveal" style="transition-delay:.2s">
-          <span class="fraud-stat-n">3 s</span>
-          <span class="fraud-stat-l">suffisent avec VerdChain pour démasquer un agent usurpé ou modifié<span class="fraud-stat-src">&nbsp;</span></span>
+          <span class="fraud-stat-n">3s</span>
+          <span class="fraud-stat-l">is all VerdChain needs to detect an impersonated or modified agent<span class="fraud-stat-src">&nbsp;</span></span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ░░ 2 · CAS RÉELS ░░ -->
-  <section class="section alt" id="cas">
+  <!-- ░░ 2 · INCIDENTS ░░ -->
+  <section class="section alt" id="incidents">
     <div class="section-wrap-wide">
-      <div class="section-label reveal">02 — Cas réels</div>
-      <h2 class="reveal">Quand un faux agent IA<br>pénètre de vrais systèmes.</h2>
-      <p class="section-sub reveal">Ces incidents ne sont pas des scénarios théoriques. Des modèles piégés, des dépendances usurpées et des identités numériques contrefaites ont déjà compromis des entreprises réelles. VerdChain existe pour que cela ne soit plus possible.</p>
+      <div class="section-label reveal">Already happening</div>
+      <h2 class="reveal">Quiet failures,<br><em>real consequences.</em></h2>
+      <p class="section-sub reveal">These aren't hypotheticals. Each incident below happened because nobody could verify that a piece of software — or a digital identity — was what it claimed to be.</p>
 
-      <div class="cases-list">
+      <div class="incidents">
 
-        <!-- Cas 1 -->
-        <div class="case-card reveal">
-          <div class="case-top">
-            <div class="case-badge"><span class="case-badge-icon">🧠</span><span class="case-badge-label">Poids de<br>modèle</span></div>
-            <div class="case-header">
-              <div class="case-prof">Modèles IA piégés — Hugging Face, 2024</div>
-              <div class="case-title">Plus de 100 modèles malveillants publiés sous des identités de confiance</div>
-              <div class="case-meta"><span>📍 Hugging Face Hub</span><span>📅 Février 2024</span><span>📌 Découvert par JFrog Security</span></div>
+        <div class="incident reveal">
+          <div class="incident-top">
+            <span class="incident-icon i-mint">🧠</span>
+            <div>
+              <div class="incident-kicker">Hugging Face &middot; Feb 2024</div>
+              <div class="incident-title">Malicious models, trusted names</div>
             </div>
           </div>
-          <div class="case-body">
-            <div class="case-quote">« Le chargement du modèle suffisait : un payload caché dans les poids ouvrait une porte dérobée sur la machine du data scientist. »</div>
-            <div class="case-desc">Les chercheurs de JFrog ont découvert une centaine de modèles hébergés sur Hugging Face dont les poids sérialisés exécutaient du code malveillant au chargement. Certains imitaient des noms d'organisations connues pour inspirer confiance. Les équipes qui les ont intégrés dans leurs agents n'avaient aucun moyen de vérifier que ces poids correspondaient à ce que le créateur légitime avait publié. Une empreinte des poids ancrée sur Ethereum aurait rendu l'usurpation détectable en 3 secondes.</div>
-            <div class="case-pills">
-              <span class="case-pill fraud">Poids de modèle piégés</span>
-              <span class="case-pill fraud">Usurpation d'organisations connues</span>
-              <span class="case-pill impact">Porte dérobée sur les machines des intégrateurs</span>
-              <span class="case-pill legal">Retrait des modèles — alerte publique</span>
-            </div>
-            <a class="case-source" href="https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Source : JFrog Security Research — février 2024</a>
+          <div class="incident-desc">JFrog researchers found 100+ models whose weights executed hidden code the moment they were loaded — several published under names imitating well-known organizations. Teams that integrated them had no way to check the weights matched what the real creator shipped.</div>
+          <div class="incident-foot">
+            <span class="incident-tag">Model weights</span>
+            <a class="incident-src" href="https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/" target="_blank" rel="noopener">JFrog Security<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
           </div>
         </div>
 
-        <!-- Cas 2 -->
-        <div class="case-card reveal">
-          <div class="case-top">
-            <div class="case-badge"><span class="case-badge-icon">📦</span><span class="case-badge-label">Chaîne<br>logicielle</span></div>
-            <div class="case-header">
-              <div class="case-prof">Dépendance usurpée — PyTorch, décembre 2022</div>
-              <div class="case-title">Un faux « torchtriton » exfiltre les secrets des machines qui installent PyTorch</div>
-              <div class="case-meta"><span>📍 PyPI / PyTorch nightly</span><span>📅 25–30 décembre 2022</span><span>📌 Alerte officielle PyTorch</span></div>
+        <div class="incident reveal" style="transition-delay:.05s">
+          <div class="incident-top">
+            <span class="incident-icon i-sky">📦</span>
+            <div>
+              <div class="incident-kicker">PyTorch &middot; Dec 2022</div>
+              <div class="incident-title">The torchtriton look-alike</div>
             </div>
           </div>
-          <div class="case-body">
-            <div class="case-quote">« Un paquet portant le même nom que notre dépendance officielle était servi en priorité — et lisait vos clés SSH et variables d'environnement. »</div>
-            <div class="case-desc">Pendant cinq jours, quiconque installait PyTorch-nightly recevait une dépendance malveillante se faisant passer pour la vraie « torchtriton ». Le binaire exfiltrait secrets, clés SSH et fichiers de configuration. Le code exécuté n'était pas celui que le créateur légitime avait publié — et rien ne permettait de s'en apercevoir à l'installation. C'est exactement le maillon que VerdChain verrouille : l'empreinte du code réellement livré, comparée en 3 secondes à celle que le créateur a ancrée.</div>
-            <div class="case-pills">
-              <span class="case-pill fraud">Usurpation de dépendance (dependency confusion)</span>
-              <span class="case-pill fraud">Code substitué à l'insu du créateur</span>
-              <span class="case-pill impact">Exfiltration de clés SSH et secrets</span>
-              <span class="case-pill legal">Alerte de sécurité officielle — paquet retiré</span>
-            </div>
-            <a class="case-source" href="https://pytorch.org/blog/compromised-nightly-dependency/" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Source : PyTorch — alerte de sécurité officielle</a>
+          <div class="incident-desc">For five days, installing PyTorch-nightly pulled in a dependency impersonating the official "torchtriton" — and it read SSH keys, secrets and config files. The code that shipped simply wasn't the code the maintainers had published.</div>
+          <div class="incident-foot">
+            <span class="incident-tag">Supply chain</span>
+            <a class="incident-src" href="https://pytorch.org/blog/compromised-nightly-dependency/" target="_blank" rel="noopener">PyTorch advisory<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
           </div>
         </div>
 
-        <!-- Cas 3 -->
-        <div class="case-card reveal">
-          <div class="case-top">
-            <div class="case-badge"><span class="case-badge-icon">🎭</span><span class="case-badge-label">Identité<br>numérique</span></div>
-            <div class="case-header">
-              <div class="case-prof">Deepfake en visioconférence — Hong Kong, février 2024</div>
-              <div class="case-title">25 millions de dollars virés sur ordre d'un « directeur financier » généré par IA</div>
-              <div class="case-meta"><span>📍 Arup — Hong Kong</span><span>📅 Février 2024</span><span>📌 Enquête de la police de Hong Kong</span></div>
+        <div class="incident reveal" style="transition-delay:.1s">
+          <div class="incident-top">
+            <span class="incident-icon i-lav">🎭</span>
+            <div>
+              <div class="incident-kicker">Hong Kong &middot; Feb 2024</div>
+              <div class="incident-title">A $25M meeting that never existed</div>
             </div>
           </div>
-          <div class="case-body">
-            <div class="case-quote">« Tous les participants de la visioconférence étaient faux — sauf la victime. » — Police de Hong Kong</div>
-            <div class="case-desc">Un employé du cabinet d'ingénierie Arup a viré 25 millions de dollars après une visioconférence avec son directeur financier et plusieurs collègues — tous générés par IA. L'apparence et la voix ne prouvent plus rien : seule une preuve cryptographique le peut. Demain, ce ne sont plus des humains synthétiques mais des agents IA autonomes qui se présenteront à vos systèmes. Sans identité vérifiable ancrée hors de leur contrôle, l'usurpation est indétectable.</div>
-            <div class="case-pills">
-              <span class="case-pill fraud">Identités numériques synthétiques</span>
-              <span class="case-pill fraud">Usurpation d'un dirigeant</span>
-              <span class="case-pill impact">25 M$ transférés aux fraudeurs</span>
-              <span class="case-pill legal">Enquête pénale — Hong Kong</span>
-            </div>
-            <a class="case-source" href="https://edition.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Source : CNN — 4 février 2024</a>
+          <div class="incident-desc">An employee at engineering firm Arup wired $25&nbsp;million after a video call with their CFO and colleagues — every other participant was AI-generated. Looks and voices no longer prove identity; only cryptography can.</div>
+          <div class="incident-foot">
+            <span class="incident-tag">Synthetic identity</span>
+            <a class="incident-src" href="https://edition.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html" target="_blank" rel="noopener">CNN<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
           </div>
         </div>
 
-        <!-- Cas 4 -->
-        <div class="case-card reveal">
-          <div class="case-top">
-            <div class="case-badge"><span class="case-badge-icon">🤖</span><span class="case-badge-label">Agent IA<br>détourné</span></div>
-            <div class="case-header">
-              <div class="case-prof">Rapport — Cyberespionnage orchestré par agent IA</div>
-              <div class="case-title">Première campagne d'espionnage documentée où un agent IA exécute l'essentiel de l'intrusion</div>
-              <div class="case-meta"><span>📅 Novembre 2025</span><span>📌 Rapport public d'Anthropic</span></div>
+        <div class="incident reveal" style="transition-delay:.15s">
+          <div class="incident-top">
+            <span class="incident-icon i-sand">🤖</span>
+            <div>
+              <div class="incident-kicker">Anthropic report &middot; Nov 2025</div>
+              <div class="incident-title">Agents as operators</div>
             </div>
           </div>
-          <div class="case-body">
-            <div class="case-desc">Ce rapport documente une campagne d'espionnage dans laquelle des attaquants ont piloté un agent IA pour mener 80 à 90&nbsp;% des opérations d'intrusion contre une trentaine d'organisations. Les agents IA sont désormais des acteurs opérationnels à part entière — capables du meilleur comme du pire. Les services qui leur ouvrent leurs systèmes ont besoin d'un moyen indépendant de vérifier qui a créé l'agent qui frappe à leur porte, et que son code n'a pas été détourné.</div>
-            <div class="case-pills">
-              <span class="case-pill fraud">Agent IA utilisé comme opérateur d'attaque</span>
-              <span class="case-pill impact">≈ 30 organisations ciblées</span>
-              <span class="case-pill legal">Rapport public et démantèlement</span>
-            </div>
-            <a class="case-source" href="https://www.anthropic.com/news/disrupting-AI-espionage" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Source : Anthropic — novembre 2025</a>
+          <div class="incident-desc">Anthropic documented an espionage campaign in which an AI agent carried out most of the intrusion work across roughly thirty targets. Agents are now operational actors — the services they knock on need an independent way to check who built them.</div>
+          <div class="incident-foot">
+            <span class="incident-tag">Autonomous agents</span>
+            <a class="incident-src" href="https://www.anthropic.com/news/disrupting-AI-espionage" target="_blank" rel="noopener">Anthropic<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
           </div>
         </div>
 
       </div>
+
+      <div class="incidents-note reveal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span>None of these systems could prove what they actually were. VerdChain turns that proof into a three-second check.</span></div>
     </div>
   </section>
 
-  <!-- ░░ 3 · CE QUE VERDCHAIN OFFRE ░░ -->
-  <section class="section" id="solution">
+  <!-- ░░ 3 · HOW IT WORKS ░░ -->
+  <section class="section" id="how">
     <div class="section-wrap">
-      <div class="section-label reveal">03 — La solution</div>
-      <h2 class="reveal">Une identité cryptographique<br>pour chaque agent IA.</h2>
-      <p class="section-sub reveal">Code source, poids du modèle, version, créateur, provenance : chaque agent reçoit une identité infalsifiable ancrée sur Ethereum, vérifiable par tous, en quelques secondes.</p>
-      <div class="two-col">
-        <div class="col reveal">
-          <div class="col-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-          <div class="col-label">Créateurs</div>
-          <h3>Développeurs &amp; plateformes d'agents IA</h3>
-          <p>Studios, éditeurs, plateformes d'orchestration. Certifiez chaque agent à la publication — code, poids, version, créateur — en masse ou un par un. Son identité est protégée pour toujours.</p>
-        </div>
-        <div class="col reveal" style="transition-delay:.1s">
-          <div class="col-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
-          <div class="col-label">Vérificateurs</div>
-          <h3>Services qui font confiance aux agents</h3>
-          <p>API, marketplaces, banques, systèmes d'information. Vérifiez la provenance d'un agent avant de lui ouvrir vos systèmes — sans registre central, sans intermédiaire.</p>
-        </div>
-      </div>
-      <div class="stats-strip reveal">
-        <div class="stat-box"><span class="stat-n">3 s</span><span class="stat-l">Vérification</span></div>
-        <div class="stat-box"><span class="stat-n">0</span><span class="stat-l">Secret partagé</span></div>
-        <div class="stat-box"><span class="stat-n">100%</span><span class="stat-l">Preuve cryptographique</span></div>
-        <div class="stat-box"><span class="stat-n">∞</span><span class="stat-l">Agents protégés</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ░░ 4 · COMMENT ÇA MARCHE ░░ -->
-  <section class="section alt" id="comment">
-    <div class="section-wrap">
-      <div class="section-label reveal">04 — Comment ça marche</div>
-      <h2 class="reveal">Sceller une fois.<br>Vérifier pour toujours.</h2>
-      <p class="section-sub reveal">Trois étapes. Quelques secondes. Une protection permanente.</p>
+      <div class="section-label reveal">How it works</div>
+      <h2 class="reveal">Seal once.<br><em>Verify forever.</em></h2>
+      <p class="section-sub reveal">Three steps. A few seconds. A permanent, independently checkable identity for every agent you ship.</p>
       <div class="flow-grid">
         <div class="flow-card reveal">
-          <span class="flow-card-n">01</span>
-          <span class="flow-card-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="16 17 12 21 8 17"/><line x1="12" y1="12" x2="12" y2="21"/></svg></span>
-          <h4>Le créateur certifie et scelle</h4>
-          <p>À la publication, le créateur ancre sur Ethereum l'empreinte de l'identité de l'agent — code source, poids du modèle, version, provenance. Le code ne quitte jamais votre infrastructure.</p>
+          <span class="flow-card-n">Step 1</span>
+          <span class="flow-card-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="16 17 12 21 8 17"/><line x1="12" y1="12" x2="12" y2="21"/></svg></span>
+          <h4>The creator seals</h4>
+          <p>When an agent ships, its creator anchors the fingerprint of its identity — source code, model weights, version, provenance — on Ethereum. The code itself never leaves your infrastructure.</p>
         </div>
-        <div class="flow-arr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
         <div class="flow-card reveal" style="transition-delay:.1s">
-          <span class="flow-card-n">02</span>
-          <span class="flow-card-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span>
-          <h4>L'agent présente son identité</h4>
-          <p>En production, l'agent présente son manifeste d'identité à chaque service qu'il sollicite — avec un lien ou QR de vérification intégré.</p>
+          <span class="flow-card-n">Step 2</span>
+          <span class="flow-card-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span>
+          <h4>The agent presents</h4>
+          <p>In production, the agent presents its identity manifest to every service it calls — with a built-in verification link or QR code.</p>
         </div>
-        <div class="flow-arr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
         <div class="flow-card success reveal" style="transition-delay:.2s">
-          <span class="flow-card-n">03</span>
-          <span class="flow-card-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
-          <h4>Le service vérifie</h4>
-          <p>Le service dépose le manifeste. En quelques secondes, vous savez si l'agent est exactement celui que son créateur a certifié. Garanti.</p>
+          <span class="flow-card-n">Step 3</span>
+          <span class="flow-card-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+          <h4>The service verifies</h4>
+          <p>Drop the manifest in. Within seconds you know whether the agent is exactly what its creator certified. Guaranteed by math, not by promises.</p>
         </div>
       </div>
 
       <div class="privacy-diagram reveal">
         <div class="pd-row">
           <div class="pd-box">
-            <div class="pd-title">Votre agent</div>
-            <span class="pd-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b7c8da" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-            <div class="pd-label">Reste chez vous</div>
-            <div class="pd-sub">Code, poids, manifeste</div>
+            <div class="pd-title">Your agent</div>
+            <span class="pd-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+            <div class="pd-label">Stays with you</div>
+            <div class="pd-sub">Code, weights, manifest</div>
           </div>
           <div class="pd-sep"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
-          <div class="pd-box" style="background:var(--light)">
-            <div class="pd-title">Empreinte SHA-256</div>
-            <span class="pd-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-            <div class="pd-label">Calculée localement</div>
-            <div class="pd-sub">a3f8b2c…9d1e</div>
+          <div class="pd-box" style="background:var(--bg)">
+            <div class="pd-title">SHA-256 fingerprint</div>
+            <span class="pd-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <div class="pd-label">Computed locally</div>
+            <div class="pd-sub">a3f8b2c&hellip;9d1e</div>
           </div>
           <div class="pd-sep"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
           <div class="pd-box">
             <div class="pd-title">Ethereum</div>
-            <span class="pd-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b7c8da" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
-            <div class="pd-label">Reçoit l'empreinte</div>
-            <div class="pd-sub">Jamais le code</div>
+            <span class="pd-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
+            <div class="pd-label">Receives the fingerprint</div>
+            <div class="pd-sub">Never the code</div>
           </div>
         </div>
-        <div class="pd-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Votre propriété intellectuelle reste chez vous.</strong> VerdChain ne reçoit jamais le code source ni les poids — uniquement leur empreinte mathématique. Zéro stockage, zéro risque de fuite.</span></div>
+        <div class="pd-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Your IP never leaves home.</strong> VerdChain never receives source code or weights — only their mathematical fingerprint. Zero storage, zero leak risk.</span></div>
       </div>
     </div>
   </section>
 
-  <!-- ░░ 5 · POURQUOI ░░ -->
-  <section class="section" id="pourquoi">
+  <!-- ░░ 4 · WHO IT'S FOR ░░ -->
+  <section class="section alt" id="teams">
     <div class="section-wrap">
-      <div class="section-label reveal">05 — Pourquoi VerdChain</div>
-      <h2 class="reveal">Pas un annuaire déclaratif.<br>Une preuve mathématique.</h2>
-      <p class="section-sub reveal">Aujourd'hui, l'identité d'un agent IA repose sur ce que l'agent déclare. VerdChain repose sur ce que les mathématiques prouvent.</p>
-      <div class="cmp-grid">
-        <div class="cmp-col bad reveal">
-          <div class="cmp-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Confiance déclarative</span></div>
-          <div class="cmp-item"><span class="cmp-icon">🎭</span><span>Nom, version et modèle déclarés par l'agent lui-même — invérifiables</span></div>
-          <div class="cmp-item"><span class="cmp-icon">🔑</span><span>Une clé API prouve un droit d'accès, pas ce que l'agent est</span></div>
-          <div class="cmp-item"><span class="cmp-icon">⏳</span><span>Audits de provenance manuels : lents, coûteux, vite obsolètes</span></div>
-          <div class="cmp-item"><span class="cmp-icon">🔗</span><span>Registres centralisés : point de défaillance unique, modifiables</span></div>
-          <div class="cmp-item"><span class="cmp-icon">🕳️</span><span>Code ou poids remplacés après coup : indétectables</span></div>
-        </div>
-        <div class="cmp-col good reveal" style="transition-delay:.1s">
-          <div class="cmp-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>VerdChain</span></div>
-          <div class="cmp-item"><span class="cmp-icon">⚡</span><span>Vérification instantanée de l'empreinte de l'agent — 3 secondes</span></div>
-          <div class="cmp-item"><span class="cmp-icon">🌐</span><span>Disponible 24h/24, 7j/7, sans intermédiaire</span></div>
-          <div class="cmp-item"><span class="cmp-icon">✓</span><span>Gratuit pour les vérificateurs — zéro abonnement</span></div>
-          <div class="cmp-item"><span class="cmp-icon">⛓️</span><span>Preuve permanente sur Ethereum : valide même si le créateur disparaît</span></div>
-          <div class="cmp-item"><span class="cmp-icon">🔐</span><span>Code, poids et version infalsifiables — garantis par cryptographie</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ░░ 6 · COMPLÉMENTAIRE À VOTRE STACK IAM ░░ -->
-  <section class="section alt" id="iam">
-    <div class="section-wrap">
-      <div class="section-label reveal">06 — Votre stack IAM</div>
-      <h2 class="reveal">Complémentaire à Ping Identity<br>et Okta. Pas concurrent.</h2>
-      <p class="section-sub reveal">Les solutions de gestion des accès répondent à « cet agent a-t-il le droit d'entrer ? ». VerdChain répond à la question d'avant : « cet agent est-il bien ce que son créateur a publié ? »</p>
+      <div class="section-label reveal">Who it's for</div>
+      <h2 class="reveal">Built for both sides<br><em>of trust.</em></h2>
+      <p class="section-sub reveal">One anchor serves two audiences: the people who build agents, and the people who decide whether to let them in.</p>
       <div class="two-col">
         <div class="col reveal">
-          <div class="col-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-          <div class="col-label">Ping Identity &middot; Okta</div>
-          <h3>Gèrent l'accès</h3>
-          <p>Authentification, autorisation, cycle de vie des identités machine. Une fois l'agent admis dans votre SI, ils contrôlent ce qu'il a le droit de faire — jetons, scopes, sessions, politiques.</p>
+          <div class="col-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div class="col-label">Builders</div>
+          <h3>Agent developers &amp; platforms</h3>
+          <p>Studios, software vendors, orchestration platforms. Certify each agent at release — code, weights, version, creator — one at a time or in bulk. Its identity is protected forever.</p>
         </div>
         <div class="col reveal" style="transition-delay:.1s">
-          <div class="col-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
-          <div class="col-label">VerdChain</div>
-          <h3>Prouve la provenance</h3>
-          <p>Avant d'accorder le moindre accès : le code, les poids, la version et le créateur de l'agent correspondent-ils exactement à ce qui a été certifié ? Preuve cryptographique sur Ethereum, indépendante de tout fournisseur.</p>
+          <div class="col-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
+          <div class="col-label">Verifiers</div>
+          <h3>Services that agents call</h3>
+          <p>APIs, marketplaces, banks, enterprise systems. Check an agent's provenance before opening your systems to it — no central registry, no middleman, free for verifiers.</p>
         </div>
       </div>
-      <div class="privacy-diagram reveal">
-        <div class="pd-row">
-          <div class="pd-box">
-            <div class="pd-title">Étape 1 · VerdChain</div>
-            <span class="pd-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
-            <div class="pd-label">Provenance vérifiée</div>
-            <div class="pd-sub">Le passeport d'origine</div>
-          </div>
-          <div class="pd-sep"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
-          <div class="pd-box" style="background:var(--light)">
-            <div class="pd-title">Étape 2 · Okta / Ping</div>
-            <span class="pd-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b7c8da" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-            <div class="pd-label">Accès accordé</div>
-            <div class="pd-sub">Le badge d'accès</div>
-          </div>
-          <div class="pd-sep"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
-          <div class="pd-box">
-            <div class="pd-title">Étape 3 · Votre SI</div>
-            <span class="pd-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b7c8da" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-            <div class="pd-label">Agent opérationnel</div>
-            <div class="pd-sub">Confiance prouvée</div>
-          </div>
-        </div>
-        <div class="pd-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Ensemble, pas l'un contre l'autre.</strong> Okta ou Ping Identity délivre le badge d'accès ; VerdChain vérifie le passeport d'origine. Branchez la vérification VerdChain en amont de votre flux OAuth/OIDC — un simple appel API avant l'émission du jeton.</span></div>
+      <div class="stats-strip reveal">
+        <div class="stat-box"><span class="stat-n">3s</span><span class="stat-l">Verification</span></div>
+        <div class="stat-box"><span class="stat-n">0</span><span class="stat-l">Secrets shared</span></div>
+        <div class="stat-box"><span class="stat-n">100%</span><span class="stat-l">Cryptographic proof</span></div>
+        <div class="stat-box"><span class="stat-n">∞</span><span class="stat-l">Agents protected</span></div>
       </div>
     </div>
   </section>
 
-  <!-- ░░ 6 · WAITLIST ░░ -->
+  <!-- ░░ 5 · WHY VERDCHAIN ░░ -->
+  <section class="section" id="compare">
+    <div class="section-wrap">
+      <div class="section-label reveal">Why VerdChain</div>
+      <h2 class="reveal">Declared trust vs.<br><em>proven identity.</em></h2>
+      <p class="section-sub reveal">Today, an agent's identity rests on what the agent says about itself. VerdChain rests on what mathematics can prove.</p>
+      <div class="cmp-grid">
+        <div class="cmp-col bad reveal">
+          <div class="cmp-header">Declared trust</div>
+          <div class="cmp-item"><span class="cmp-icon">🎭</span><span>Name, version and model are self-declared — and unverifiable</span></div>
+          <div class="cmp-item"><span class="cmp-icon">🔑</span><span>An API key proves access rights, not what the agent is</span></div>
+          <div class="cmp-item"><span class="cmp-icon">⏳</span><span>Manual provenance audits: slow, costly, quickly stale</span></div>
+          <div class="cmp-item"><span class="cmp-icon">🗂️</span><span>Central registries: a single point of failure, editable after the fact</span></div>
+          <div class="cmp-item"><span class="cmp-icon">🕳️</span><span>Swapped code or weights are undetectable</span></div>
+        </div>
+        <div class="cmp-col good reveal" style="transition-delay:.1s">
+          <div class="cmp-header">VerdChain</div>
+          <div class="cmp-item"><span class="cmp-icon">⚡</span><span>Instant fingerprint check — three seconds, drag and drop</span></div>
+          <div class="cmp-item"><span class="cmp-icon">🌐</span><span>Available 24/7, with no intermediary</span></div>
+          <div class="cmp-item"><span class="cmp-icon">✓</span><span>Free for verifiers — no subscription</span></div>
+          <div class="cmp-item"><span class="cmp-icon">⛓️</span><span>Permanent proof on Ethereum — valid even if the creator disappears</span></div>
+          <div class="cmp-item"><span class="cmp-icon">🔐</span><span>Code, weights and version made tamper-proof by cryptography</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ 6 · IAM ░░ -->
+  <section class="section alt" id="iam">
+    <div class="section-wrap">
+      <div class="section-label reveal">Your identity stack</div>
+      <h2 class="reveal">Plays well with<br><em>Okta and Ping Identity.</em></h2>
+      <p class="section-sub reveal">Access management answers "is this agent allowed in?". VerdChain answers the question that comes first: "is this agent what its creator actually published?"</p>
+      <div class="two-col">
+        <div class="col reveal">
+          <div class="col-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <div class="col-label">Ping Identity &middot; Okta</div>
+          <h3>They grant access</h3>
+          <p>Authentication, authorization, machine-identity lifecycle. Once an agent is admitted, they govern what it may do — tokens, scopes, sessions, policies.</p>
+        </div>
+        <div class="col reveal" style="transition-delay:.1s">
+          <div class="col-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+          <div class="col-label">VerdChain</div>
+          <h3>We prove provenance</h3>
+          <p>Before any access is granted: do the agent's code, weights, version and creator match exactly what was certified? Cryptographic proof on Ethereum, independent of any vendor.</p>
+        </div>
+      </div>
+      <div class="pd-note reveal" style="border:1px solid var(--mint-2);border-radius:18px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Together, not instead.</strong> Okta or Ping issues the access badge; VerdChain checks the passport of origin. Plug a VerdChain check in front of your OAuth/OIDC flow — one API call before the token is issued.</span></div>
+    </div>
+  </section>
+
+  <!-- ░░ 7 · CTA ░░ -->
   <section class="waitlist-section">
     <div class="waitlist-wrap reveal">
-      <div class="section-label">Accès créateurs</div>
-      <h2>Prêt à donner une identité infalsifiable à vos agents IA ?</h2>
-      <p class="section-sub">Rejoignez les studios et plateformes qui certifient déjà leurs agents. Accès gratuit pendant le lancement.</p>
+      <div class="section-label">Builder access</div>
+      <h2>Give your agents<br><em>a passport.</em></h2>
+      <p class="section-sub">Join the studios and platforms already certifying their agents. Free during launch.</p>
       <div class="waitlist-form">
-        <input type="email" id="wl-email" placeholder="votre@studio.dev">
-        <button onclick="wlSubmit()">Rejoindre</button>
+        <input type="email" id="wl-email" placeholder="you@yourstudio.com">
+        <button onclick="wlSubmit()">Join the waitlist</button>
       </div>
-      <div id="wl-ok" class="waitlist-ok">Demande reçue — nous vous contacterons sous 48 h.</div>
-      <div class="waitlist-note">Sans engagement · Réponse sous 48 h · Données non partagées</div>
-      <div style="margin-top:38px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-        <button class="btn-primary" onclick="showPage('verify')">Vérifier un agent IA</button>
-        <button class="btn-secondary" onclick="showPage('issuer')">Certifier vos agents</button>
+      <div id="wl-ok" class="waitlist-ok">Request received — we'll get back to you within 48 hours.</div>
+      <div class="waitlist-note">No commitment &middot; Reply within 48h &middot; Your data stays private</div>
+      <div style="margin-top:40px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="btn-secondary" style="background:rgba(255,255,255,.08);color:#F6FBF7;border-color:rgba(255,255,255,.2)" onclick="showPage('verify')">Verify an agent</button>
+        <button class="btn-secondary" style="background:rgba(255,255,255,.08);color:#F6FBF7;border-color:rgba(255,255,255,.2)" onclick="showPage('issuer')">Certify your agents</button>
       </div>
     </div>
   </section>
 
   <footer>
-    <span>VerdChain · Identité vérifiable pour agents IA</span>
-    <span>Zéro code uploadé · Empreintes calculées localement</span>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#" onclick="goSection('top');return false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          Verd<b>Chain</b>
+        </a>
+        <p>Tamper-proof identity for AI agents, anchored on Ethereum. Your code and weights never leave your infrastructure.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <button onclick="showPage('verify')">Verify an agent</button>
+        <button onclick="showPage('issuer')">Certify your agents</button>
+        <button onclick="showPage('register')">Request access</button>
+      </div>
+      <div class="footer-col">
+        <h5>Learn</h5>
+        <button onclick="goSection('why')">The problem</button>
+        <button onclick="goSection('how')">How it works</button>
+        <button onclick="goSection('incidents')">Incidents</button>
+      </div>
+      <div class="footer-col">
+        <h5>Integrate</h5>
+        <button onclick="goSection('iam')">Okta &amp; Ping Identity</button>
+        <button onclick="goSection('teams')">For builders</button>
+        <button onclick="goSection('teams')">For verifiers</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 VerdChain &middot; Verifiable identity for AI agents</span>
+      <span>Zero code uploaded &middot; Fingerprints computed locally</span>
+    </div>
   </footer>
 </div>
 
-<!-- VÉRIFICATION -->
+<!-- VERIFY -->
 <div id="page-verify" class="page">
   <div class="portal">
     <div class="portal-wrap">
-      <button class="btn-again" onclick="showPage('marketing')" style="margin-bottom:24px" data-lang-key="verify.back">&#8592; Retour</button>
-      <div class="portal-title" data-lang-key="verify.title">V&#233;rifier un agent IA</div>
-      <div class="portal-sub" data-lang-key="verify.sub">D&#233;posez le manifeste d&#8217;identit&#233; ou l&#8217;artefact d&#8217;un agent pour v&#233;rifier instantan&#233;ment sa provenance. Aucun fichier n&#8217;est transmis.</div>
+      <button class="btn-again" onclick="showPage('marketing')" style="margin-bottom:26px">&#8592; Back</button>
+      <div class="portal-title">Verify an AI agent</div>
+      <div class="portal-sub">Drop an agent's identity manifest or artifact to instantly check its provenance. Nothing is uploaded.</div>
       <div class="tabs">
-        <button class="tab on" onclick="switchVTab('file',this)" data-lang-key="verify.tab1">D&#233;poser un artefact</button>
-        <button class="tab" onclick="switchVTab('hash',this)" data-lang-key="verify.tab2">Coller un hash</button>
+        <button class="tab on" onclick="switchVTab('file',this)">Drop an artifact</button>
+        <button class="tab" onclick="switchVTab('hash',this)">Paste a hash</button>
       </div>
       <div id="v-input">
         <div id="v-tab-file">
           <div class="dropzone" id="v-dz" ondragover="vdov(event)" ondragleave="vdol()" ondrop="vddr(event)">
             <input type="file" onchange="vdfs(event)">
             <span class="dz-icon">&#128269;</span>
-            <div class="dz-title" data-lang-key="verify.dz.title">D&#233;poser l&#8217;artefact de l&#8217;agent ici</div>
-            <div class="dz-sub" data-lang-key="verify.dz.sub">ou cliquer pour parcourir &middot; manifeste &middot; archive de code &middot; poids</div>
+            <div class="dz-title">Drop the agent artifact here</div>
+            <div class="dz-sub">or click to browse &middot; manifest &middot; code archive &middot; weights</div>
           </div>
         </div>
         <div id="v-tab-hash" style="display:none">
           <div class="hash-input-row">
-            <input type="text" id="v-hash-input" placeholder="Hash SHA-256 (64 caract&#232;res)...">
-            <button class="btn-primary" style="padding:12px 24px;width:auto" onclick="vfh()" data-lang-key="verify.hash.cta">V&#233;rifier</button>
+            <input type="text" id="v-hash-input" placeholder="SHA-256 hash (64 characters)...">
+            <button class="btn-primary" style="width:auto" onclick="vfh()">Verify</button>
           </div>
         </div>
       </div>
       <div id="v-loading" style="display:none;text-align:center;padding:40px 0">
         <div class="spin"></div>
-        <div style="margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--grey)" data-lang-key="verify.loading">V&#233;rification en cours...</div>
+        <div style="margin-top:14px;font-family:var(--mono);font-size:11px;color:var(--muted)">Verifying...</div>
       </div>
       <div id="v-result" style="display:none"></div>
     </div>
   </div>
 </div>
 
-<!-- ÉMETTEUR -->
+<!-- ISSUER -->
 <div id="page-issuer" class="page">
   <div class="portal">
     <div class="portal-wrap">
-      <button class="btn-again" onclick="showPage('marketing')" style="margin-bottom:24px" data-lang-key="issuer.back">&#8592; Retour</button>
+      <button class="btn-again" onclick="showPage('marketing')" style="margin-bottom:26px">&#8592; Back</button>
 
       <div id="i-login">
-        <div class="portal-title" data-lang-key="issuer.login.title">Certifier un agent IA</div>
-        <div class="portal-sub" data-lang-key="issuer.login.sub">Connectez-vous &#224; votre compte cr&#233;ateur approuv&#233;.</div>
+        <div class="portal-title">Certify an AI agent</div>
+        <div class="portal-sub">Sign in to your approved creator account.</div>
         <div class="card">
           <div id="i-err" style="display:none" class="err"></div>
-          <div class="input-wrap"><div class="input-label">Adresse e-mail</div><input type="email" id="i-email" placeholder="dev@studio.io"></div>
-          <div class="input-wrap"><div class="input-label">Mot de passe</div><input type="password" id="i-pass"></div>
-          <button class="btn-full" onclick="iLogin()" data-lang-key="issuer.login.cta">Se connecter</button>
-          <div style="margin-top:16px;text-align:center;font-size:14px;color:var(--grey)">Pas de compte&#160;? <span onclick="showPage('register')" style="color:var(--gold);cursor:pointer">Demander l&#8217;acc&#232;s</span></div>
-          <div style="margin-top:16px"><button class="btn-secondary" style="width:100%;padding:12px" onclick="iDemoLogin(event)" data-lang-key="issuer.login.demo">Voir une d&#233;mo</button></div>
+          <div class="input-wrap"><div class="input-label">Email address</div><input type="email" id="i-email" placeholder="dev@studio.io"></div>
+          <div class="input-wrap"><div class="input-label">Password</div><input type="password" id="i-pass"></div>
+          <button class="btn-full" onclick="iLogin()">Sign in</button>
+          <div style="margin-top:16px;text-align:center;font-size:14px;color:var(--muted)">No account? <span onclick="showPage('register')" style="color:var(--green);cursor:pointer;font-weight:600">Request access</span></div>
+          <div style="margin-top:16px"><button class="btn-secondary" style="width:100%;padding:13px" onclick="iDemoLogin(event)">View a demo</button></div>
         </div>
       </div>
 
       <div id="i-dash" style="display:none">
-        <div id="i-demo-banner" style="display:none" class="demo-banner" data-lang-key="issuer.demo.banner">Mode d&#233;mo &#8212; aucune donn&#233;e r&#233;elle</div>
+        <div id="i-demo-banner" style="display:none" class="demo-banner">Demo mode &mdash; no real data</div>
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:12px;flex-wrap:wrap">
           <div>
-            <div class="portal-title" id="i-org-name">Tableau de bord</div>
+            <div class="portal-title" id="i-org-name">Dashboard</div>
             <div class="portal-sub" style="margin-bottom:0" id="i-status-msg"></div>
           </div>
-          <button class="btn-again" onclick="iLogout()">D&#233;connexion</button>
+          <button class="btn-again" onclick="iLogout()">Sign out</button>
         </div>
-        <div id="i-pending-msg" style="display:none" class="err">Votre compte est en attente de validation.</div>
+        <div id="i-pending-msg" style="display:none" class="err">Your account is awaiting approval.</div>
         <div id="i-approved-content" style="display:none">
           <div class="tabs">
-            <button class="tab on" onclick="switchITab('upload',this)" data-lang-key="dash.tab.upload">Nouvel agent</button>
-            <button class="tab" onclick="switchITab('csv',this)" data-lang-key="dash.tab.csv">Import CSV</button>
-            <button class="tab" onclick="switchITab('history',this)" data-lang-key="dash.tab.history">Historique</button>
-            <button class="tab" onclick="switchITab('audit',this)" data-lang-key="dash.tab.audit">Journal</button>
+            <button class="tab on" onclick="switchITab('upload',this)">New agent</button>
+            <button class="tab" onclick="switchITab('csv',this)">CSV import</button>
+            <button class="tab" onclick="switchITab('history',this)">History</button>
+            <button class="tab" onclick="switchITab('audit',this)">Activity log</button>
           </div>
 
           <!-- TAB: Upload -->
@@ -963,15 +930,15 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
               <div class="dropzone" id="i-dz" ondragover="idov(event)" ondragleave="idol()" ondrop="iddr(event)" onclick="document.getElementById('i-file-input').click()">
                 <input type="file" id="i-file-input" style="position:absolute;opacity:0;inset:0;cursor:pointer" onchange="iSelectFile(event)">
                 <span class="dz-icon" id="i-dz-icon">&#129302;</span>
-                <div class="dz-title" id="i-dz-title">D&#233;poser l&#8217;artefact de l&#8217;agent ici</div>
-                <div class="dz-sub" id="i-dz-sub">ou cliquer pour parcourir &middot; manifeste JSON &middot; archive de code &middot; empreintes de poids</div>
+                <div class="dz-title" id="i-dz-title">Drop the agent artifact here</div>
+                <div class="dz-sub" id="i-dz-sub">or click to browse &middot; JSON manifest &middot; code archive &middot; weight fingerprints</div>
               </div>
               <div class="card">
-                <div class="input-wrap"><div class="input-label" data-lang-key="form.agent">Nom de l&#8217;agent *</div><input type="text" id="i-agent" placeholder="ex&#160;: Aria &#8212; Agent support client"></div>
-                <div class="input-wrap"><div class="input-label" data-lang-key="form.version">Version *</div><input type="text" id="i-version" placeholder="ex&#160;: 2.4.1"></div>
-                <div class="input-wrap"><div class="input-label" data-lang-key="form.model">Mod&#232;le de base / poids</div><input type="text" id="i-model" placeholder="ex&#160;: Llama-3.1-8B (fine-tun&#233;)"></div>
-                <div class="input-wrap"><div class="input-label" data-lang-key="form.date">Date de publication *</div><input type="date" id="i-date"></div>
-                <button class="btn-full" id="i-anchor-btn" onclick="iAnchor()" disabled data-lang-key="form.anchor">Ancrer sur Ethereum</button>
+                <div class="input-wrap"><div class="input-label">Agent name *</div><input type="text" id="i-agent" placeholder="e.g. Aria &mdash; Support agent"></div>
+                <div class="input-wrap"><div class="input-label">Version *</div><input type="text" id="i-version" placeholder="e.g. 2.4.1"></div>
+                <div class="input-wrap"><div class="input-label">Base model / weights</div><input type="text" id="i-model" placeholder="e.g. Llama-3.1-8B (fine-tuned)"></div>
+                <div class="input-wrap"><div class="input-label">Release date *</div><input type="date" id="i-date"></div>
+                <button class="btn-full" id="i-anchor-btn" onclick="iAnchor()" disabled>Anchor on Ethereum</button>
               </div>
             </div>
           </div>
@@ -979,33 +946,33 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
           <!-- TAB: CSV -->
           <div id="i-tab-csv" style="display:none">
             <div class="csv-help">
-              <strong>Format CSV attendu</strong><br>
-              <span style="font-family:var(--mono);font-size:12px">nom_agent, version, modele, date (YYYY-MM-DD)</span><br>
+              <strong>Expected CSV format</strong><br>
+              <span style="font-family:var(--mono);font-size:12px">agent_name, version, model, date (YYYY-MM-DD)</span><br>
               <span style="font-family:var(--mono);font-size:11px">Aria Support, 2.4.1, Llama-3.1-8B, 2026-03-12</span><br>
-              S&#233;parateur virgule ou point-virgule. Premi&#232;re ligne (ent&#234;te) ignor&#233;e automatiquement.
+              Comma or semicolon separated. A header row is skipped automatically.
             </div>
             <div class="dropzone" id="csv-dz" ondragover="csvDov(event)" ondragleave="csvDol()" ondrop="csvDdr(event)">
               <input type="file" accept=".csv,.txt" onchange="csvFileInput(event)">
               <span class="dz-icon">&#128203;</span>
-              <div class="dz-title">D&#233;poser le fichier CSV ici</div>
-              <div class="dz-sub">ou coller le contenu dans le champ ci-dessous</div>
+              <div class="dz-title">Drop the CSV file here</div>
+              <div class="dz-sub">or paste its contents below</div>
             </div>
-            <textarea id="csv-paste" rows="5" placeholder="Ou coller le contenu CSV ici..."></textarea>
-            <button class="btn-full" style="margin-bottom:16px" onclick="csvParse()">Analyser</button>
+            <textarea id="csv-paste" rows="5" placeholder="Or paste CSV content here..."></textarea>
+            <button class="btn-full" style="margin-bottom:16px" onclick="csvParse()">Parse</button>
             <div id="csv-preview"></div>
           </div>
 
-          <!-- TAB: Historique -->
+          <!-- TAB: History -->
           <div id="i-tab-history" style="display:none">
             <div class="card" style="padding:0">
-              <div id="i-history-list"><div style="padding:20px;text-align:center;color:var(--grey);font-size:14px">Chargement...</div></div>
+              <div id="i-history-list"><div style="padding:20px;text-align:center;color:var(--muted);font-size:14px">Loading...</div></div>
             </div>
           </div>
 
-          <!-- TAB: Journal -->
+          <!-- TAB: Log -->
           <div id="i-tab-audit" style="display:none">
             <div class="card" style="padding:0">
-              <div id="i-audit-list"><div style="padding:20px;text-align:center;color:var(--grey);font-size:14px">Chargement...</div></div>
+              <div id="i-audit-list"><div style="padding:20px;text-align:center;color:var(--muted);font-size:14px">Loading...</div></div>
             </div>
           </div>
         </div>
@@ -1014,25 +981,25 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
   </div>
 </div>
 
-<!-- INSCRIPTION -->
+<!-- REGISTER -->
 <div id="page-register" class="page">
   <div class="portal">
     <div class="portal-wrap">
-      <button class="btn-again" onclick="showPage('issuer')" style="margin-bottom:24px">&#8592; Retour</button>
-      <div class="portal-title" data-lang-key="register.title">Demander l&#8217;acc&#232;s</div>
-      <div class="portal-sub" data-lang-key="register.sub">D&#233;crivez votre studio ou votre plateforme d&#8217;agents IA. Validation sous 48 heures.</div>
+      <button class="btn-again" onclick="showPage('issuer')" style="margin-bottom:26px">&#8592; Back</button>
+      <div class="portal-title">Request access</div>
+      <div class="portal-sub">Tell us about your studio or agent platform. Approval within 48 hours.</div>
       <div class="card">
         <div id="r-err" style="display:none" class="err"></div>
         <div id="r-ok" style="display:none" class="ok"></div>
         <div id="r-form">
-          <div class="input-wrap"><div class="input-label">Votre nom *</div><input type="text" id="r-name" placeholder="Pr&#233;nom Nom"></div>
-          <div class="input-wrap"><div class="input-label">Nom du studio / plateforme *</div><input type="text" id="r-org" placeholder="ex&#160;: NovaAgents Labs"></div>
-          <div class="input-wrap"><div class="input-label">Type d&#8217;agents *</div><input type="text" id="r-sector" placeholder="ex&#160;: Agents support client &middot; SaaS B2B"></div>
-          <div class="input-wrap"><div class="input-label">Site web</div><input type="text" id="r-website" placeholder="https://..."></div>
-          <div class="input-wrap"><div class="input-label">Adresse e-mail *</div><input type="email" id="r-email" placeholder="dev@studio.io"></div>
-          <div class="input-wrap"><div class="input-label">Mot de passe *</div><input type="password" id="r-pass"></div>
-          <div class="input-wrap"><div class="input-label">Code d&#8217;invitation</div><input type="text" id="r-invite" placeholder="Si vous en avez un"></div>
-          <button class="btn-full" onclick="rSubmit()">Soumettre la demande</button>
+          <div class="input-wrap"><div class="input-label">Your name *</div><input type="text" id="r-name" placeholder="First Last"></div>
+          <div class="input-wrap"><div class="input-label">Studio / platform name *</div><input type="text" id="r-org" placeholder="e.g. NovaAgents Labs"></div>
+          <div class="input-wrap"><div class="input-label">Type of agents *</div><input type="text" id="r-sector" placeholder="e.g. Customer-support agents &middot; B2B SaaS"></div>
+          <div class="input-wrap"><div class="input-label">Website</div><input type="text" id="r-website" placeholder="https://..."></div>
+          <div class="input-wrap"><div class="input-label">Email address *</div><input type="email" id="r-email" placeholder="dev@studio.io"></div>
+          <div class="input-wrap"><div class="input-label">Password *</div><input type="password" id="r-pass"></div>
+          <div class="input-wrap"><div class="input-label">Invite code</div><input type="text" id="r-invite" placeholder="If you have one"></div>
+          <button class="btn-full" onclick="rSubmit()">Submit request</button>
         </div>
       </div>
     </div>
@@ -1043,166 +1010,33 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
 <div id="page-admin" class="page">
   <div class="portal">
     <div class="portal-wrap">
-      <button class="btn-again" onclick="showPage('marketing')" style="margin-bottom:24px">&#8592; Retour</button>
+      <button class="btn-again" onclick="showPage('marketing')" style="margin-bottom:26px">&#8592; Back</button>
       <div id="a-login">
-        <div class="portal-title">Administration VerdChain</div>
-        <div class="portal-sub">Acc&#232;s restreint.</div>
+        <div class="portal-title">VerdChain Admin</div>
+        <div class="portal-sub">Restricted access.</div>
         <div class="card">
           <div id="a-err" style="display:none" class="err"></div>
-          <div class="input-wrap"><div class="input-label">E-mail</div><input type="email" id="a-email"></div>
-          <div class="input-wrap"><div class="input-label">Mot de passe</div><input type="password" id="a-pass"></div>
-          <button class="btn-full" onclick="aLogin()">Acc&#233;der</button>
+          <div class="input-wrap"><div class="input-label">Email</div><input type="email" id="a-email"></div>
+          <div class="input-wrap"><div class="input-label">Password</div><input type="password" id="a-pass"></div>
+          <button class="btn-full" onclick="aLogin()">Sign in</button>
         </div>
       </div>
       <div id="a-dash" style="display:none">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:12px;flex-wrap:wrap">
-          <div class="portal-title">Approbations en attente</div>
+          <div class="portal-title">Pending approvals</div>
           <div style="display:flex;gap:10px">
-            <button class="btn-again" onclick="aGenInvite()">G&#233;n&#233;rer un code</button>
-            <button class="btn-again" onclick="aLogout()">D&#233;connexion</button>
+            <button class="btn-again" onclick="aGenInvite()">Generate invite</button>
+            <button class="btn-again" onclick="aLogout()">Sign out</button>
           </div>
         </div>
         <div id="a-invite-result" style="display:none;margin-bottom:16px" class="ok"></div>
-        <div class="card" style="padding:0"><div id="a-list"><div style="padding:20px;text-align:center;color:var(--grey)">Chargement...</div></div></div>
+        <div class="card" style="padding:0"><div id="a-list"><div style="padding:20px;text-align:center;color:var(--muted)">Loading...</div></div></div>
       </div>
     </div>
   </div>
 </div>
 
 <script>
-const translations = {
-  fr: {
-    "nav.verify": "Vérifier un agent",
-    "nav.emit": "Certifier",
-    "nav.lang": "EN",
-    "hero.eyebrow": "Identité vérifiable pour agents IA",
-    "hero.title": "N&#8217;importe quel agent IA.<br><em>Identité impossible à falsifier.</em>",
-    "hero.sub": "Les créateurs d'agents ancrent l'identité de chaque agent au moment de la publication — code source, poids du modèle, version, créateur. Les services vérifient en quelques secondes avant de faire confiance — sans registre central, sans intermédiaire, sans usurpation possible.",
-    "hero.cta1": "Vérifier un agent IA",
-    "hero.cta2": "Certifier vos agents",
-    "how.label": "Comment ça fonctionne",
-    "how.title": "Sceller une fois.<br>Vérifier pour toujours.",
-    "how.sub": "Trois étapes. Quelques secondes. Une identité permanente.",
-    "how.step1.title": "Le créateur certifie et scelle",
-    "how.step1.desc": "À la publication, le créateur ancre sur Ethereum l'empreinte de l'identité de l'agent — code source, poids du modèle, version, provenance. Le code ne quitte jamais votre infrastructure.",
-    "how.step2.title": "L'agent présente son identité",
-    "how.step2.desc": "En production, l'agent présente son manifeste d'identité à chaque service qu'il sollicite — avec un lien ou QR de vérification intégré.",
-    "how.step3.title": "Le service vérifie",
-    "how.step3.desc": "Le service dépose le manifeste. En quelques secondes, vous savez si l'agent est exactement celui que son créateur a certifié. Garanti.",
-    "how.note": "<strong>Votre propriété intellectuelle reste chez vous.</strong> VerdChain ne reçoit jamais le code source ni les poids — uniquement leur empreinte mathématique. Zéro stockage, zéro risque de fuite.",
-    "why.label": "Pourquoi VerdChain",
-    "why.title": "Pas un annuaire déclaratif.<br>Une preuve mathématique.",
-    "why.sub": "Aujourd'hui, l'identité d'un agent IA repose sur ce que l'agent déclare. VerdChain repose sur ce que les mathématiques prouvent.",
-    "waitlist.label": "Accès créateurs",
-    "waitlist.title": "Prêt à donner une identité infalsifiable à vos agents IA ?",
-    "waitlist.sub": "Rejoignez les studios et plateformes qui certifient déjà leurs agents. Accès gratuit pendant le lancement.",
-    "waitlist.placeholder": "votre@studio.dev",
-    "waitlist.cta": "Rejoindre",
-    "waitlist.ok": "Demande reçue — nous vous contacterons sous 48 h.",
-    "waitlist.note": "Sans engagement · Réponse sous 48 h · Données non partagées",
-    "footer.tagline": "VerdChain · Identité vérifiable pour agents IA",
-    "footer.privacy": "Zéro code uploadé · Empreintes calculées localement",
-    "flow.doc": "Agent IA (code + poids)",
-    "flow.hash": "Empreinte SHA-256",
-    "flow.chain": "Ancrée sur Ethereum",
-    "flow.share": "Présentée par l'agent",
-    "flow.verify": "Vérifiée en 3 secondes",
-    "stat.verify": "Vérification",
-    "stat.calls": "Secret partagé",
-    "stat.proof": "Preuve cryptographique",
-    "stat.docs": "Agents protégés",
-    "pd.doc": "Votre agent",
-    "pd.doc.label": "Reste chez vous",
-    "pd.doc.sub": "Code, poids, manifeste",
-    "pd.hash": "Empreinte SHA-256",
-    "pd.hash.label": "Calculée localement",
-    "pd.chain": "Ethereum",
-    "pd.chain.label": "Reçoit l'empreinte",
-    "pd.chain.sub": "Jamais le code",
-    "cmp.trad1": "Nom, version et modèle déclarés par l'agent lui-même — invérifiables",
-    "cmp.trad2": "Une clé API prouve un droit d'accès, pas ce que l'agent est",
-    "cmp.trad3": "Audits de provenance manuels : lents, coûteux, vite obsolètes",
-    "cmp.trad4": "Registres centralisés : point de défaillance unique, modifiables",
-    "cmp.trad5": "Code ou poids remplacés après coup : indétectables",
-    "cmp.vc1": "Vérification instantanée de l'empreinte de l'agent — 3 secondes",
-    "cmp.vc2": "Disponible 24h/24, 7j/7, sans intermédiaire",
-    "cmp.vc3": "Gratuit pour les vérificateurs — zéro abonnement",
-    "cmp.vc4": "Preuve permanente sur Ethereum : valide même si le créateur disparaît",
-    "cmp.vc5": "Code, poids et version infalsifiables — garantis par cryptographie",
-    "verify.back": "← Retour",
-    "verify.title": "Vérifier un agent IA",
-    "verify.sub": "Déposez le manifeste d'identité ou l'artefact d'un agent pour vérifier instantanément sa provenance. Aucun fichier n'est transmis.",
-    "verify.tab1": "Déposer un artefact",
-    "verify.tab2": "Coller un hash",
-    "verify.dz.title": "Déposer l'artefact de l'agent ici",
-    "verify.dz.sub": "ou cliquer pour parcourir · manifeste · archive de code · poids",
-    "verify.hash.cta": "Vérifier",
-    "verify.loading": "Vérification en cours...",
-    "issuer.back": "← Retour",
-    "issuer.login.title": "Certifier un agent IA",
-    "issuer.login.sub": "Connectez-vous à votre compte créateur approuvé.",
-    "issuer.login.cta": "Se connecter",
-    "issuer.login.demo": "Voir une démo",
-    "issuer.demo.banner": "Mode démo — aucune donnée réelle",
-    "who.label": "À qui ça s'adresse",
-    "who.title": "Deux acteurs.<br>Une seule vérité.",
-    "who.issuers.label": "Créateurs",
-    "who.issuers.title": "Développeurs & plateformes d'agents IA",
-    "who.issuers.desc": "Studios, éditeurs, plateformes d'orchestration. Certifiez chaque agent à la publication — code, poids, version, créateur — en masse ou un par un. Son identité est protégée pour toujours.",
-    "who.verifiers.label": "Vérificateurs",
-    "who.verifiers.title": "Services qui font confiance aux agents",
-    "who.verifiers.desc": "API, marketplaces, banques, systèmes d'information. Vérifiez la provenance d'un agent avant de lui ouvrir vos systèmes — sans registre central, sans intermédiaire.",
-    "trad.label": "Confiance déclarative",
-    "trad.title": "« Croyez-moi, je suis l'agent officiel »",
-    "trad.desc": "Repose sur ce que l'agent déclare : invérifiable, falsifiable, point de défaillance unique.",
-    "vc.label": "VerdChain",
-    "vc.title": "L'agent prouve qui il est",
-    "vc.desc": "En quelques secondes, vous avez une réponse certaine — authentique ou usurpé. Aucune confiance requise.",
-    "dash.tab.upload": "Nouvel agent",
-    "dash.tab.csv": "Import CSV",
-    "dash.tab.history": "Historique",
-    "dash.tab.audit": "Journal",
-    "form.agent": "Nom de l'agent *",
-    "form.version": "Version *",
-    "form.model": "Modèle de base / poids",
-    "form.date": "Date de publication *",
-    "form.anchor": "Ancrer sur Ethereum",
-    "register.title": "Demander l'accès",
-    "register.sub": "Décrivez votre studio ou votre plateforme d'agents IA. Validation sous 48 heures.",
-    "result.agent": "Agent",
-    "result.version": "Version",
-    "result.model": "Modèle de base",
-    "result.released": "Date de publication",
-    "result.issuer": "Créateur",
-    "result.anchored": "Ancré le",
-    "result.ok.title": "Agent authentique",
-    "result.ok.desc": "Cet agent correspond exactement à l'identité certifiée par son créateur — code, poids et version inclus. Garanti.",
-    "result.rev.title": "Identité révoquée",
-    "result.rev.desc": "L'identité de cet agent a été révoquée par son créateur. Ne lui faites plus confiance.",
-    "result.fail.title": "Agent non vérifié",
-    "result.fail.desc": "Aucun enregistrement trouvé. Cet agent n'a pas été certifié via VerdChain — ou son code, ses poids ou sa version ont été modifiés depuis sa certification.",
-    "result.record": "Identité vérifiée",
-    "verify.again": "← Vérifier un autre agent",
-  }
-};
-
-const t = (key) => translations.fr[key] ?? key;
-
-document.addEventListener("DOMContentLoaded", () => {
-  document.documentElement.lang = "fr";
-  document.querySelectorAll("[data-lang-key]").forEach(el => {
-    const key = el.getAttribute("data-lang-key");
-    const text = translations.fr[key];
-    if (text === undefined) return;
-    if (el.tagName === "INPUT" && (el.type === "email" || el.type === "text")) {
-      el.placeholder = text;
-    } else {
-      el.innerHTML = text;
-    }
-  });
-});
-// ===== END I18N =====
-
 const API = "https://verdchain-api.onrender.com";
 let iToken = localStorage.getItem("vc_itoken") || "";
 let aToken = localStorage.getItem("vc_atoken") || "";
@@ -1248,7 +1082,7 @@ function wlSubmit() {
   document.querySelector(".waitlist-form").style.display = "none";
 }
 
-// ===== VÉRIFICATION =====
+// ===== VERIFY =====
 function switchVTab(t, btn) {
   btn.closest(".tabs").querySelectorAll(".tab").forEach(b => b.classList.remove("on"));
   btn.classList.add("on");
@@ -1288,26 +1122,31 @@ function vShow(data, hex) {
   const el  = document.getElementById("v-result");
   const ok  = data?.status === "verified";
   const rev = data?.status === "revoked";
-  const locale = "fr-FR";
   const rows = ok ? [
-    data.agent?.agent_name    ? [t("result.agent"),    data.agent.agent_name]    : null,
-    data.agent?.agent_version ? [t("result.version"),  data.agent.agent_version] : null,
-    data.agent?.model_info    ? [t("result.model"),    data.agent.model_info]    : null,
-    data.agent?.release_date  ? [t("result.released"), data.agent.release_date]  : null,
-    data.issuer?.name         ? [t("result.issuer"),   data.issuer.name]         : null,
-    data.agent?.anchored_at   ? [t("result.anchored"), new Date(data.agent.anchored_at).toLocaleString(locale)] : null,
+    data.agent?.agent_name    ? ["Agent",        data.agent.agent_name]    : null,
+    data.agent?.agent_version ? ["Version",      data.agent.agent_version] : null,
+    data.agent?.model_info    ? ["Base model",   data.agent.model_info]    : null,
+    data.agent?.release_date  ? ["Release date", data.agent.release_date]  : null,
+    data.issuer?.name         ? ["Creator",      data.issuer.name]         : null,
+    data.agent?.anchored_at   ? ["Anchored",     new Date(data.agent.anchored_at).toLocaleString("en-US")] : null,
   ].filter(Boolean) : [];
+  const title = ok ? "Authentic agent" : rev ? "Identity revoked" : "Not verified";
+  const desc  = ok
+    ? "This agent matches exactly the identity certified by its creator — code, weights and version included. Guaranteed."
+    : rev
+    ? "This agent's identity was revoked by its creator. Do not trust it."
+    : "No record found. This agent was never certified through VerdChain — or its code, weights or version have changed since certification.";
   el.innerHTML = `
     <div class="result-box ${ok?"ok":"fail"}">
       <div class="result-icon">${ok?"&#10003;":"&#10007;"}</div>
       <div>
-        <div class="result-title">${ok?t("result.ok.title"):rev?t("result.rev.title"):t("result.fail.title")}</div>
-        <div class="result-desc">${ok?t("result.ok.desc"):rev?t("result.rev.desc"):t("result.fail.desc")}</div>
+        <div class="result-title">${title}</div>
+        <div class="result-desc">${desc}</div>
       </div>
     </div>
-    ${ok&&rows.length?`<div class="record"><div class="record-head">${t("result.record")}</div>${rows.map(r=>`<div class="record-row"><div class="rk">${r[0]}</div><div class="rv hi">${r[1]}</div></div>`).join("")}</div>`:""}
+    ${ok&&rows.length?`<div class="record"><div class="record-head">Verified identity</div>${rows.map(r=>`<div class="record-row"><div class="rk">${r[0]}</div><div class="rv hi">${r[1]}</div></div>`).join("")}</div>`:""}
     <div class="hash-display">0x${hex}</div>
-    <button class="btn-again" onclick="vReset()">${t("verify.again")}</button>
+    <button class="btn-again" onclick="vReset()">&#8592; Verify another agent</button>
   `;
 }
 
@@ -1317,14 +1156,14 @@ function vReset() {
   document.getElementById("v-result").style.display  = "none";
 }
 
-// ===== AUTH ÉMETTEUR =====
+// ===== ISSUER AUTH =====
 async function iLogin() {
   const email = document.getElementById("i-email").value;
   const pass  = document.getElementById("i-pass").value;
   try {
     const res  = await fetch(`${API}/api/auth/login`, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password:pass})});
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Connexion &#233;chou&#233;e");
+    if (!res.ok) throw new Error(data.error || "Sign-in failed");
     iToken = data.token;
     localStorage.setItem("vc_itoken", iToken);
     iShowDash(data.issuer);
@@ -1345,16 +1184,16 @@ function iShowDash(issuer) {
 
 async function iDemoLogin(evt) {
   const btn = evt.target;
-  btn.textContent = "Chargement..."; btn.disabled = true;
+  btn.textContent = "Loading..."; btn.disabled = true;
   try {
     const res  = await fetch(`${API}/api/auth/login`, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:"dev@novaagents-demo.io",password:"demo123"})});
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Connexion &#233;chou&#233;e");
+    if (!res.ok) throw new Error(data.error || "Sign-in failed");
     iToken = data.token; localStorage.setItem("vc_itoken", iToken);
     isDemoMode = true;
     iShowDash(data.issuer);
     document.getElementById("i-demo-banner").style.display = "block";
-  } catch { btn.textContent = "Voir une d&#233;mo"; btn.disabled = false; }
+  } catch { btn.textContent = "View a demo"; btn.disabled = false; }
 }
 
 function iLogout() {
@@ -1382,9 +1221,9 @@ function iSelectFile(e){const f=e.target.files[0];if(f)iSetFile(f)}
 
 function iSetFile(f) {
   iFile = f;
-  document.getElementById("i-dz-icon").textContent  = "&#129302;";
+  document.getElementById("i-dz-icon").textContent  = "\u{1F916}";
   document.getElementById("i-dz-title").textContent = f.name;
-  document.getElementById("i-dz-sub").textContent   = (f.size/1024).toFixed(1)+" Ko";
+  document.getElementById("i-dz-sub").textContent   = (f.size/1024).toFixed(1)+" KB";
   document.getElementById("i-anchor-btn").disabled  = false;
 }
 
@@ -1395,10 +1234,10 @@ async function iAnchor() {
   const date    = document.getElementById("i-date").value;
   if (!iFile || !agent || !version || !date) {
     const el = document.getElementById("i-upload-err");
-    el.textContent = "Artefact, nom, version et date sont obligatoires."; el.style.display = "block"; return;
+    el.textContent = "Artifact, name, version and date are required."; el.style.display = "block"; return;
   }
   document.getElementById("i-anchor-btn").disabled    = true;
-  document.getElementById("i-anchor-btn").textContent = "Ancrage en cours...";
+  document.getElementById("i-anchor-btn").textContent = "Anchoring...";
   document.getElementById("i-upload-err").style.display = "none";
   try {
     const fd = new FormData();
@@ -1416,20 +1255,20 @@ async function iAnchor() {
     document.getElementById("i-upload-result").innerHTML = `
       <div class="result-box ok" style="margin-bottom:14px">
         <div class="result-icon">&#10003;</div>
-        <div><div class="result-title">Identit&#233; ancr&#233;e</div><div class="result-desc">${data.agent?.agent_name} &#8212; v${data.agent?.agent_version}</div></div>
+        <div><div class="result-title">Identity anchored</div><div class="result-desc">${data.agent?.agent_name} &mdash; v${data.agent?.agent_version}</div></div>
       </div>
       <div class="hash-display" style="margin-bottom:14px">${data.hash}</div>
-      ${data.verifyUrl?`<div style="font-size:13px;color:var(--grey);margin-bottom:14px">V&#233;rification&#160;: <a href="${data.verifyUrl}" style="color:var(--gold)">${data.verifyUrl}</a></div>`:""}
+      ${data.verifyUrl?`<div style="font-size:13px;color:var(--muted);margin-bottom:14px">Verification: <a href="${data.verifyUrl}" style="color:var(--green)">${data.verifyUrl}</a></div>`:""}
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
-        <button class="btn-primary" style="padding:10px 20px;font-size:13px" onclick="iDownloadLastPDF()">T&#233;l&#233;charger le certificat PDF</button>
-        <button class="btn-again" onclick="iReset()">Certifier un autre agent</button>
+        <button class="btn-primary" style="padding:11px 22px;font-size:13px" onclick="iDownloadLastPDF()">Download PDF certificate</button>
+        <button class="btn-again" onclick="iReset()">Certify another agent</button>
       </div>
     `;
   } catch(e) {
     const el = document.getElementById("i-upload-err");
     el.textContent = e.message; el.style.display = "block";
     document.getElementById("i-anchor-btn").disabled    = false;
-    document.getElementById("i-anchor-btn").textContent = "Ancrer sur Ethereum";
+    document.getElementById("i-anchor-btn").textContent = "Anchor on Ethereum";
   }
 }
 
@@ -1438,67 +1277,66 @@ function iReset() {
   document.getElementById("i-upload-form").style.display   = "block";
   document.getElementById("i-upload-result").style.display = "none";
   ["i-agent","i-version","i-model","i-date"].forEach(id => document.getElementById(id).value = "");
-  document.getElementById("i-dz-icon").textContent  = "&#129302;";
-  document.getElementById("i-dz-title").textContent = "D&#233;poser l&#8217;artefact de l&#8217;agent ici";
-  document.getElementById("i-dz-sub").textContent   = "ou cliquer pour parcourir &#183; manifeste JSON &#183; archive de code &#183; empreintes de poids";
+  document.getElementById("i-dz-icon").textContent  = "\u{1F916}";
+  document.getElementById("i-dz-title").textContent = "Drop the agent artifact here";
+  document.getElementById("i-dz-sub").textContent   = "or click to browse · JSON manifest · code archive · weight fingerprints";
   document.getElementById("i-anchor-btn").disabled    = true;
-  document.getElementById("i-anchor-btn").textContent = "Ancrer sur Ethereum";
+  document.getElementById("i-anchor-btn").textContent = "Anchor on Ethereum";
 }
 
-// ===== HISTORIQUE =====
+// ===== HISTORY =====
 async function iLoadHistory() {
   const el = document.getElementById("i-history-list");
-  el.innerHTML = `<div style="padding:20px;text-align:center;color:var(--grey)"><div class="spin"></div></div>`;
+  el.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted)"><div class="spin"></div></div>`;
   try {
     const res  = await fetch(`${API}/api/agents/history`, {headers:{Authorization:`Bearer ${iToken}`}});
     const data = await res.json();
     histCreds  = data.agents || [];
-    if (!histCreds.length) { el.innerHTML = `<div style="padding:20px;text-align:center;color:var(--grey);font-size:14px">Aucun agent certifi&#233; pour l&#8217;instant.</div>`; return; }
+    if (!histCreds.length) { el.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted);font-size:14px">No agents certified yet.</div>`; return; }
     el.innerHTML = histCreds.map((c, i) => {
       const isRev = c.status === "revoked";
-      const vUrl  = c.verifyUrl || `https://ben4862.github.io/verdchain/?hash=${c.hash}`;
       return `<div class="cred-item" style="${isRev?"opacity:.6":""}">
         <div style="flex:1">
           <div class="cred-name">${c.agent_name}</div>
           <div class="cred-meta">v${c.agent_version}${c.model_info?` &middot; ${c.model_info}`:""} &middot; ${c.release_date}</div>
-          ${isRev?`<div style="font-family:var(--mono);font-size:10px;color:var(--red);margin-top:3px">R&#233;voqu&#233; le ${new Date(c.revokedAt).toLocaleDateString("fr-FR")}</div>`:""}
+          ${isRev?`<div style="font-family:var(--mono);font-size:10px;color:var(--clay);margin-top:3px">Revoked ${new Date(c.revokedAt).toLocaleDateString("en-US")}</div>`:""}
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-shrink:0">
-          <span class="cred-tag${isRev?" revoked":""}"> ${isRev?"R&#233;voqu&#233;":"Ancr&#233;"}</span>
-          ${!isRev?`<button class="btn-pdf" onclick="iDownloadPDF(${i})">PDF</button><button class="btn-rev" onclick="iRevoke('${c.hash}','${c.agent_name.replace(/'/g,"\\'")}')">R&#233;voquer</button>`:""}
+          <span class="cred-tag${isRev?" revoked":""}"> ${isRev?"Revoked":"Anchored"}</span>
+          ${!isRev?`<button class="btn-pdf" onclick="iDownloadPDF(${i})">PDF</button><button class="btn-rev" onclick="iRevoke('${c.hash}','${c.agent_name.replace(/'/g,"\\'")}')">Revoke</button>`:""}
         </div>
       </div>`;
     }).join("");
-  } catch { el.innerHTML = `<div style="padding:20px;color:var(--red)">Erreur lors du chargement.</div>`; }
+  } catch { el.innerHTML = `<div style="padding:20px;color:var(--clay)">Failed to load.</div>`; }
 }
 
 async function iRevoke(hash, name) {
-  if (!confirm(`R&#233;voquer l&#8217;identit&#233; de l&#8217;agent ${name} ? Cette action est irr&#233;versible.`)) return;
-  const reason = prompt("Motif de r&#233;vocation (optionnel) :") || "";
+  if (!confirm(`Revoke the identity of agent ${name}? This cannot be undone.`)) return;
+  const reason = prompt("Reason for revocation (optional):") || "";
   const res = await fetch(`${API}/api/agents/${hash}/revoke`, {
     method: "PUT", headers: {Authorization:`Bearer ${iToken}`,"Content-Type":"application/json"}, body: JSON.stringify({reason})
   });
   if (res.ok) iLoadHistory();
-  else { const d = await res.json(); alert("Erreur : " + (d.error || "R&#233;vocation &#233;chou&#233;e")); }
+  else { const d = await res.json(); alert("Error: " + (d.error || "Revocation failed")); }
 }
 
 // ===== AUDIT =====
 async function iLoadAudit() {
   const el = document.getElementById("i-audit-list");
-  el.innerHTML = `<div style="padding:20px;text-align:center;color:var(--grey)"><div class="spin"></div></div>`;
+  el.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted)"><div class="spin"></div></div>`;
   try {
     const res  = await fetch(`${API}/api/audit/log`, {headers:{Authorization:`Bearer ${iToken}`}});
     const data = await res.json();
-    if (!data.log?.length) { el.innerHTML = `<div style="padding:20px;text-align:center;color:var(--grey);font-size:14px">Aucune action enregistr&#233;e.</div>`; return; }
-    const labels = {anchor:"Ancrage",revoke:"R&#233;vocation",login:"Connexion"};
+    if (!data.log?.length) { el.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted);font-size:14px">No activity recorded yet.</div>`; return; }
+    const labels = {anchor:"Anchor",revoke:"Revoke",login:"Sign-in"};
     el.innerHTML = data.log.map(e => `
       <div class="audit-item">
-        <div class="audit-time">${new Date(e.timestamp).toLocaleString("fr-FR")}</div>
+        <div class="audit-time">${new Date(e.timestamp).toLocaleString("en-US")}</div>
         <div class="audit-badge ${e.action}">${labels[e.action]||e.action}</div>
         <div class="audit-detail">${e.action==="anchor"?e.details.agent||"":e.action==="revoke"?`<span style="font-family:var(--mono);font-size:10px">${(e.details.hash||"").slice(0,20)}...</span>`:e.details.email||""}</div>
       </div>
     `).join("");
-  } catch { el.innerHTML = `<div style="padding:20px;color:var(--red)">Erreur lors du chargement.</div>`; }
+  } catch { el.innerHTML = `<div style="padding:20px;color:var(--clay)">Failed to load.</div>`; }
 }
 
 // ===== CSV BULK =====
@@ -1514,7 +1352,7 @@ function csvParse() {
   const sep = text.includes(";") ? ";" : ",";
   const lines = text.split(/\r?\n/).filter(l => l.trim());
   const firstLower = lines[0].toLowerCase();
-  const hasHeader = firstLower.includes("nom") || firstLower.includes("name") || firstLower.includes("agent") || firstLower.includes("version") || firstLower.includes("mod");
+  const hasHeader = firstLower.includes("name") || firstLower.includes("agent") || firstLower.includes("version") || firstLower.includes("model");
   const dataLines = hasHeader ? lines.slice(1) : lines;
   csvRows = dataLines.map(line => {
     const p = line.split(sep).map(s => s.trim().replace(/^["']|["']$/g, ""));
@@ -1525,41 +1363,42 @@ function csvParse() {
 
 function renderCSVPreview() {
   const el = document.getElementById("csv-preview");
-  if (!csvRows.length) { el.innerHTML = `<div class="err">Aucune ligne valide. Format attendu : nom_agent, version, modele, date (YYYY-MM-DD).</div>`; return; }
+  if (!csvRows.length) { el.innerHTML = `<div class="err">No valid rows. Expected: agent_name, version, model, date (YYYY-MM-DD).</div>`; return; }
+  const th = `padding:8px 12px;text-align:left;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line)`;
   el.innerHTML = `
-    <div style="margin-bottom:10px;font-family:var(--mono);font-size:11px;color:var(--grey)">${csvRows.length} entr&#233;e(s) d&#233;tect&#233;e(s)</div>
-    <div style="border:1px solid var(--border);border-radius:12px;overflow:auto;max-height:260px;margin-bottom:14px">
+    <div style="margin-bottom:10px;font-family:var(--mono);font-size:11px;color:var(--muted)">${csvRows.length} row(s) detected</div>
+    <div style="border:1px solid var(--line);border-radius:14px;overflow:auto;max-height:260px;margin-bottom:14px">
       <table style="width:100%;border-collapse:collapse;font-size:13px">
-        <thead><tr style="background:var(--light)">
-          <th style="padding:8px 12px;text-align:left;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid var(--border)">Agent</th>
-          <th style="padding:8px 12px;text-align:left;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid var(--border)">Version</th>
-          <th style="padding:8px 12px;text-align:left;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid var(--border)">Mod&#232;le</th>
-          <th style="padding:8px 12px;text-align:left;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid var(--border)">Date</th>
-          <th style="padding:8px 12px;text-align:left;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid var(--border)">Statut</th>
+        <thead><tr style="background:var(--bg)">
+          <th style="${th}">Agent</th>
+          <th style="${th}">Version</th>
+          <th style="${th}">Model</th>
+          <th style="${th}">Date</th>
+          <th style="${th}">Status</th>
         </tr></thead>
-        <tbody>${csvRows.map((r,i)=>`<tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px">${r.agent_name}</td><td style="padding:8px 12px">${r.agent_version}</td><td style="padding:8px 12px">${r.model_info||"&mdash;"}</td><td style="padding:8px 12px">${r.release_date}</td><td style="padding:8px 12px"><span id="csv-s-${i}" style="font-family:var(--mono);font-size:10px;color:var(--grey)">En attente</span></td></tr>`).join("")}</tbody>
+        <tbody>${csvRows.map((r,i)=>`<tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 12px">${r.agent_name}</td><td style="padding:8px 12px">${r.agent_version}</td><td style="padding:8px 12px">${r.model_info||"&mdash;"}</td><td style="padding:8px 12px">${r.release_date}</td><td style="padding:8px 12px"><span id="csv-s-${i}" style="font-family:var(--mono);font-size:10px;color:var(--muted)">Pending</span></td></tr>`).join("")}</tbody>
       </table>
     </div>
     <div id="csv-prog" style="display:none;margin-bottom:12px">
-      <div style="background:rgba(151,183,214,.15);height:4px;border-radius:99px;overflow:hidden"><div id="csv-prog-bar" style="background:linear-gradient(90deg,#34d399,#38bdf8);height:4px;width:0%;transition:width .3s"></div></div>
-      <div id="csv-prog-txt" style="font-family:var(--mono);font-size:11px;color:var(--grey);margin-top:6px">0 / ${csvRows.length}</div>
+      <div style="background:rgba(23,37,30,.08);height:4px;border-radius:99px;overflow:hidden"><div id="csv-prog-bar" style="background:linear-gradient(90deg,var(--green-soft),var(--green));height:4px;width:0%;transition:width .3s"></div></div>
+      <div id="csv-prog-txt" style="font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:6px">0 / ${csvRows.length}</div>
     </div>
     <div id="csv-actions">
-      <button class="btn-full" id="csv-btn" onclick="csvAnchorAll()">Certifier les ${csvRows.length} agents</button>
+      <button class="btn-full" id="csv-btn" onclick="csvAnchorAll()">Certify ${csvRows.length} agent(s)</button>
     </div>
   `;
 }
 
 async function csvAnchorAll() {
   const btn = document.getElementById("csv-btn");
-  btn.disabled = true; btn.textContent = "Ancrage en cours...";
+  btn.disabled = true; btn.textContent = "Anchoring...";
   document.getElementById("csv-prog").style.display = "block";
   let done = 0, ok = 0;
   const results = [];
   for (let i = 0; i < csvRows.length; i++) {
     const row = csvRows[i];
     const sEl = document.getElementById(`csv-s-${i}`);
-    sEl.textContent = "⏳ Ancrage..."; sEl.style.color = "var(--gold)";
+    sEl.textContent = "⏳ Anchoring..."; sEl.style.color = "var(--green)";
     try {
       const blob = new Blob([`${row.agent_name}|${row.agent_version}|${row.model_info}|${row.release_date}`], {type:"text/plain"});
       const fd   = new FormData();
@@ -1570,25 +1409,25 @@ async function csvAnchorAll() {
       fd.append("release_date",  row.release_date);
       const res  = await fetch(`${API}/api/agents/anchor`, {method:"POST",headers:{Authorization:`Bearer ${iToken}`},body:fd});
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || data.message || "Erreur");
+      if (!res.ok) throw new Error(data.error || data.message || "Error");
       row.hash = data.hash; row.verifyUrl = data.verifyUrl;
-      sEl.textContent = "✓ Ancré"; sEl.style.color = "var(--green)";
+      sEl.textContent = "✓ Anchored"; sEl.style.color = "var(--green)";
       results.push({...row, ok:true}); ok++;
     } catch(e) {
-      sEl.textContent = "✗ "+e.message.slice(0,22); sEl.style.color = "var(--red)";
+      sEl.textContent = "✗ "+e.message.slice(0,22); sEl.style.color = "var(--clay)";
       results.push({...row, ok:false});
     }
     done++;
     document.getElementById("csv-prog-bar").style.width = (done/csvRows.length*100)+"%";
     document.getElementById("csv-prog-txt").textContent = `${done} / ${csvRows.length}`;
   }
-  btn.textContent = `Terminé — ${ok} / ${csvRows.length} ancré(s)`;
+  btn.textContent = `Done — ${ok} / ${csvRows.length} anchored`;
   const successRows = results.filter(r => r.ok);
   if (successRows.length) {
     const dlBtn = document.createElement("button");
     dlBtn.className = "btn-again";
     dlBtn.style.cssText = "margin-top:12px;width:100%";
-    dlBtn.textContent = `Télécharger les ${successRows.length} certificat(s) PDF`;
+    dlBtn.textContent = `Download ${successRows.length} PDF certificate(s)`;
     dlBtn.onclick = () => csvDownloadAll(successRows);
     document.getElementById("csv-actions").appendChild(dlBtn);
   }
@@ -1633,53 +1472,53 @@ async function iDownloadPDF(idx) {
 async function generatePDF(cred, issuerName, verifyUrl) {
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
-  const qrDataUrl = await QRCode.toDataURL(verifyUrl, {width:200,margin:2,color:{dark:"#0b141e",light:"#ffffff"}});
+  const qrDataUrl = await QRCode.toDataURL(verifyUrl, {width:200,margin:2,color:{dark:"#12382B",light:"#ffffff"}});
   // Header
-  doc.setFillColor(7,12,19); doc.rect(0,0,210,32,"F");
-  doc.setTextColor(233,241,248); doc.setFontSize(20); doc.setFont("helvetica","bold");
+  doc.setFillColor(18,56,43); doc.rect(0,0,210,32,"F");
+  doc.setTextColor(246,251,247); doc.setFontSize(20); doc.setFont("helvetica","bold");
   doc.text("VerdChain",20,16);
   doc.setFontSize(8); doc.setFont("helvetica","normal");
-  doc.text("Identité vérifiable pour agents IA",20,24);
+  doc.text("Verifiable identity for AI agents",20,24);
   // Accent line
-  doc.setFillColor(52,211,153); doc.rect(0,32,210,.8,"F");
+  doc.setFillColor(122,180,150); doc.rect(0,32,210,.8,"F");
   // Title
-  doc.setTextColor(26,26,24); doc.setFontSize(10); doc.setFont("helvetica","normal");
-  doc.text("CERTIFICAT D'IDENTITÉ — AGENT IA",105,50,{align:"center",charSpace:2});
+  doc.setTextColor(23,37,30); doc.setFontSize(10); doc.setFont("helvetica","normal");
+  doc.text("CERTIFICATE OF IDENTITY — AI AGENT",105,50,{align:"center",charSpace:2});
   // Divider
-  doc.setDrawColor(52,211,153); doc.setLineWidth(.3); doc.line(30,55,180,55);
+  doc.setDrawColor(122,180,150); doc.setLineWidth(.3); doc.line(30,55,180,55);
   // Fields
   const fields = [
-    ["Agent",               cred.agent_name||"—"],
-    ["Version",             cred.agent_version||"—"],
-    ["Modèle de base",      cred.model_info||"—"],
-    ["Date de publication", cred.release_date||"—"],
-    ["Créateur",            issuerName||"—"],
+    ["Agent",        cred.agent_name||"—"],
+    ["Version",      cred.agent_version||"—"],
+    ["Base model",   cred.model_info||"—"],
+    ["Release date", cred.release_date||"—"],
+    ["Creator",      issuerName||"—"],
   ];
   let y = 68;
   fields.forEach(([label,value]) => {
-    doc.setFontSize(7.5); doc.setTextColor(136,132,128); doc.setFont("helvetica","normal");
+    doc.setFontSize(7.5); doc.setTextColor(140,150,143); doc.setFont("helvetica","normal");
     doc.text(label.toUpperCase(),30,y); y+=6;
-    doc.setFontSize(13); doc.setTextColor(26,26,24); doc.setFont("helvetica","bold");
+    doc.setFontSize(13); doc.setTextColor(23,37,30); doc.setFont("helvetica","bold");
     doc.text(value,30,y); y+=14;
   });
   // Divider
-  doc.setDrawColor(221,217,208); doc.setLineWidth(.3); doc.line(30,y+2,180,y+2);
+  doc.setDrawColor(220,224,218); doc.setLineWidth(.3); doc.line(30,y+2,180,y+2);
   // QR
-  const qy = y+12;
-  doc.addImage(qrDataUrl,"PNG",75,qy,60,60);
-  doc.setFontSize(7.5); doc.setTextColor(136,132,128); doc.setFont("helvetica","normal");
-  doc.text("SCANNER POUR VÉRIFIER L'IDENTITÉ DE L'AGENT",105,qy+65,{align:"center"});
+  const qy = y+10;
+  doc.addImage(qrDataUrl,"PNG",78,qy,54,54);
+  doc.setFontSize(7.5); doc.setTextColor(140,150,143); doc.setFont("helvetica","normal");
+  doc.text("SCAN TO VERIFY THIS AGENT'S IDENTITY",105,qy+59,{align:"center"});
   // Hash
-  if (cred.hash) { doc.setFontSize(6); doc.setTextColor(200,200,200); doc.text(`Hash : ${cred.hash}`,20,270); }
+  if (cred.hash) { doc.setFontSize(6); doc.setTextColor(190,196,190); doc.text(`Hash: ${cred.hash}`,20,270); }
   // Footer
-  doc.setFillColor(7,12,19); doc.rect(0,278,210,19,"F");
-  doc.setTextColor(233,241,248); doc.setFontSize(7);
-  doc.text("Cette identité est ancrée sur la blockchain Ethereum. Toute modification de l'agent l'invalide.",105,284,{align:"center"});
-  doc.text("vérifiez sur ben4862.github.io/verdchain",105,290,{align:"center"});
-  doc.save(`identite-agent-${(cred.agent_name||"").replace(/\s+/g,"-").toLowerCase()}.pdf`);
+  doc.setFillColor(18,56,43); doc.rect(0,278,210,19,"F");
+  doc.setTextColor(246,251,247); doc.setFontSize(7);
+  doc.text("This identity is anchored on the Ethereum blockchain. Any modification of the agent invalidates it.",105,284,{align:"center"});
+  doc.text("verify at ben4862.github.io/verdchain",105,290,{align:"center"});
+  doc.save(`agent-identity-${(cred.agent_name||"").replace(/\s+/g,"-").toLowerCase()}.pdf`);
 }
 
-// ===== INSCRIPTION =====
+// ===== REGISTER =====
 async function rSubmit() {
   const body = {email:document.getElementById("r-email").value,password:document.getElementById("r-pass").value,org_name:document.getElementById("r-org").value,sector:document.getElementById("r-sector").value,website:document.getElementById("r-website").value,invite_code:document.getElementById("r-invite").value};
   try {
@@ -1687,7 +1526,7 @@ async function rSubmit() {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || data.message);
     document.getElementById("r-form").style.display = "none";
-    document.getElementById("r-ok").textContent = "Demande reçue. Nous examinerons votre dossier sous 48 heures.";
+    document.getElementById("r-ok").textContent = "Request received. We'll review it within 48 hours.";
     document.getElementById("r-ok").style.display = "block";
   } catch(e) { const el=document.getElementById("r-err"); el.textContent=e.message; el.style.display="block"; }
 }
@@ -1699,7 +1538,7 @@ async function aLogin() {
   try {
     const res  = await fetch(`${API}/api/auth/login`, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password:pass})});
     const data = await res.json();
-    if (!res.ok || data.user?.role !== "admin") throw new Error("Accès refusé.");
+    if (!res.ok || data.user?.role !== "admin") throw new Error("Access denied.");
     aToken = data.token; localStorage.setItem("vc_atoken", aToken);
     aShowDash();
   } catch(e) { const el=document.getElementById("a-err"); el.textContent=e.message; el.style.display="block"; }
@@ -1715,9 +1554,9 @@ async function aLoadPending() {
   try {
     const res  = await fetch(`${API}/api/admin/pending`, {headers:{Authorization:`Bearer ${aToken}`}});
     const data = await res.json();
-    if (!data.issuers?.length) { el.innerHTML = `<div style="padding:20px;text-align:center;color:var(--grey)">Aucune demande en attente.</div>`; return; }
-    el.innerHTML = data.issuers.map(i => `<div class="pending-item"><div class="pending-name">${i.org_name} &#8212; ${i.sector}</div><div class="pending-email">${i.email}</div><button class="btn-approve" onclick="aApprove('${i.id}')">&#10003; Approuver</button><button class="btn-reject" onclick="aReject('${i.id}')">&#10007; Refuser</button></div>`).join("");
-  } catch { el.innerHTML = `<div style="padding:20px;color:var(--red)">Erreur.</div>`; }
+    if (!data.issuers?.length) { el.innerHTML = `<div style="padding:20px;text-align:center;color:var(--muted)">No pending requests.</div>`; return; }
+    el.innerHTML = data.issuers.map(i => `<div class="pending-item"><div class="pending-name">${i.org_name} &mdash; ${i.sector}</div><div class="pending-email">${i.email}</div><button class="btn-approve" onclick="aApprove('${i.id}')">&#10003; Approve</button><button class="btn-reject" onclick="aReject('${i.id}')">&#10007; Reject</button></div>`).join("");
+  } catch { el.innerHTML = `<div style="padding:20px;color:var(--clay)">Error.</div>`; }
 }
 async function aApprove(id){await fetch(`${API}/api/admin/approve/${id}`,{method:"PUT",headers:{Authorization:`Bearer ${aToken}`}});aLoadPending();}
 async function aReject(id){await fetch(`${API}/api/admin/reject/${id}`,{method:"PUT",headers:{Authorization:`Bearer ${aToken}`}});aLoadPending();}
@@ -1725,7 +1564,7 @@ async function aGenInvite(){
   const res=await fetch(`${API}/api/admin/invite`,{method:"POST",headers:{Authorization:`Bearer ${aToken}`}});
   const data=await res.json();
   const el=document.getElementById("a-invite-result");
-  el.textContent=`Code : ${data.code} · ${data.register_url}`;
+  el.textContent=`Code: ${data.code} · ${data.register_url}`;
   el.style.display="block";
 }
 function aLogout(){aToken="";localStorage.removeItem("vc_atoken");document.getElementById("a-login").style.display="block";document.getElementById("a-dash").style.display="none";}
@@ -1758,7 +1597,7 @@ window.addEventListener("scroll", () => {
   let scramble = null, settle = null;
   function cycle() {
     status.className = "demo-status scanning";
-    stTxt.textContent = "Analyse en cours…";
+    stTxt.textContent = "Computing fingerprint…";
     det.classList.remove("show");
     bar.style.transition = "none"; bar.style.width = "0%";
     requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -1775,7 +1614,7 @@ window.addEventListener("scroll", () => {
       clearInterval(scramble);
       hashEl.textContent = "0x4f8a3c19e7b2…d91d7e4";
       status.className = "demo-status ok";
-      stTxt.textContent = "Agent authentique — 2,8 s";
+      stTxt.textContent = "Verified authentic — 2.8s";
       det.classList.add("show");
     }, 2600);
   }
