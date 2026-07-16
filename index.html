@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VerdChain — Certifications infalsifiables, vérifiées en 3 secondes</title>
-<meta name="description" content="Émettez des certifications infalsifiables ancrées sur blockchain et vérifiez leur authenticité en 3 secondes. Zéro fichier transmis.">
+<title>VerdChain — Identité infalsifiable pour agents IA, vérifiée en 3 secondes</title>
+<meta name="description" content="Donnez à chaque agent IA une identité cryptographique infalsifiable ancrée sur Ethereum — code, poids, version, créateur — et vérifiez-la en 3 secondes. Zéro code transmis.">
 <meta name="theme-color" content="#070c13">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -479,10 +479,11 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
       <button class="nav-link" onclick="goSection('cas')">Cas r&#233;els</button>
       <button class="nav-link" onclick="goSection('solution')">Solution</button>
       <button class="nav-link" onclick="goSection('comment')">Comment &#231;a marche</button>
+      <button class="nav-link" onclick="goSection('iam')">Ping &middot; Okta</button>
     </div>
     <div class="nav-actions">
-      <button class="nav-btn primary" onclick="showPage('verify')">V&#233;rifier</button>
-      <button class="nav-btn ghost" onclick="showPage('issuer')">&Eacute;mettre</button>
+      <button class="nav-btn primary" onclick="showPage('verify')">V&#233;rifier un agent</button>
+      <button class="nav-btn ghost" onclick="showPage('issuer')">Certifier</button>
     </div>
   </div>
 </nav>
@@ -496,17 +497,17 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
     <div class="orb orb-2"></div>
     <div class="hero-grid">
       <div>
-        <div class="eyebrow">Ancrage blockchain &middot; Z&eacute;ro fichier transmis</div>
-        <h1>N'importe quel document.<br><em>Impossible à falsifier.</em></h1>
-        <p class="hero-sub">Les organismes émetteurs ancrent chaque certification au moment de la délivrance. Les employeurs vérifient en quelques secondes — sans appel téléphonique, sans intermédiaire, sans risque de fraude.</p>
+        <div class="eyebrow">Identit&eacute; d&#8217;agent IA &middot; Ancr&eacute;e sur Ethereum</div>
+        <h1>N'importe quel agent IA.<br><em>Identité impossible à falsifier.</em></h1>
+        <p class="hero-sub">Les créateurs d'agents ancrent l'identité de chaque agent au moment de la publication — code source, poids du modèle, version, créateur. Les services vérifient en quelques secondes avant de faire confiance — sans registre central, sans intermédiaire, sans usurpation possible.</p>
         <div class="hero-ctas">
-          <button class="btn-primary" onclick="showPage('verify')">Vérifier un document</button>
-          <button class="btn-secondary" onclick="showPage('issuer')">Émettre des certifications</button>
+          <button class="btn-primary" onclick="showPage('verify')">Vérifier un agent IA</button>
+          <button class="btn-secondary" onclick="showPage('issuer')">Certifier vos agents</button>
         </div>
         <div class="hero-trust">
           <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Empreinte SHA-256</span>
-          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Blockchain Polygon</span>
-          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>RGPD &mdash; z&eacute;ro stockage</span>
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Blockchain Ethereum</span>
+          <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Z&eacute;ro code transmis</span>
           <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>V&eacute;rification en 3 s</span>
         </div>
       </div>
@@ -518,8 +519,8 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
           <div class="demo-file">
             <span class="demo-file-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
             <div>
-              <div class="demo-file-name">diplome-master-2025.pdf</div>
-              <div class="demo-file-size">1,2 Mo &middot; jamais transmis</div>
+              <div class="demo-file-name">aria-agent-manifest.json</div>
+              <div class="demo-file-size">4,2 Ko &middot; code &amp; poids jamais transmis</div>
             </div>
           </div>
           <div class="demo-hash-row">
@@ -532,14 +533,15 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
             <span id="demo-status-txt">Analyse en cours&hellip;</span>
           </div>
           <div class="demo-details" id="demo-details">
-            <div class="dd-row"><span>Titulaire</span><b>Marie Lef&egrave;vre</b></div>
-            <div class="dd-row"><span>Certification</span><b>Master Ing&eacute;nierie</b></div>
-            <div class="dd-row"><span>&Eacute;metteur</span><b>&Eacute;cole Sup&eacute;rieure Paris</b></div>
+            <div class="dd-row"><span>Agent</span><b>Aria &mdash; Support client</b></div>
+            <div class="dd-row"><span>Version</span><b>2.4.1</b></div>
+            <div class="dd-row"><span>Mod&egrave;le</span><b>Llama-3.1-8B (fine-tun&eacute;)</b></div>
+            <div class="dd-row"><span>Cr&eacute;ateur</span><b>NovaAgents Labs</b></div>
             <div class="dd-row"><span>Ancr&eacute; le</span><b>12/03/2026</b></div>
           </div>
         </div>
-        <div class="demo-chip chip-1"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Ancr&eacute; sur Polygon</div>
-        <div class="demo-chip chip-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>0 fichier transmis</div>
+        <div class="demo-chip chip-1"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>Ancr&eacute; sur Ethereum</div>
+        <div class="demo-chip chip-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>0 code transmis</div>
       </div>
     </div>
 
@@ -547,7 +549,7 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
     <div class="hero-flow reveal">
       <div class="hf-node">
         <span class="hf-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>
-        <span class="hf-label">Document original</span>
+        <span class="hf-label">Agent IA (code + poids)</span>
       </div>
       <div class="hf-node hf-highlight">
         <span class="hf-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
@@ -555,15 +557,15 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
       </div>
       <div class="hf-node">
         <span class="hf-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
-        <span class="hf-label">Ancrée sur blockchain</span>
+        <span class="hf-label">Ancrée sur Ethereum</span>
       </div>
       <div class="hf-node">
         <span class="hf-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
-        <span class="hf-label">Partagé par le titulaire</span>
+        <span class="hf-label">Présentée par l'agent</span>
       </div>
       <div class="hf-node hf-ok">
         <span class="hf-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
-        <span class="hf-label">Vérifié en 3 secondes</span>
+        <span class="hf-label">Vérifiée en 3 secondes</span>
       </div>
     </div>
   </section>
@@ -572,20 +574,20 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
   <section class="section" id="probleme">
     <div class="section-wrap">
       <div class="section-label reveal">01 — Le problème</div>
-      <h2 class="reveal">La fraude documentaire<br>est partout.</h2>
-      <p class="section-sub reveal">De faux diplômes et attestations circulent en masse. Les conséquences sont réelles : patients blessés, enfants exposés, employeurs trompés.</p>
+      <h2 class="reveal">Des millions d'agents IA.<br>Aucune identité vérifiable.</h2>
+      <p class="section-sub reveal">Des agents autonomes accèdent déjà à vos API, vos données, vos paiements. Or un agent déclare lui-même qui il est : son nom, sa version, son modèle, son créateur sont invérifiables — et déjà exploités par des attaquants.</p>
       <div class="fraud-stats">
         <div class="fraud-stat reveal">
-          <span class="fraud-stat-n">1/3</span>
-          <span class="fraud-stat-l">des CV contiennent au moins une information falsifiée<span class="fraud-stat-src">Source : ADP Research</span></span>
+          <span class="fraud-stat-n">33%</span>
+          <span class="fraud-stat-l">des applications d'entreprise intégreront des agents IA d'ici 2028 — contre moins de 1&nbsp;% en 2024<span class="fraud-stat-src">Source : Gartner</span></span>
         </div>
         <div class="fraud-stat reveal" style="transition-delay:.1s">
-          <span class="fraud-stat-n">78%</span>
-          <span class="fraud-stat-l">des employeurs ont découvert un mensonge après l'embauche<span class="fraud-stat-src">Source : CareerBuilder</span></span>
+          <span class="fraud-stat-n">100+</span>
+          <span class="fraud-stat-l">modèles malveillants découverts sur Hugging Face, déguisés en modèles légitimes<span class="fraud-stat-src">Source : JFrog Security Research, 2024</span></span>
         </div>
         <div class="fraud-stat hl reveal" style="transition-delay:.2s">
           <span class="fraud-stat-n">3 s</span>
-          <span class="fraud-stat-l">suffisent avec VerdChain pour détecter une falsification<span class="fraud-stat-src">&nbsp;</span></span>
+          <span class="fraud-stat-l">suffisent avec VerdChain pour démasquer un agent usurpé ou modifié<span class="fraud-stat-src">&nbsp;</span></span>
         </div>
       </div>
     </div>
@@ -595,99 +597,98 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
   <section class="section alt" id="cas">
     <div class="section-wrap-wide">
       <div class="section-label reveal">02 — Cas réels</div>
-      <h2 class="reveal">Quand un faux papier<br>blesse de vraies personnes.</h2>
-      <p class="section-sub reveal">Ces affaires ne sont pas des exceptions. Chaque année, des faux professionnels exercent grâce à des documents contrefaits. VerdChain existe pour que cela ne soit plus possible.</p>
+      <h2 class="reveal">Quand un faux agent IA<br>pénètre de vrais systèmes.</h2>
+      <p class="section-sub reveal">Ces incidents ne sont pas des scénarios théoriques. Des modèles piégés, des dépendances usurpées et des identités numériques contrefaites ont déjà compromis des entreprises réelles. VerdChain existe pour que cela ne soit plus possible.</p>
 
       <div class="cases-list">
 
         <!-- Cas 1 -->
         <div class="case-card reveal">
           <div class="case-top">
-            <div class="case-badge"><span class="case-badge-icon">🏫</span><span class="case-badge-label">Médecin<br>scolaire</span></div>
+            <div class="case-badge"><span class="case-badge-icon">🧠</span><span class="case-badge-label">Poids de<br>modèle</span></div>
             <div class="case-header">
-              <div class="case-prof">Faux médecin — Corse, France</div>
-              <div class="case-title">Un homme exerce comme médecin scolaire sans aucun diplôme médical</div>
-              <div class="case-meta"><span>📍 Académie de Corse</span><span>📅 2023</span><span>📌 Plainte pénale déposée</span></div>
+              <div class="case-prof">Modèles IA piégés — Hugging Face, 2024</div>
+              <div class="case-title">Plus de 100 modèles malveillants publiés sous des identités de confiance</div>
+              <div class="case-meta"><span>📍 Hugging Face Hub</span><span>📅 Février 2024</span><span>📌 Découvert par JFrog Security</span></div>
             </div>
           </div>
           <div class="case-body">
-            <div class="case-quote">« L'Académie de Corse a porté plainte après avoir découvert qu'un homme se faisait passer pour un médecin scolaire sans aucun titre légitime. »</div>
-            <div class="case-desc">Un individu s'est introduit dans le système scolaire corse en usurpant l'identité d'un médecin scolaire. Il a ainsi eu accès à des enfants dans un cadre de confiance institutionnelle. C'est l'Académie elle-même qui a déposé plainte, révélant les failles des procédures de vérification en place. Si ses diplômes avaient pu être vérifiés cryptographiquement, cette situation n'aurait jamais existé.</div>
+            <div class="case-quote">« Le chargement du modèle suffisait : un payload caché dans les poids ouvrait une porte dérobée sur la machine du data scientist. »</div>
+            <div class="case-desc">Les chercheurs de JFrog ont découvert une centaine de modèles hébergés sur Hugging Face dont les poids sérialisés exécutaient du code malveillant au chargement. Certains imitaient des noms d'organisations connues pour inspirer confiance. Les équipes qui les ont intégrés dans leurs agents n'avaient aucun moyen de vérifier que ces poids correspondaient à ce que le créateur légitime avait publié. Une empreinte des poids ancrée sur Ethereum aurait rendu l'usurpation détectable en 3 secondes.</div>
             <div class="case-pills">
-              <span class="case-pill fraud">Usurpation d'identité professionnelle</span>
-              <span class="case-pill fraud">Faux diplôme médical</span>
-              <span class="case-pill impact">Accès non autorisé à des mineurs</span>
-              <span class="case-pill legal">Plainte pénale — Académie de Corse</span>
+              <span class="case-pill fraud">Poids de modèle piégés</span>
+              <span class="case-pill fraud">Usurpation d'organisations connues</span>
+              <span class="case-pill impact">Porte dérobée sur les machines des intégrateurs</span>
+              <span class="case-pill legal">Retrait des modèles — alerte publique</span>
             </div>
-            <a class="case-source" href="https://france3-regions.franceinfo.fr/corse/corse-du-sud/un-homme-se-fait-passer-pour-un-faux-medecin-scolaire-l-academie-de-corse-porte-plainte-3361444.html" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Source : France 3 Régions — franceinfo</a>
+            <a class="case-source" href="https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Source : JFrog Security Research — février 2024</a>
           </div>
         </div>
 
         <!-- Cas 2 -->
         <div class="case-card reveal">
           <div class="case-top">
-            <div class="case-badge"><span class="case-badge-icon">🦷</span><span class="case-badge-label">Chirurgien<br>dentiste</span></div>
+            <div class="case-badge"><span class="case-badge-icon">📦</span><span class="case-badge-label">Chaîne<br>logicielle</span></div>
             <div class="case-header">
-              <div class="case-prof">Faux chirurgien-dentiste — France, 2026</div>
-              <div class="case-title">Sarah, mutilée lors d'une visite de routine par un praticien sans qualification</div>
-              <div class="case-meta"><span>📅 Juin 2026</span><span>📌 Enquête judiciaire en cours</span></div>
+              <div class="case-prof">Dépendance usurpée — PyTorch, décembre 2022</div>
+              <div class="case-title">Un faux « torchtriton » exfiltre les secrets des machines qui installent PyTorch</div>
+              <div class="case-meta"><span>📍 PyPI / PyTorch nightly</span><span>📅 25–30 décembre 2022</span><span>📌 Alerte officielle PyTorch</span></div>
             </div>
           </div>
           <div class="case-body">
-            <div class="case-quote">« Je n'arrivais même plus à respirer. » — Sarah, victime</div>
-            <div class="case-desc">Sarah s'est rendue chez ce qui lui semblait être un chirurgien-dentiste dûment qualifié pour une visite de contrôle ordinaire. Elle en est ressortie avec des lésions graves. L'homme exerçait sans diplôme légitime, profitant de l'absence de système de vérification instantanée des qualifications. Des séquelles physiques durables ont été signalées. Ce cas illustre que la vérification de documents professionnels n'est pas une formalité administrative — c'est une question de sécurité physique.</div>
+            <div class="case-quote">« Un paquet portant le même nom que notre dépendance officielle était servi en priorité — et lisait vos clés SSH et variables d'environnement. »</div>
+            <div class="case-desc">Pendant cinq jours, quiconque installait PyTorch-nightly recevait une dépendance malveillante se faisant passer pour la vraie « torchtriton ». Le binaire exfiltrait secrets, clés SSH et fichiers de configuration. Le code exécuté n'était pas celui que le créateur légitime avait publié — et rien ne permettait de s'en apercevoir à l'installation. C'est exactement le maillon que VerdChain verrouille : l'empreinte du code réellement livré, comparée en 3 secondes à celle que le créateur a ancrée.</div>
             <div class="case-pills">
-              <span class="case-pill fraud">Exercice illégal de la médecine dentaire</span>
-              <span class="case-pill fraud">Faux diplôme de chirurgien-dentiste</span>
-              <span class="case-pill impact">Mutilations physiques graves</span>
-              <span class="case-pill impact">Difficultés respiratoires durables</span>
-              <span class="case-pill legal">Procédure judiciaire engagée</span>
+              <span class="case-pill fraud">Usurpation de dépendance (dependency confusion)</span>
+              <span class="case-pill fraud">Code substitué à l'insu du créateur</span>
+              <span class="case-pill impact">Exfiltration de clés SSH et secrets</span>
+              <span class="case-pill legal">Alerte de sécurité officielle — paquet retiré</span>
             </div>
-            <a class="case-source" href="https://www.midilibre.fr/2026/06/06/je-narrivais-meme-plus-a-respirer-le-calvaire-de-sarah-mutilee-par-un-faux-chirurgien-dentiste-lors-dune-visite-de-routine-13406533.php" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Source : Midi Libre — 6 juin 2026</a>
+            <a class="case-source" href="https://pytorch.org/blog/compromised-nightly-dependency/" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Source : PyTorch — alerte de sécurité officielle</a>
           </div>
         </div>
 
         <!-- Cas 3 -->
         <div class="case-card reveal">
           <div class="case-top">
-            <div class="case-badge"><span class="case-badge-icon">🚑</span><span class="case-badge-label">Ambulancier<br>certifié</span></div>
+            <div class="case-badge"><span class="case-badge-icon">🎭</span><span class="case-badge-label">Identité<br>numérique</span></div>
             <div class="case-header">
-              <div class="case-prof">Fausses attestations — Belgique, janvier 2026</div>
-              <div class="case-title">Un militaire produit de fausses attestations pour continuer à exercer comme ambulancier</div>
-              <div class="case-meta"><span>📍 Marche-en-Famenne, Belgique</span><span>📅 Janvier 2026</span><span>📌 Poursuites pénales</span></div>
+              <div class="case-prof">Deepfake en visioconférence — Hong Kong, février 2024</div>
+              <div class="case-title">25 millions de dollars virés sur ordre d'un « directeur financier » généré par IA</div>
+              <div class="case-meta"><span>📍 Arup — Hong Kong</span><span>📅 Février 2024</span><span>📌 Enquête de la police de Hong Kong</span></div>
             </div>
           </div>
           <div class="case-body">
-            <div class="case-quote">« Des fausses attestations produites pour maintenir une apparence de légitimité professionnelle — pendant que des patients étaient transportés par une personne non certifiée. »</div>
-            <div class="case-desc">Un militaire a fabriqué de fausses attestations de qualification pour conserver son poste d'ambulancier. Il intervenait régulièrement sur des situations d'urgence médicale sans posséder les certifications requises. Ce cas illustre précisément le scénario que VerdChain prévient : des attestations en papier ou PDF sont trivialement falsifiables. Une empreinte cryptographique ancrée en blockchain est, elle, vérifiable en 3 secondes et infalsifiable.</div>
+            <div class="case-quote">« Tous les participants de la visioconférence étaient faux — sauf la victime. » — Police de Hong Kong</div>
+            <div class="case-desc">Un employé du cabinet d'ingénierie Arup a viré 25 millions de dollars après une visioconférence avec son directeur financier et plusieurs collègues — tous générés par IA. L'apparence et la voix ne prouvent plus rien : seule une preuve cryptographique le peut. Demain, ce ne sont plus des humains synthétiques mais des agents IA autonomes qui se présenteront à vos systèmes. Sans identité vérifiable ancrée hors de leur contrôle, l'usurpation est indétectable.</div>
             <div class="case-pills">
-              <span class="case-pill fraud">Falsification d'attestations professionnelles</span>
-              <span class="case-pill fraud">Exercice sans certification valide</span>
-              <span class="case-pill impact">Patients pris en charge sans garantie de compétence</span>
-              <span class="case-pill legal">Poursuites pénales — Belgique</span>
+              <span class="case-pill fraud">Identités numériques synthétiques</span>
+              <span class="case-pill fraud">Usurpation d'un dirigeant</span>
+              <span class="case-pill impact">25 M$ transférés aux fraudeurs</span>
+              <span class="case-pill legal">Enquête pénale — Hong Kong</span>
             </div>
-            <a class="case-source" href="https://www.sudinfo.be/id1098179/article/2026-01-23/un-militaire-produit-de-fausses-attestations-pour-rester-ambulancier-marche-en" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Source : SudInfo — 23 janvier 2026</a>
+            <a class="case-source" href="https://edition.cnn.com/2024/02/04/asia/deepfake-cfo-scam-hong-kong-intl-hnk/index.html" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Source : CNN — 4 février 2024</a>
           </div>
         </div>
 
         <!-- Cas 4 -->
         <div class="case-card reveal">
           <div class="case-top">
-            <div class="case-badge"><span class="case-badge-icon">📹</span><span class="case-badge-label">Reportage<br>vidéo</span></div>
+            <div class="case-badge"><span class="case-badge-icon">🤖</span><span class="case-badge-label">Agent IA<br>détourné</span></div>
             <div class="case-header">
-              <div class="case-prof">Reportage — Fraude documentaire professionnelle</div>
-              <div class="case-title">Comment de faux professionnels trompent employeurs et patients grâce à des documents falsifiés</div>
-              <div class="case-meta"><span>📹 Reportage vidéo complet</span></div>
+              <div class="case-prof">Rapport — Cyberespionnage orchestré par agent IA</div>
+              <div class="case-title">Première campagne d'espionnage documentée où un agent IA exécute l'essentiel de l'intrusion</div>
+              <div class="case-meta"><span>📅 Novembre 2025</span><span>📌 Rapport public d'Anthropic</span></div>
             </div>
           </div>
           <div class="case-body">
-            <div class="case-desc">Ce reportage documente des cas concrets de fraude documentaire dans le milieu professionnel : comment des individus obtiennent et utilisent de faux diplômes et certifications pour exercer des métiers réglementés, les conséquences sur les victimes, et les failles systémiques qui permettent à cette fraude de prospérer.</div>
+            <div class="case-desc">Ce rapport documente une campagne d'espionnage dans laquelle des attaquants ont piloté un agent IA pour mener 80 à 90&nbsp;% des opérations d'intrusion contre une trentaine d'organisations. Les agents IA sont désormais des acteurs opérationnels à part entière — capables du meilleur comme du pire. Les services qui leur ouvrent leurs systèmes ont besoin d'un moyen indépendant de vérifier qui a créé l'agent qui frappe à leur porte, et que son code n'a pas été détourné.</div>
             <div class="case-pills">
-              <span class="case-pill fraud">Fraude aux diplômes</span>
-              <span class="case-pill fraud">Usurpation de qualifications</span>
-              <span class="case-pill impact">Victimes réelles documentées</span>
+              <span class="case-pill fraud">Agent IA utilisé comme opérateur d'attaque</span>
+              <span class="case-pill impact">≈ 30 organisations ciblées</span>
+              <span class="case-pill legal">Rapport public et démantèlement</span>
             </div>
-            <a class="case-source" href="https://www.youtube.com/watch?v=KXC8WuKh2Sg" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Voir le reportage sur YouTube</a>
+            <a class="case-source" href="https://www.anthropic.com/news/disrupting-AI-espionage" target="_blank" rel="noopener"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Source : Anthropic — novembre 2025</a>
           </div>
         </div>
 
@@ -699,27 +700,27 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
   <section class="section" id="solution">
     <div class="section-wrap">
       <div class="section-label reveal">03 — La solution</div>
-      <h2 class="reveal">Ce que VerdChain offre.</h2>
-      <p class="section-sub reveal">Une preuve d'authenticité permanente pour chaque document, vérifiable par tous, en quelques secondes.</p>
+      <h2 class="reveal">Une identité cryptographique<br>pour chaque agent IA.</h2>
+      <p class="section-sub reveal">Code source, poids du modèle, version, créateur, provenance : chaque agent reçoit une identité infalsifiable ancrée sur Ethereum, vérifiable par tous, en quelques secondes.</p>
       <div class="two-col">
         <div class="col reveal">
-          <div class="col-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-          <div class="col-label">Émetteurs</div>
-          <h3>Organismes certifiants, écoles, institutions</h3>
-          <p>Toute organisation qui délivre des diplômes ou certifications. Émettez en masse ou un par un — vos documents sont protégés pour toujours.</p>
+          <div class="col-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div class="col-label">Créateurs</div>
+          <h3>Développeurs &amp; plateformes d'agents IA</h3>
+          <p>Studios, éditeurs, plateformes d'orchestration. Certifiez chaque agent à la publication — code, poids, version, créateur — en masse ou un par un. Son identité est protégée pour toujours.</p>
         </div>
         <div class="col reveal" style="transition-delay:.1s">
           <div class="col-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
           <div class="col-label">Vérificateurs</div>
-          <h3>Employeurs, recruteurs, partenaires</h3>
-          <p>DRH, cabinets de recrutement, donneurs d'ordre. Vérifiez n'importe quel document en quelques secondes — sans appel, sans intermédiaire.</p>
+          <h3>Services qui font confiance aux agents</h3>
+          <p>API, marketplaces, banques, systèmes d'information. Vérifiez la provenance d'un agent avant de lui ouvrir vos systèmes — sans registre central, sans intermédiaire.</p>
         </div>
       </div>
       <div class="stats-strip reveal">
         <div class="stat-box"><span class="stat-n">3 s</span><span class="stat-l">Vérification</span></div>
-        <div class="stat-box"><span class="stat-n">0</span><span class="stat-l">Appel téléphonique</span></div>
+        <div class="stat-box"><span class="stat-n">0</span><span class="stat-l">Secret partagé</span></div>
         <div class="stat-box"><span class="stat-n">100%</span><span class="stat-l">Preuve cryptographique</span></div>
-        <div class="stat-box"><span class="stat-n">∞</span><span class="stat-l">Documents protégés</span></div>
+        <div class="stat-box"><span class="stat-n">∞</span><span class="stat-l">Agents protégés</span></div>
       </div>
     </div>
   </section>
@@ -734,32 +735,32 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
         <div class="flow-card reveal">
           <span class="flow-card-n">01</span>
           <span class="flow-card-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="16 17 12 21 8 17"/><line x1="12" y1="12" x2="12" y2="21"/></svg></span>
-          <h4>L'organisme émet et scelle</h4>
-          <p>Au moment de la délivrance, l'émetteur ancre une empreinte unique du document sur la blockchain. Le fichier ne quitte jamais votre système.</p>
+          <h4>Le créateur certifie et scelle</h4>
+          <p>À la publication, le créateur ancre sur Ethereum l'empreinte de l'identité de l'agent — code source, poids du modèle, version, provenance. Le code ne quitte jamais votre infrastructure.</p>
         </div>
         <div class="flow-arr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
         <div class="flow-card reveal" style="transition-delay:.1s">
           <span class="flow-card-n">02</span>
           <span class="flow-card-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span>
-          <h4>Le titulaire partage</h4>
-          <p>Le titulaire présente son document lors d'une candidature. Il peut partager le fichier avec un lien ou QR de vérification intégré.</p>
+          <h4>L'agent présente son identité</h4>
+          <p>En production, l'agent présente son manifeste d'identité à chaque service qu'il sollicite — avec un lien ou QR de vérification intégré.</p>
         </div>
         <div class="flow-arr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
         <div class="flow-card success reveal" style="transition-delay:.2s">
           <span class="flow-card-n">03</span>
           <span class="flow-card-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
-          <h4>L'employeur vérifie</h4>
-          <p>Le recruteur dépose le document. En quelques secondes, vous savez si le document est authentique. Garanti.</p>
+          <h4>Le service vérifie</h4>
+          <p>Le service dépose le manifeste. En quelques secondes, vous savez si l'agent est exactement celui que son créateur a certifié. Garanti.</p>
         </div>
       </div>
 
       <div class="privacy-diagram reveal">
         <div class="pd-row">
           <div class="pd-box">
-            <div class="pd-title">Votre document</div>
-            <span class="pd-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b7c8da" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+            <div class="pd-title">Votre agent</div>
+            <span class="pd-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b7c8da" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
             <div class="pd-label">Reste chez vous</div>
-            <div class="pd-sub">PDF, image, etc.</div>
+            <div class="pd-sub">Code, poids, manifeste</div>
           </div>
           <div class="pd-sep"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
           <div class="pd-box" style="background:var(--light)">
@@ -770,13 +771,13 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
           </div>
           <div class="pd-sep"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
           <div class="pd-box">
-            <div class="pd-title">Blockchain</div>
+            <div class="pd-title">Ethereum</div>
             <span class="pd-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b7c8da" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
             <div class="pd-label">Reçoit l'empreinte</div>
-            <div class="pd-sub">Jamais le fichier</div>
+            <div class="pd-sub">Jamais le code</div>
           </div>
         </div>
-        <div class="pd-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Vos documents restent chez vous.</strong> VerdChain ne reçoit jamais le fichier — uniquement son empreinte mathématique. Zéro stockage, zéro risque de fuite.</span></div>
+        <div class="pd-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Votre propriété intellectuelle reste chez vous.</strong> VerdChain ne reçoit jamais le code source ni les poids — uniquement leur empreinte mathématique. Zéro stockage, zéro risque de fuite.</span></div>
       </div>
     </div>
   </section>
@@ -785,25 +786,73 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
   <section class="section" id="pourquoi">
     <div class="section-wrap">
       <div class="section-label reveal">05 — Pourquoi VerdChain</div>
-      <h2 class="reveal">Pas une base de données.<br>Une preuve mathématique.</h2>
-      <p class="section-sub reveal">Les systèmes de vérification traditionnels reposent sur une autorité joignable. VerdChain, non.</p>
+      <h2 class="reveal">Pas un annuaire déclaratif.<br>Une preuve mathématique.</h2>
+      <p class="section-sub reveal">Aujourd'hui, l'identité d'un agent IA repose sur ce que l'agent déclare. VerdChain repose sur ce que les mathématiques prouvent.</p>
       <div class="cmp-grid">
         <div class="cmp-col bad reveal">
-          <div class="cmp-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Vérification traditionnelle</span></div>
-          <div class="cmp-item"><span class="cmp-icon">📞</span><span>Appel téléphonique obligatoire — si l'émetteur répond</span></div>
-          <div class="cmp-item"><span class="cmp-icon">⏳</span><span>Délais de plusieurs jours selon la disponibilité</span></div>
-          <div class="cmp-item"><span class="cmp-icon">💸</span><span>Coûteux en temps et en ressources humaines</span></div>
-          <div class="cmp-item"><span class="cmp-icon">🔗</span><span>Point de défaillance unique : si l'organisme ferme, la preuve disparait</span></div>
-          <div class="cmp-item"><span class="cmp-icon">🎭</span><span>Facile à falsifier : papier, email, PDF modifié</span></div>
+          <div class="cmp-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Confiance déclarative</span></div>
+          <div class="cmp-item"><span class="cmp-icon">🎭</span><span>Nom, version et modèle déclarés par l'agent lui-même — invérifiables</span></div>
+          <div class="cmp-item"><span class="cmp-icon">🔑</span><span>Une clé API prouve un droit d'accès, pas ce que l'agent est</span></div>
+          <div class="cmp-item"><span class="cmp-icon">⏳</span><span>Audits de provenance manuels : lents, coûteux, vite obsolètes</span></div>
+          <div class="cmp-item"><span class="cmp-icon">🔗</span><span>Registres centralisés : point de défaillance unique, modifiables</span></div>
+          <div class="cmp-item"><span class="cmp-icon">🕳️</span><span>Code ou poids remplacés après coup : indétectables</span></div>
         </div>
         <div class="cmp-col good reveal" style="transition-delay:.1s">
           <div class="cmp-header"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>VerdChain</span></div>
-          <div class="cmp-item"><span class="cmp-icon">⚡</span><span>Vérification instantanée en glissant le fichier — 3 secondes</span></div>
+          <div class="cmp-item"><span class="cmp-icon">⚡</span><span>Vérification instantanée de l'empreinte de l'agent — 3 secondes</span></div>
           <div class="cmp-item"><span class="cmp-icon">🌐</span><span>Disponible 24h/24, 7j/7, sans intermédiaire</span></div>
           <div class="cmp-item"><span class="cmp-icon">✓</span><span>Gratuit pour les vérificateurs — zéro abonnement</span></div>
-          <div class="cmp-item"><span class="cmp-icon">⛓️</span><span>Preuve permanente sur blockchain : valide même si l'émetteur ferme</span></div>
-          <div class="cmp-item"><span class="cmp-icon">🔐</span><span>Impossible à falsifier — garanti par mathématiques cryptographiques</span></div>
+          <div class="cmp-item"><span class="cmp-icon">⛓️</span><span>Preuve permanente sur Ethereum : valide même si le créateur disparaît</span></div>
+          <div class="cmp-item"><span class="cmp-icon">🔐</span><span>Code, poids et version infalsifiables — garantis par cryptographie</span></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ 6 · COMPLÉMENTAIRE À VOTRE STACK IAM ░░ -->
+  <section class="section alt" id="iam">
+    <div class="section-wrap">
+      <div class="section-label reveal">06 — Votre stack IAM</div>
+      <h2 class="reveal">Complémentaire à Ping Identity<br>et Okta. Pas concurrent.</h2>
+      <p class="section-sub reveal">Les solutions de gestion des accès répondent à « cet agent a-t-il le droit d'entrer ? ». VerdChain répond à la question d'avant : « cet agent est-il bien ce que son créateur a publié ? »</p>
+      <div class="two-col">
+        <div class="col reveal">
+          <div class="col-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <div class="col-label">Ping Identity &middot; Okta</div>
+          <h3>Gèrent l'accès</h3>
+          <p>Authentification, autorisation, cycle de vie des identités machine. Une fois l'agent admis dans votre SI, ils contrôlent ce qu'il a le droit de faire — jetons, scopes, sessions, politiques.</p>
+        </div>
+        <div class="col reveal" style="transition-delay:.1s">
+          <div class="col-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+          <div class="col-label">VerdChain</div>
+          <h3>Prouve la provenance</h3>
+          <p>Avant d'accorder le moindre accès : le code, les poids, la version et le créateur de l'agent correspondent-ils exactement à ce qui a été certifié ? Preuve cryptographique sur Ethereum, indépendante de tout fournisseur.</p>
+        </div>
+      </div>
+      <div class="privacy-diagram reveal">
+        <div class="pd-row">
+          <div class="pd-box">
+            <div class="pd-title">Étape 1 · VerdChain</div>
+            <span class="pd-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
+            <div class="pd-label">Provenance vérifiée</div>
+            <div class="pd-sub">Le passeport d'origine</div>
+          </div>
+          <div class="pd-sep"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+          <div class="pd-box" style="background:var(--light)">
+            <div class="pd-title">Étape 2 · Okta / Ping</div>
+            <span class="pd-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b7c8da" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <div class="pd-label">Accès accordé</div>
+            <div class="pd-sub">Le badge d'accès</div>
+          </div>
+          <div class="pd-sep"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+          <div class="pd-box">
+            <div class="pd-title">Étape 3 · Votre SI</div>
+            <span class="pd-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b7c8da" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+            <div class="pd-label">Agent opérationnel</div>
+            <div class="pd-sub">Confiance prouvée</div>
+          </div>
+        </div>
+        <div class="pd-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Ensemble, pas l'un contre l'autre.</strong> Okta ou Ping Identity délivre le badge d'accès ; VerdChain vérifie le passeport d'origine. Branchez la vérification VerdChain en amont de votre flux OAuth/OIDC — un simple appel API avant l'émission du jeton.</span></div>
       </div>
     </div>
   </section>
@@ -811,25 +860,25 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
   <!-- ░░ 6 · WAITLIST ░░ -->
   <section class="waitlist-section">
     <div class="waitlist-wrap reveal">
-      <div class="section-label">Accès émetteur</div>
-      <h2>Prêt à éliminer la fraude documentaire ?</h2>
-      <p class="section-sub">Rejoignez les organismes qui protègent déjà leurs certifications. Accès gratuit pendant le lancement.</p>
+      <div class="section-label">Accès créateurs</div>
+      <h2>Prêt à donner une identité infalsifiable à vos agents IA ?</h2>
+      <p class="section-sub">Rejoignez les studios et plateformes qui certifient déjà leurs agents. Accès gratuit pendant le lancement.</p>
       <div class="waitlist-form">
-        <input type="email" id="wl-email" placeholder="votre@organisme.fr">
+        <input type="email" id="wl-email" placeholder="votre@studio.dev">
         <button onclick="wlSubmit()">Rejoindre</button>
       </div>
       <div id="wl-ok" class="waitlist-ok">Demande reçue — nous vous contacterons sous 48 h.</div>
       <div class="waitlist-note">Sans engagement · Réponse sous 48 h · Données non partagées</div>
       <div style="margin-top:38px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-        <button class="btn-primary" onclick="showPage('verify')">Vérifier un document</button>
-        <button class="btn-secondary" onclick="showPage('issuer')">Émettre des certifications</button>
+        <button class="btn-primary" onclick="showPage('verify')">Vérifier un agent IA</button>
+        <button class="btn-secondary" onclick="showPage('issuer')">Certifier vos agents</button>
       </div>
     </div>
   </section>
 
   <footer>
-    <span>VerdChain · Certification vérifiable</span>
-    <span>Zéro fichier uploadé · Traitement local uniquement</span>
+    <span>VerdChain · Identité vérifiable pour agents IA</span>
+    <span>Zéro code uploadé · Empreintes calculées localement</span>
   </footer>
 </div>
 
@@ -838,10 +887,10 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
   <div class="portal">
     <div class="portal-wrap">
       <button class="btn-again" onclick="showPage('marketing')" style="margin-bottom:24px" data-lang-key="verify.back">&#8592; Retour</button>
-      <div class="portal-title" data-lang-key="verify.title">V&#233;rifier un document</div>
-      <div class="portal-sub" data-lang-key="verify.sub">D&#233;posez n&#8217;importe quel document pour v&#233;rifier instantan&#233;ment son authenticit&#233;. Aucun fichier n&#8217;est transmis.</div>
+      <div class="portal-title" data-lang-key="verify.title">V&#233;rifier un agent IA</div>
+      <div class="portal-sub" data-lang-key="verify.sub">D&#233;posez le manifeste d&#8217;identit&#233; ou l&#8217;artefact d&#8217;un agent pour v&#233;rifier instantan&#233;ment sa provenance. Aucun fichier n&#8217;est transmis.</div>
       <div class="tabs">
-        <button class="tab on" onclick="switchVTab('file',this)" data-lang-key="verify.tab1">D&#233;poser un fichier</button>
+        <button class="tab on" onclick="switchVTab('file',this)" data-lang-key="verify.tab1">D&#233;poser un artefact</button>
         <button class="tab" onclick="switchVTab('hash',this)" data-lang-key="verify.tab2">Coller un hash</button>
       </div>
       <div id="v-input">
@@ -849,8 +898,8 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
           <div class="dropzone" id="v-dz" ondragover="vdov(event)" ondragleave="vdol()" ondrop="vddr(event)">
             <input type="file" onchange="vdfs(event)">
             <span class="dz-icon">&#128269;</span>
-            <div class="dz-title" data-lang-key="verify.dz.title">D&#233;poser le document ici</div>
-            <div class="dz-sub" data-lang-key="verify.dz.sub">ou cliquer pour parcourir &middot; tout format</div>
+            <div class="dz-title" data-lang-key="verify.dz.title">D&#233;poser l&#8217;artefact de l&#8217;agent ici</div>
+            <div class="dz-sub" data-lang-key="verify.dz.sub">ou cliquer pour parcourir &middot; manifeste &middot; archive de code &middot; poids</div>
           </div>
         </div>
         <div id="v-tab-hash" style="display:none">
@@ -876,11 +925,11 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
       <button class="btn-again" onclick="showPage('marketing')" style="margin-bottom:24px" data-lang-key="issuer.back">&#8592; Retour</button>
 
       <div id="i-login">
-        <div class="portal-title" data-lang-key="issuer.login.title">&Eacute;mettre une certification</div>
-        <div class="portal-sub" data-lang-key="issuer.login.sub">Connectez-vous &#224; votre compte approuv&#233;.</div>
+        <div class="portal-title" data-lang-key="issuer.login.title">Certifier un agent IA</div>
+        <div class="portal-sub" data-lang-key="issuer.login.sub">Connectez-vous &#224; votre compte cr&#233;ateur approuv&#233;.</div>
         <div class="card">
           <div id="i-err" style="display:none" class="err"></div>
-          <div class="input-wrap"><div class="input-label">Adresse e-mail</div><input type="email" id="i-email" placeholder="contact@organisme.fr"></div>
+          <div class="input-wrap"><div class="input-label">Adresse e-mail</div><input type="email" id="i-email" placeholder="dev@studio.io"></div>
           <div class="input-wrap"><div class="input-label">Mot de passe</div><input type="password" id="i-pass"></div>
           <button class="btn-full" onclick="iLogin()" data-lang-key="issuer.login.cta">Se connecter</button>
           <div style="margin-top:16px;text-align:center;font-size:14px;color:var(--grey)">Pas de compte&#160;? <span onclick="showPage('register')" style="color:var(--gold);cursor:pointer">Demander l&#8217;acc&#232;s</span></div>
@@ -900,7 +949,7 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
         <div id="i-pending-msg" style="display:none" class="err">Votre compte est en attente de validation.</div>
         <div id="i-approved-content" style="display:none">
           <div class="tabs">
-            <button class="tab on" onclick="switchITab('upload',this)" data-lang-key="dash.tab.upload">Nouveau document</button>
+            <button class="tab on" onclick="switchITab('upload',this)" data-lang-key="dash.tab.upload">Nouvel agent</button>
             <button class="tab" onclick="switchITab('csv',this)" data-lang-key="dash.tab.csv">Import CSV</button>
             <button class="tab" onclick="switchITab('history',this)" data-lang-key="dash.tab.history">Historique</button>
             <button class="tab" onclick="switchITab('audit',this)" data-lang-key="dash.tab.audit">Journal</button>
@@ -913,15 +962,16 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
             <div id="i-upload-form">
               <div class="dropzone" id="i-dz" ondragover="idov(event)" ondragleave="idol()" ondrop="iddr(event)" onclick="document.getElementById('i-file-input').click()">
                 <input type="file" id="i-file-input" style="position:absolute;opacity:0;inset:0;cursor:pointer" onchange="iSelectFile(event)">
-                <span class="dz-icon" id="i-dz-icon">&#128196;</span>
-                <div class="dz-title" id="i-dz-title">D&#233;poser le document ici</div>
-                <div class="dz-sub" id="i-dz-sub">ou cliquer pour parcourir &middot; PDF &middot; image &middot; tout format</div>
+                <span class="dz-icon" id="i-dz-icon">&#129302;</span>
+                <div class="dz-title" id="i-dz-title">D&#233;poser l&#8217;artefact de l&#8217;agent ici</div>
+                <div class="dz-sub" id="i-dz-sub">ou cliquer pour parcourir &middot; manifeste JSON &middot; archive de code &middot; empreintes de poids</div>
               </div>
               <div class="card">
-                <div class="input-wrap"><div class="input-label" data-lang-key="form.candidate">Nom complet du titulaire *</div><input type="text" id="i-candidate" placeholder="Pr&#233;nom Nom"></div>
-                <div class="input-wrap"><div class="input-label" data-lang-key="form.degree">Type de certification *</div><input type="text" id="i-degree" placeholder="ex&#160;: Dipl&#244;me, Certificat, Accr&#233;ditation"></div>
-                <div class="input-wrap"><div class="input-label" data-lang-key="form.date">Date de d&#233;livrance *</div><input type="date" id="i-date"></div>
-                <button class="btn-full" id="i-anchor-btn" onclick="iAnchor()" disabled data-lang-key="form.anchor">Ancrer sur la blockchain</button>
+                <div class="input-wrap"><div class="input-label" data-lang-key="form.agent">Nom de l&#8217;agent *</div><input type="text" id="i-agent" placeholder="ex&#160;: Aria &#8212; Agent support client"></div>
+                <div class="input-wrap"><div class="input-label" data-lang-key="form.version">Version *</div><input type="text" id="i-version" placeholder="ex&#160;: 2.4.1"></div>
+                <div class="input-wrap"><div class="input-label" data-lang-key="form.model">Mod&#232;le de base / poids</div><input type="text" id="i-model" placeholder="ex&#160;: Llama-3.1-8B (fine-tun&#233;)"></div>
+                <div class="input-wrap"><div class="input-label" data-lang-key="form.date">Date de publication *</div><input type="date" id="i-date"></div>
+                <button class="btn-full" id="i-anchor-btn" onclick="iAnchor()" disabled data-lang-key="form.anchor">Ancrer sur Ethereum</button>
               </div>
             </div>
           </div>
@@ -930,8 +980,8 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
           <div id="i-tab-csv" style="display:none">
             <div class="csv-help">
               <strong>Format CSV attendu</strong><br>
-              <span style="font-family:var(--mono);font-size:12px">nom_complet, type_certification, date (YYYY-MM-DD)</span><br>
-              <span style="font-family:var(--mono);font-size:11px">Jean Dupont, BTS Commerce, 2024-06-15</span><br>
+              <span style="font-family:var(--mono);font-size:12px">nom_agent, version, modele, date (YYYY-MM-DD)</span><br>
+              <span style="font-family:var(--mono);font-size:11px">Aria Support, 2.4.1, Llama-3.1-8B, 2026-03-12</span><br>
               S&#233;parateur virgule ou point-virgule. Premi&#232;re ligne (ent&#234;te) ignor&#233;e automatiquement.
             </div>
             <div class="dropzone" id="csv-dz" ondragover="csvDov(event)" ondragleave="csvDol()" ondrop="csvDdr(event)">
@@ -970,16 +1020,16 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
     <div class="portal-wrap">
       <button class="btn-again" onclick="showPage('issuer')" style="margin-bottom:24px">&#8592; Retour</button>
       <div class="portal-title" data-lang-key="register.title">Demander l&#8217;acc&#232;s</div>
-      <div class="portal-sub" data-lang-key="register.sub">D&#233;crivez votre organisme. Validation sous 48 heures.</div>
+      <div class="portal-sub" data-lang-key="register.sub">D&#233;crivez votre studio ou votre plateforme d&#8217;agents IA. Validation sous 48 heures.</div>
       <div class="card">
         <div id="r-err" style="display:none" class="err"></div>
         <div id="r-ok" style="display:none" class="ok"></div>
         <div id="r-form">
           <div class="input-wrap"><div class="input-label">Votre nom *</div><input type="text" id="r-name" placeholder="Pr&#233;nom Nom"></div>
-          <div class="input-wrap"><div class="input-label">Nom de l&#8217;organisme *</div><input type="text" id="r-org" placeholder="ex&#160;: &#201;cole Sup&#233;rieure..."></div>
-          <div class="input-wrap"><div class="input-label">Secteur / R&#233;gion *</div><input type="text" id="r-country" placeholder="ex&#160;: Formation, Sant&#233; &middot; Ile-de-France"></div>
+          <div class="input-wrap"><div class="input-label">Nom du studio / plateforme *</div><input type="text" id="r-org" placeholder="ex&#160;: NovaAgents Labs"></div>
+          <div class="input-wrap"><div class="input-label">Type d&#8217;agents *</div><input type="text" id="r-sector" placeholder="ex&#160;: Agents support client &middot; SaaS B2B"></div>
           <div class="input-wrap"><div class="input-label">Site web</div><input type="text" id="r-website" placeholder="https://..."></div>
-          <div class="input-wrap"><div class="input-label">Adresse e-mail *</div><input type="email" id="r-email" placeholder="contact@organisme.fr"></div>
+          <div class="input-wrap"><div class="input-label">Adresse e-mail *</div><input type="email" id="r-email" placeholder="dev@studio.io"></div>
           <div class="input-wrap"><div class="input-label">Mot de passe *</div><input type="password" id="r-pass"></div>
           <div class="input-wrap"><div class="input-label">Code d&#8217;invitation</div><input type="text" id="r-invite" placeholder="Si vous en avez un"></div>
           <button class="btn-full" onclick="rSubmit()">Soumettre la demande</button>
@@ -1022,115 +1072,117 @@ textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(52,211,153,.15
 <script>
 const translations = {
   fr: {
-    "nav.verify": "Vérifier",
-    "nav.emit": "Émettre",
+    "nav.verify": "Vérifier un agent",
+    "nav.emit": "Certifier",
     "nav.lang": "EN",
-    "hero.eyebrow": "Certification documentaire vérifiable",
-    "hero.title": "N&#8217;importe quel document.<br><em>Impossible à falsifier.</em>",
-    "hero.sub": "Les organismes émetteurs ancrent chaque certification au moment de la délivrance. Les employeurs vérifient en quelques secondes — sans appel téléphonique, sans intermédiaire, sans risque de fraude.",
-    "hero.cta1": "Vérifier un document",
-    "hero.cta2": "Émettre des certifications",
+    "hero.eyebrow": "Identité vérifiable pour agents IA",
+    "hero.title": "N&#8217;importe quel agent IA.<br><em>Identité impossible à falsifier.</em>",
+    "hero.sub": "Les créateurs d'agents ancrent l'identité de chaque agent au moment de la publication — code source, poids du modèle, version, créateur. Les services vérifient en quelques secondes avant de faire confiance — sans registre central, sans intermédiaire, sans usurpation possible.",
+    "hero.cta1": "Vérifier un agent IA",
+    "hero.cta2": "Certifier vos agents",
     "how.label": "Comment ça fonctionne",
     "how.title": "Sceller une fois.<br>Vérifier pour toujours.",
-    "how.sub": "Trois étapes. Quelques secondes. Une protection permanente.",
-    "how.step1.title": "L'organisme émet et scelle",
-    "how.step1.desc": "Au moment de la délivrance, l'émetteur ancre une empreinte unique du document sur la blockchain. Le fichier ne quitte jamais votre système.",
-    "how.step2.title": "Le titulaire partage",
-    "how.step2.desc": "Le titulaire présente son document lors d'une candidature. Il peut partager le fichier avec un lien ou QR de vérification intégré.",
-    "how.step3.title": "L'employeur vérifie",
-    "how.step3.desc": "Le recruteur dépose le document. En quelques secondes, vous savez si le document est authentique. Garanti.",
-    "how.note": "<strong>Vos documents restent chez vous.</strong> VerdChain ne reçoit jamais le fichier — uniquement son empreinte mathématique. Zéro stockage, zéro risque de fuite.",
+    "how.sub": "Trois étapes. Quelques secondes. Une identité permanente.",
+    "how.step1.title": "Le créateur certifie et scelle",
+    "how.step1.desc": "À la publication, le créateur ancre sur Ethereum l'empreinte de l'identité de l'agent — code source, poids du modèle, version, provenance. Le code ne quitte jamais votre infrastructure.",
+    "how.step2.title": "L'agent présente son identité",
+    "how.step2.desc": "En production, l'agent présente son manifeste d'identité à chaque service qu'il sollicite — avec un lien ou QR de vérification intégré.",
+    "how.step3.title": "Le service vérifie",
+    "how.step3.desc": "Le service dépose le manifeste. En quelques secondes, vous savez si l'agent est exactement celui que son créateur a certifié. Garanti.",
+    "how.note": "<strong>Votre propriété intellectuelle reste chez vous.</strong> VerdChain ne reçoit jamais le code source ni les poids — uniquement leur empreinte mathématique. Zéro stockage, zéro risque de fuite.",
     "why.label": "Pourquoi VerdChain",
-    "why.title": "Pas une base de données.<br>Une preuve mathématique.",
-    "why.sub": "Les systèmes de vérification traditionnels reposent sur une autorité joignable. VerdChain, non.",
-    "waitlist.label": "Accès émetteur",
-    "waitlist.title": "Prêt à éliminer la fraude documentaire ?",
-    "waitlist.sub": "Rejoignez les organismes qui protègent déjà leurs certifications. Accès gratuit pendant le lancement.",
-    "waitlist.placeholder": "votre@organisme.fr",
+    "why.title": "Pas un annuaire déclaratif.<br>Une preuve mathématique.",
+    "why.sub": "Aujourd'hui, l'identité d'un agent IA repose sur ce que l'agent déclare. VerdChain repose sur ce que les mathématiques prouvent.",
+    "waitlist.label": "Accès créateurs",
+    "waitlist.title": "Prêt à donner une identité infalsifiable à vos agents IA ?",
+    "waitlist.sub": "Rejoignez les studios et plateformes qui certifient déjà leurs agents. Accès gratuit pendant le lancement.",
+    "waitlist.placeholder": "votre@studio.dev",
     "waitlist.cta": "Rejoindre",
     "waitlist.ok": "Demande reçue — nous vous contacterons sous 48 h.",
     "waitlist.note": "Sans engagement · Réponse sous 48 h · Données non partagées",
-    "footer.tagline": "VerdChain · Certification vérifiable",
-    "footer.privacy": "Zéro fichier uploadé · Traitement local uniquement",
-    "flow.doc": "Document original",
+    "footer.tagline": "VerdChain · Identité vérifiable pour agents IA",
+    "footer.privacy": "Zéro code uploadé · Empreintes calculées localement",
+    "flow.doc": "Agent IA (code + poids)",
     "flow.hash": "Empreinte SHA-256",
-    "flow.chain": "Ancrée sur blockchain",
-    "flow.share": "Partagé par le titulaire",
-    "flow.verify": "Vérifié en 3 secondes",
+    "flow.chain": "Ancrée sur Ethereum",
+    "flow.share": "Présentée par l'agent",
+    "flow.verify": "Vérifiée en 3 secondes",
     "stat.verify": "Vérification",
-    "stat.calls": "Appel téléphonique",
+    "stat.calls": "Secret partagé",
     "stat.proof": "Preuve cryptographique",
-    "stat.docs": "Documents protégés",
-    "pd.doc": "Votre document",
+    "stat.docs": "Agents protégés",
+    "pd.doc": "Votre agent",
     "pd.doc.label": "Reste chez vous",
-    "pd.doc.sub": "PDF, image, etc.",
+    "pd.doc.sub": "Code, poids, manifeste",
     "pd.hash": "Empreinte SHA-256",
     "pd.hash.label": "Calculée localement",
-    "pd.chain": "Blockchain",
+    "pd.chain": "Ethereum",
     "pd.chain.label": "Reçoit l'empreinte",
-    "pd.chain.sub": "Jamais le fichier",
-    "cmp.trad1": "Appel téléphonique obligatoire — si l'émetteur répond",
-    "cmp.trad2": "Délais de plusieurs jours selon la disponibilité",
-    "cmp.trad3": "Coûteux en temps et en ressources humaines",
-    "cmp.trad4": "Point de défaillance unique : si l'organisme ferme, la preuve disparait",
-    "cmp.trad5": "Facile à falsifier : papier, email, PDF modifié",
-    "cmp.vc1": "Vérification instantanée en glissant le fichier — 3 secondes",
+    "pd.chain.sub": "Jamais le code",
+    "cmp.trad1": "Nom, version et modèle déclarés par l'agent lui-même — invérifiables",
+    "cmp.trad2": "Une clé API prouve un droit d'accès, pas ce que l'agent est",
+    "cmp.trad3": "Audits de provenance manuels : lents, coûteux, vite obsolètes",
+    "cmp.trad4": "Registres centralisés : point de défaillance unique, modifiables",
+    "cmp.trad5": "Code ou poids remplacés après coup : indétectables",
+    "cmp.vc1": "Vérification instantanée de l'empreinte de l'agent — 3 secondes",
     "cmp.vc2": "Disponible 24h/24, 7j/7, sans intermédiaire",
     "cmp.vc3": "Gratuit pour les vérificateurs — zéro abonnement",
-    "cmp.vc4": "Preuve permanente sur blockchain : valide même si l'émetteur ferme",
-    "cmp.vc5": "Impossible à falsifier — garanti par mathématiques cryptographiques",
+    "cmp.vc4": "Preuve permanente sur Ethereum : valide même si le créateur disparaît",
+    "cmp.vc5": "Code, poids et version infalsifiables — garantis par cryptographie",
     "verify.back": "← Retour",
-    "verify.title": "Vérifier un document",
-    "verify.sub": "Déposez n'importe quel document pour vérifier instantanément son authenticité. Aucun fichier n'est transmis.",
-    "verify.tab1": "Déposer un fichier",
+    "verify.title": "Vérifier un agent IA",
+    "verify.sub": "Déposez le manifeste d'identité ou l'artefact d'un agent pour vérifier instantanément sa provenance. Aucun fichier n'est transmis.",
+    "verify.tab1": "Déposer un artefact",
     "verify.tab2": "Coller un hash",
-    "verify.dz.title": "Déposer le document ici",
-    "verify.dz.sub": "ou cliquer pour parcourir · tout format",
+    "verify.dz.title": "Déposer l'artefact de l'agent ici",
+    "verify.dz.sub": "ou cliquer pour parcourir · manifeste · archive de code · poids",
     "verify.hash.cta": "Vérifier",
     "verify.loading": "Vérification en cours...",
     "issuer.back": "← Retour",
-    "issuer.login.title": "Émettre une certification",
-    "issuer.login.sub": "Connectez-vous à votre compte approuvé.",
+    "issuer.login.title": "Certifier un agent IA",
+    "issuer.login.sub": "Connectez-vous à votre compte créateur approuvé.",
     "issuer.login.cta": "Se connecter",
     "issuer.login.demo": "Voir une démo",
     "issuer.demo.banner": "Mode démo — aucune donnée réelle",
     "who.label": "À qui ça s'adresse",
     "who.title": "Deux acteurs.<br>Une seule vérité.",
-    "who.issuers.label": "Émetteurs",
-    "who.issuers.title": "Organismes certifiants, écoles, institutions",
-    "who.issuers.desc": "Toute organisation qui délivre des diplômes ou certifications. Émettez en masse ou un par un — vos documents sont protégés pour toujours.",
+    "who.issuers.label": "Créateurs",
+    "who.issuers.title": "Développeurs & plateformes d'agents IA",
+    "who.issuers.desc": "Studios, éditeurs, plateformes d'orchestration. Certifiez chaque agent à la publication — code, poids, version, créateur — en masse ou un par un. Son identité est protégée pour toujours.",
     "who.verifiers.label": "Vérificateurs",
-    "who.verifiers.title": "Employeurs, recruteurs, partenaires",
-    "who.verifiers.desc": "DRH, cabinets de recrutement, donneurs d'ordre. Vérifiez n'importe quel document en quelques secondes — sans appel, sans intermédiaire.",
-    "trad.label": "Vérification traditionnelle",
-    "trad.title": "« Appelez-nous, on confirmera »",
-    "trad.desc": "Dépend d'une autorité disponible, lent, coûteux, point de défaillance unique.",
+    "who.verifiers.title": "Services qui font confiance aux agents",
+    "who.verifiers.desc": "API, marketplaces, banques, systèmes d'information. Vérifiez la provenance d'un agent avant de lui ouvrir vos systèmes — sans registre central, sans intermédiaire.",
+    "trad.label": "Confiance déclarative",
+    "trad.title": "« Croyez-moi, je suis l'agent officiel »",
+    "trad.desc": "Repose sur ce que l'agent déclare : invérifiable, falsifiable, point de défaillance unique.",
     "vc.label": "VerdChain",
-    "vc.title": "Le document parle de lui-même",
-    "vc.desc": "En quelques secondes, vous avez une réponse certaine — authentique ou falsifié. Aucune confiance requise.",
-    "dash.tab.upload": "Nouveau document",
+    "vc.title": "L'agent prouve qui il est",
+    "vc.desc": "En quelques secondes, vous avez une réponse certaine — authentique ou usurpé. Aucune confiance requise.",
+    "dash.tab.upload": "Nouvel agent",
     "dash.tab.csv": "Import CSV",
     "dash.tab.history": "Historique",
     "dash.tab.audit": "Journal",
-    "form.candidate": "Nom complet du titulaire *",
-    "form.degree": "Type de certification *",
-    "form.date": "Date de délivrance *",
-    "form.anchor": "Ancrer sur la blockchain",
+    "form.agent": "Nom de l'agent *",
+    "form.version": "Version *",
+    "form.model": "Modèle de base / poids",
+    "form.date": "Date de publication *",
+    "form.anchor": "Ancrer sur Ethereum",
     "register.title": "Demander l'accès",
-    "register.sub": "Décrivez votre organisme. Validation sous 48 heures.",
-    "result.holder": "Titulaire",
-    "result.type": "Type",
-    "result.issued": "Date de délivrance",
-    "result.issuer": "Organisme émetteur",
+    "register.sub": "Décrivez votre studio ou votre plateforme d'agents IA. Validation sous 48 heures.",
+    "result.agent": "Agent",
+    "result.version": "Version",
+    "result.model": "Modèle de base",
+    "result.released": "Date de publication",
+    "result.issuer": "Créateur",
     "result.anchored": "Ancré le",
-    "result.ok.title": "Document authentique",
-    "result.ok.desc": "Ce document est authentique et correspond à son enregistrement d'origine. Garanti.",
-    "result.rev.title": "Document révoqué",
-    "result.rev.desc": "Ce document a été révoqué par l'émetteur. Il n'est plus valide.",
-    "result.fail.title": "Document non vérifié",
-    "result.fail.desc": "Aucun enregistrement trouvé. Ce document n'a pas été ancré via VerdChain ou a été modifié depuis son émission.",
-    "result.record": "Enregistrement vérifié",
-    "verify.again": "← Vérifier un autre document",
+    "result.ok.title": "Agent authentique",
+    "result.ok.desc": "Cet agent correspond exactement à l'identité certifiée par son créateur — code, poids et version inclus. Garanti.",
+    "result.rev.title": "Identité révoquée",
+    "result.rev.desc": "L'identité de cet agent a été révoquée par son créateur. Ne lui faites plus confiance.",
+    "result.fail.title": "Agent non vérifié",
+    "result.fail.desc": "Aucun enregistrement trouvé. Cet agent n'a pas été certifié via VerdChain — ou son code, ses poids ou sa version ont été modifiés depuis sa certification.",
+    "result.record": "Identité vérifiée",
+    "verify.again": "← Vérifier un autre agent",
   }
 };
 
@@ -1224,7 +1276,7 @@ async function vVerify(hex) {
   document.getElementById("v-loading").style.display = "block";
   document.getElementById("v-result").style.display = "none";
   try {
-    const res  = await fetch(`${API}/api/credentials/verify/${hex}`);
+    const res  = await fetch(`${API}/api/agents/verify/${hex}`);
     const data = await res.json();
     vShow(data, hex);
   } catch { vShow(null, hex); }
@@ -1238,11 +1290,12 @@ function vShow(data, hex) {
   const rev = data?.status === "revoked";
   const locale = "fr-FR";
   const rows = ok ? [
-    data.credential?.candidate_name ? [t("result.holder"),   data.credential.candidate_name] : null,
-    data.credential?.degree_type    ? [t("result.type"),     data.credential.degree_type]    : null,
-    data.credential?.issued_date    ? [t("result.issued"),   data.credential.issued_date]    : null,
-    data.issuer?.name               ? [t("result.issuer"),   data.issuer.name]               : null,
-    data.credential?.anchored_at    ? [t("result.anchored"), new Date(data.credential.anchored_at).toLocaleString(locale)] : null,
+    data.agent?.agent_name    ? [t("result.agent"),    data.agent.agent_name]    : null,
+    data.agent?.agent_version ? [t("result.version"),  data.agent.agent_version] : null,
+    data.agent?.model_info    ? [t("result.model"),    data.agent.model_info]    : null,
+    data.agent?.release_date  ? [t("result.released"), data.agent.release_date]  : null,
+    data.issuer?.name         ? [t("result.issuer"),   data.issuer.name]         : null,
+    data.agent?.anchored_at   ? [t("result.anchored"), new Date(data.agent.anchored_at).toLocaleString(locale)] : null,
   ].filter(Boolean) : [];
   el.innerHTML = `
     <div class="result-box ${ok?"ok":"fail"}">
@@ -1294,7 +1347,7 @@ async function iDemoLogin(evt) {
   const btn = evt.target;
   btn.textContent = "Chargement..."; btn.disabled = true;
   try {
-    const res  = await fetch(`${API}/api/auth/login`, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:"formation@ifas-demo.fr",password:"demo123"})});
+    const res  = await fetch(`${API}/api/auth/login`, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:"dev@novaagents-demo.io",password:"demo123"})});
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "Connexion &#233;chou&#233;e");
     iToken = data.token; localStorage.setItem("vc_itoken", iToken);
@@ -1329,19 +1382,20 @@ function iSelectFile(e){const f=e.target.files[0];if(f)iSetFile(f)}
 
 function iSetFile(f) {
   iFile = f;
-  document.getElementById("i-dz-icon").textContent  = "&#128196;";
+  document.getElementById("i-dz-icon").textContent  = "&#129302;";
   document.getElementById("i-dz-title").textContent = f.name;
   document.getElementById("i-dz-sub").textContent   = (f.size/1024).toFixed(1)+" Ko";
   document.getElementById("i-anchor-btn").disabled  = false;
 }
 
 async function iAnchor() {
-  const candidate = document.getElementById("i-candidate").value;
-  const degree    = document.getElementById("i-degree").value;
-  const date      = document.getElementById("i-date").value;
-  if (!iFile || !candidate || !degree || !date) {
+  const agent   = document.getElementById("i-agent").value;
+  const version = document.getElementById("i-version").value;
+  const model   = document.getElementById("i-model").value;
+  const date    = document.getElementById("i-date").value;
+  if (!iFile || !agent || !version || !date) {
     const el = document.getElementById("i-upload-err");
-    el.textContent = "Tous les champs sont obligatoires."; el.style.display = "block"; return;
+    el.textContent = "Artefact, nom, version et date sont obligatoires."; el.style.display = "block"; return;
   }
   document.getElementById("i-anchor-btn").disabled    = true;
   document.getElementById("i-anchor-btn").textContent = "Ancrage en cours...";
@@ -1349,32 +1403,33 @@ async function iAnchor() {
   try {
     const fd = new FormData();
     fd.append("file", iFile);
-    fd.append("candidate_name", candidate);
-    fd.append("degree_type", degree);
-    fd.append("issued_date", date);
-    const res  = await fetch(`${API}/api/credentials/anchor`, {method:"POST",headers:{Authorization:`Bearer ${iToken}`},body:fd});
+    fd.append("agent_name", agent);
+    fd.append("agent_version", version);
+    fd.append("model_info", model);
+    fd.append("release_date", date);
+    const res  = await fetch(`${API}/api/agents/anchor`, {method:"POST",headers:{Authorization:`Bearer ${iToken}`},body:fd});
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || data.message);
-    lastAnchor = {candidate_name:data.credential?.candidate_name,degree_type:data.credential?.degree_type,issued_date:data.credential?.issued_date,hash:data.hash,verifyUrl:data.verifyUrl};
+    lastAnchor = {agent_name:data.agent?.agent_name,agent_version:data.agent?.agent_version,model_info:data.agent?.model_info,release_date:data.agent?.release_date,hash:data.hash,verifyUrl:data.verifyUrl};
     document.getElementById("i-upload-form").style.display   = "none";
     document.getElementById("i-upload-result").style.display = "block";
     document.getElementById("i-upload-result").innerHTML = `
       <div class="result-box ok" style="margin-bottom:14px">
         <div class="result-icon">&#10003;</div>
-        <div><div class="result-title">Document ancr&#233;</div><div class="result-desc">${data.credential?.candidate_name} &#8212; ${data.credential?.degree_type}</div></div>
+        <div><div class="result-title">Identit&#233; ancr&#233;e</div><div class="result-desc">${data.agent?.agent_name} &#8212; v${data.agent?.agent_version}</div></div>
       </div>
       <div class="hash-display" style="margin-bottom:14px">${data.hash}</div>
       ${data.verifyUrl?`<div style="font-size:13px;color:var(--grey);margin-bottom:14px">V&#233;rification&#160;: <a href="${data.verifyUrl}" style="color:var(--gold)">${data.verifyUrl}</a></div>`:""}
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
         <button class="btn-primary" style="padding:10px 20px;font-size:13px" onclick="iDownloadLastPDF()">T&#233;l&#233;charger le certificat PDF</button>
-        <button class="btn-again" onclick="iReset()">Ancrer un autre document</button>
+        <button class="btn-again" onclick="iReset()">Certifier un autre agent</button>
       </div>
     `;
   } catch(e) {
     const el = document.getElementById("i-upload-err");
     el.textContent = e.message; el.style.display = "block";
     document.getElementById("i-anchor-btn").disabled    = false;
-    document.getElementById("i-anchor-btn").textContent = "Ancrer sur la blockchain";
+    document.getElementById("i-anchor-btn").textContent = "Ancrer sur Ethereum";
   }
 }
 
@@ -1382,12 +1437,12 @@ function iReset() {
   iFile = null;
   document.getElementById("i-upload-form").style.display   = "block";
   document.getElementById("i-upload-result").style.display = "none";
-  ["i-candidate","i-degree","i-date"].forEach(id => document.getElementById(id).value = "");
-  document.getElementById("i-dz-icon").textContent  = "&#128196;";
-  document.getElementById("i-dz-title").textContent = "D&#233;poser le document ici";
-  document.getElementById("i-dz-sub").textContent   = "ou cliquer pour parcourir &#183; PDF &#183; image &#183; tout format";
+  ["i-agent","i-version","i-model","i-date"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("i-dz-icon").textContent  = "&#129302;";
+  document.getElementById("i-dz-title").textContent = "D&#233;poser l&#8217;artefact de l&#8217;agent ici";
+  document.getElementById("i-dz-sub").textContent   = "ou cliquer pour parcourir &#183; manifeste JSON &#183; archive de code &#183; empreintes de poids";
   document.getElementById("i-anchor-btn").disabled    = true;
-  document.getElementById("i-anchor-btn").textContent = "Ancrer sur la blockchain";
+  document.getElementById("i-anchor-btn").textContent = "Ancrer sur Ethereum";
 }
 
 // ===== HISTORIQUE =====
@@ -1395,22 +1450,22 @@ async function iLoadHistory() {
   const el = document.getElementById("i-history-list");
   el.innerHTML = `<div style="padding:20px;text-align:center;color:var(--grey)"><div class="spin"></div></div>`;
   try {
-    const res  = await fetch(`${API}/api/credentials/history`, {headers:{Authorization:`Bearer ${iToken}`}});
+    const res  = await fetch(`${API}/api/agents/history`, {headers:{Authorization:`Bearer ${iToken}`}});
     const data = await res.json();
-    histCreds  = data.credentials || [];
-    if (!histCreds.length) { el.innerHTML = `<div style="padding:20px;text-align:center;color:var(--grey);font-size:14px">Aucun document ancr&#233; pour l&#8217;instant.</div>`; return; }
+    histCreds  = data.agents || [];
+    if (!histCreds.length) { el.innerHTML = `<div style="padding:20px;text-align:center;color:var(--grey);font-size:14px">Aucun agent certifi&#233; pour l&#8217;instant.</div>`; return; }
     el.innerHTML = histCreds.map((c, i) => {
       const isRev = c.status === "revoked";
       const vUrl  = c.verifyUrl || `https://ben4862.github.io/verdchain/?hash=${c.hash}`;
       return `<div class="cred-item" style="${isRev?"opacity:.6":""}">
         <div style="flex:1">
-          <div class="cred-name">${c.candidate_name}</div>
-          <div class="cred-meta">${c.degree_type} &middot; ${c.issued_date}</div>
+          <div class="cred-name">${c.agent_name}</div>
+          <div class="cred-meta">v${c.agent_version}${c.model_info?` &middot; ${c.model_info}`:""} &middot; ${c.release_date}</div>
           ${isRev?`<div style="font-family:var(--mono);font-size:10px;color:var(--red);margin-top:3px">R&#233;voqu&#233; le ${new Date(c.revokedAt).toLocaleDateString("fr-FR")}</div>`:""}
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-shrink:0">
           <span class="cred-tag${isRev?" revoked":""}"> ${isRev?"R&#233;voqu&#233;":"Ancr&#233;"}</span>
-          ${!isRev?`<button class="btn-pdf" onclick="iDownloadPDF(${i})">PDF</button><button class="btn-rev" onclick="iRevoke('${c.hash}','${c.candidate_name.replace(/'/g,"\\'")}')">R&#233;voquer</button>`:""}
+          ${!isRev?`<button class="btn-pdf" onclick="iDownloadPDF(${i})">PDF</button><button class="btn-rev" onclick="iRevoke('${c.hash}','${c.agent_name.replace(/'/g,"\\'")}')">R&#233;voquer</button>`:""}
         </div>
       </div>`;
     }).join("");
@@ -1418,9 +1473,9 @@ async function iLoadHistory() {
 }
 
 async function iRevoke(hash, name) {
-  if (!confirm(`R&#233;voquer le certificat de ${name} ? Cette action est irr&#233;versible.`)) return;
+  if (!confirm(`R&#233;voquer l&#8217;identit&#233; de l&#8217;agent ${name} ? Cette action est irr&#233;versible.`)) return;
   const reason = prompt("Motif de r&#233;vocation (optionnel) :") || "";
-  const res = await fetch(`${API}/api/credentials/${hash}/revoke`, {
+  const res = await fetch(`${API}/api/agents/${hash}/revoke`, {
     method: "PUT", headers: {Authorization:`Bearer ${iToken}`,"Content-Type":"application/json"}, body: JSON.stringify({reason})
   });
   if (res.ok) iLoadHistory();
@@ -1440,7 +1495,7 @@ async function iLoadAudit() {
       <div class="audit-item">
         <div class="audit-time">${new Date(e.timestamp).toLocaleString("fr-FR")}</div>
         <div class="audit-badge ${e.action}">${labels[e.action]||e.action}</div>
-        <div class="audit-detail">${e.action==="anchor"?e.details.candidate||"":e.action==="revoke"?`<span style="font-family:var(--mono);font-size:10px">${(e.details.hash||"").slice(0,20)}...</span>`:e.details.email||""}</div>
+        <div class="audit-detail">${e.action==="anchor"?e.details.agent||"":e.action==="revoke"?`<span style="font-family:var(--mono);font-size:10px">${(e.details.hash||"").slice(0,20)}...</span>`:e.details.email||""}</div>
       </div>
     `).join("");
   } catch { el.innerHTML = `<div style="padding:20px;color:var(--red)">Erreur lors du chargement.</div>`; }
@@ -1459,29 +1514,30 @@ function csvParse() {
   const sep = text.includes(";") ? ";" : ",";
   const lines = text.split(/\r?\n/).filter(l => l.trim());
   const firstLower = lines[0].toLowerCase();
-  const hasHeader = firstLower.includes("nom") || firstLower.includes("name") || firstLower.includes("candidat") || firstLower.includes("type");
+  const hasHeader = firstLower.includes("nom") || firstLower.includes("name") || firstLower.includes("agent") || firstLower.includes("version") || firstLower.includes("mod");
   const dataLines = hasHeader ? lines.slice(1) : lines;
   csvRows = dataLines.map(line => {
     const p = line.split(sep).map(s => s.trim().replace(/^["']|["']$/g, ""));
-    return {candidate_name:p[0]||"", degree_type:p[1]||"", issued_date:p[2]||""};
-  }).filter(r => r.candidate_name && r.degree_type && r.issued_date);
+    return {agent_name:p[0]||"", agent_version:p[1]||"", model_info:p[2]||"", release_date:p[3]||""};
+  }).filter(r => r.agent_name && r.agent_version && r.release_date);
   renderCSVPreview();
 }
 
 function renderCSVPreview() {
   const el = document.getElementById("csv-preview");
-  if (!csvRows.length) { el.innerHTML = `<div class="err">Aucune ligne valide. Format attendu : nom, type, date (YYYY-MM-DD).</div>`; return; }
+  if (!csvRows.length) { el.innerHTML = `<div class="err">Aucune ligne valide. Format attendu : nom_agent, version, modele, date (YYYY-MM-DD).</div>`; return; }
   el.innerHTML = `
     <div style="margin-bottom:10px;font-family:var(--mono);font-size:11px;color:var(--grey)">${csvRows.length} entr&#233;e(s) d&#233;tect&#233;e(s)</div>
     <div style="border:1px solid var(--border);border-radius:12px;overflow:auto;max-height:260px;margin-bottom:14px">
       <table style="width:100%;border-collapse:collapse;font-size:13px">
         <thead><tr style="background:var(--light)">
-          <th style="padding:8px 12px;text-align:left;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid var(--border)">Nom</th>
-          <th style="padding:8px 12px;text-align:left;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid var(--border)">Certification</th>
+          <th style="padding:8px 12px;text-align:left;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid var(--border)">Agent</th>
+          <th style="padding:8px 12px;text-align:left;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid var(--border)">Version</th>
+          <th style="padding:8px 12px;text-align:left;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid var(--border)">Mod&#232;le</th>
           <th style="padding:8px 12px;text-align:left;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid var(--border)">Date</th>
           <th style="padding:8px 12px;text-align:left;font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid var(--border)">Statut</th>
         </tr></thead>
-        <tbody>${csvRows.map((r,i)=>`<tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px">${r.candidate_name}</td><td style="padding:8px 12px">${r.degree_type}</td><td style="padding:8px 12px">${r.issued_date}</td><td style="padding:8px 12px"><span id="csv-s-${i}" style="font-family:var(--mono);font-size:10px;color:var(--grey)">En attente</span></td></tr>`).join("")}</tbody>
+        <tbody>${csvRows.map((r,i)=>`<tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px">${r.agent_name}</td><td style="padding:8px 12px">${r.agent_version}</td><td style="padding:8px 12px">${r.model_info||"&mdash;"}</td><td style="padding:8px 12px">${r.release_date}</td><td style="padding:8px 12px"><span id="csv-s-${i}" style="font-family:var(--mono);font-size:10px;color:var(--grey)">En attente</span></td></tr>`).join("")}</tbody>
       </table>
     </div>
     <div id="csv-prog" style="display:none;margin-bottom:12px">
@@ -1489,7 +1545,7 @@ function renderCSVPreview() {
       <div id="csv-prog-txt" style="font-family:var(--mono);font-size:11px;color:var(--grey);margin-top:6px">0 / ${csvRows.length}</div>
     </div>
     <div id="csv-actions">
-      <button class="btn-full" id="csv-btn" onclick="csvAnchorAll()">Ancrer les ${csvRows.length} documents</button>
+      <button class="btn-full" id="csv-btn" onclick="csvAnchorAll()">Certifier les ${csvRows.length} agents</button>
     </div>
   `;
 }
@@ -1505,13 +1561,14 @@ async function csvAnchorAll() {
     const sEl = document.getElementById(`csv-s-${i}`);
     sEl.textContent = "⏳ Ancrage..."; sEl.style.color = "var(--gold)";
     try {
-      const blob = new Blob([`${row.candidate_name}|${row.degree_type}|${row.issued_date}`], {type:"text/plain"});
+      const blob = new Blob([`${row.agent_name}|${row.agent_version}|${row.model_info}|${row.release_date}`], {type:"text/plain"});
       const fd   = new FormData();
-      fd.append("file", blob, row.candidate_name.replace(/\s+/g,"-")+".txt");
-      fd.append("candidate_name", row.candidate_name);
-      fd.append("degree_type",    row.degree_type);
-      fd.append("issued_date",    row.issued_date);
-      const res  = await fetch(`${API}/api/credentials/anchor`, {method:"POST",headers:{Authorization:`Bearer ${iToken}`},body:fd});
+      fd.append("file", blob, row.agent_name.replace(/\s+/g,"-")+".txt");
+      fd.append("agent_name",    row.agent_name);
+      fd.append("agent_version", row.agent_version);
+      fd.append("model_info",    row.model_info);
+      fd.append("release_date",  row.release_date);
+      const res  = await fetch(`${API}/api/agents/anchor`, {method:"POST",headers:{Authorization:`Bearer ${iToken}`},body:fd});
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || data.message || "Erreur");
       row.hash = data.hash; row.verifyUrl = data.verifyUrl;
@@ -1540,7 +1597,7 @@ async function csvAnchorAll() {
 async function csvDownloadAll(rows) {
   await loadPDFLibs();
   for (const row of rows) {
-    await generatePDF({candidate_name:row.candidate_name,degree_type:row.degree_type,issued_date:row.issued_date,hash:row.hash}, iOrgName, row.verifyUrl||`https://ben4862.github.io/verdchain/?hash=${row.hash}`);
+    await generatePDF({agent_name:row.agent_name,agent_version:row.agent_version,model_info:row.model_info,release_date:row.release_date,hash:row.hash}, iOrgName, row.verifyUrl||`https://ben4862.github.io/verdchain/?hash=${row.hash}`);
     await new Promise(r => setTimeout(r, 400));
   }
 }
@@ -1582,20 +1639,21 @@ async function generatePDF(cred, issuerName, verifyUrl) {
   doc.setTextColor(233,241,248); doc.setFontSize(20); doc.setFont("helvetica","bold");
   doc.text("VerdChain",20,16);
   doc.setFontSize(8); doc.setFont("helvetica","normal");
-  doc.text("Certification vérifiable",20,24);
+  doc.text("Identité vérifiable pour agents IA",20,24);
   // Accent line
   doc.setFillColor(52,211,153); doc.rect(0,32,210,.8,"F");
   // Title
   doc.setTextColor(26,26,24); doc.setFontSize(10); doc.setFont("helvetica","normal");
-  doc.text("CERTIFICAT DE FORMATION",105,50,{align:"center",charSpace:2});
+  doc.text("CERTIFICAT D'IDENTITÉ — AGENT IA",105,50,{align:"center",charSpace:2});
   // Divider
   doc.setDrawColor(52,211,153); doc.setLineWidth(.3); doc.line(30,55,180,55);
   // Fields
   const fields = [
-    ["Titulaire",           cred.candidate_name||"—"],
-    ["Type de certification",cred.degree_type||"—"],
-    ["Date de délivrance",cred.issued_date||"—"],
-    ["Organisme émetteur",issuerName||"—"],
+    ["Agent",               cred.agent_name||"—"],
+    ["Version",             cred.agent_version||"—"],
+    ["Modèle de base",      cred.model_info||"—"],
+    ["Date de publication", cred.release_date||"—"],
+    ["Créateur",            issuerName||"—"],
   ];
   let y = 68;
   fields.forEach(([label,value]) => {
@@ -1610,20 +1668,20 @@ async function generatePDF(cred, issuerName, verifyUrl) {
   const qy = y+12;
   doc.addImage(qrDataUrl,"PNG",75,qy,60,60);
   doc.setFontSize(7.5); doc.setTextColor(136,132,128); doc.setFont("helvetica","normal");
-  doc.text("SCANNER POUR VÉRIFIER L'AUTHENTICITÉ",105,qy+65,{align:"center"});
+  doc.text("SCANNER POUR VÉRIFIER L'IDENTITÉ DE L'AGENT",105,qy+65,{align:"center"});
   // Hash
   if (cred.hash) { doc.setFontSize(6); doc.setTextColor(200,200,200); doc.text(`Hash : ${cred.hash}`,20,270); }
   // Footer
   doc.setFillColor(7,12,19); doc.rect(0,278,210,19,"F");
   doc.setTextColor(233,241,248); doc.setFontSize(7);
-  doc.text("Ce certificat est ancré sur la blockchain Polygon. Toute modification invalide ce document.",105,284,{align:"center"});
+  doc.text("Cette identité est ancrée sur la blockchain Ethereum. Toute modification de l'agent l'invalide.",105,284,{align:"center"});
   doc.text("vérifiez sur ben4862.github.io/verdchain",105,290,{align:"center"});
-  doc.save(`certificat-${(cred.candidate_name||"").replace(/\s+/g,"-").toLowerCase()}.pdf`);
+  doc.save(`identite-agent-${(cred.agent_name||"").replace(/\s+/g,"-").toLowerCase()}.pdf`);
 }
 
 // ===== INSCRIPTION =====
 async function rSubmit() {
-  const body = {email:document.getElementById("r-email").value,password:document.getElementById("r-pass").value,org_name:document.getElementById("r-org").value,country:document.getElementById("r-country").value,website:document.getElementById("r-website").value,invite_code:document.getElementById("r-invite").value};
+  const body = {email:document.getElementById("r-email").value,password:document.getElementById("r-pass").value,org_name:document.getElementById("r-org").value,sector:document.getElementById("r-sector").value,website:document.getElementById("r-website").value,invite_code:document.getElementById("r-invite").value};
   try {
     const res  = await fetch(`${API}/api/auth/register`, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
     const data = await res.json();
@@ -1658,7 +1716,7 @@ async function aLoadPending() {
     const res  = await fetch(`${API}/api/admin/pending`, {headers:{Authorization:`Bearer ${aToken}`}});
     const data = await res.json();
     if (!data.issuers?.length) { el.innerHTML = `<div style="padding:20px;text-align:center;color:var(--grey)">Aucune demande en attente.</div>`; return; }
-    el.innerHTML = data.issuers.map(i => `<div class="pending-item"><div class="pending-name">${i.org_name} &#8212; ${i.country}</div><div class="pending-email">${i.email}</div><button class="btn-approve" onclick="aApprove('${i.id}')">&#10003; Approuver</button><button class="btn-reject" onclick="aReject('${i.id}')">&#10007; Refuser</button></div>`).join("");
+    el.innerHTML = data.issuers.map(i => `<div class="pending-item"><div class="pending-name">${i.org_name} &#8212; ${i.sector}</div><div class="pending-email">${i.email}</div><button class="btn-approve" onclick="aApprove('${i.id}')">&#10003; Approuver</button><button class="btn-reject" onclick="aReject('${i.id}')">&#10007; Refuser</button></div>`).join("");
   } catch { el.innerHTML = `<div style="padding:20px;color:var(--red)">Erreur.</div>`; }
 }
 async function aApprove(id){await fetch(`${API}/api/admin/approve/${id}`,{method:"PUT",headers:{Authorization:`Bearer ${aToken}`}});aLoadPending();}
@@ -1717,7 +1775,7 @@ window.addEventListener("scroll", () => {
       clearInterval(scramble);
       hashEl.textContent = "0x4f8a3c19e7b2…d91d7e4";
       status.className = "demo-status ok";
-      stTxt.textContent = "Document authentique — 2,8 s";
+      stTxt.textContent = "Agent authentique — 2,8 s";
       det.classList.add("show");
     }, 2600);
   }
